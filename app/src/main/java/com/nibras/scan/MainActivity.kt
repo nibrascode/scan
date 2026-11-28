@@ -42,6 +42,13 @@ import com.nibras.scan.util.Library
 import com.nibras.scan.util.OcrIndexer
 import com.nibras.scan.util.PdfTools
 import com.nibras.scan.util.SettingsManager
+import com.nibras.scan.idcard.IdCardActivity
+import com.nibras.scan.ocr.OcrEngine
+import com.nibras.scan.ocr.SearchablePdf
+import com.nibras.scan.receipt.ReceiptsActivity
+import com.nibras.scan.security.LockManager
+import com.nibras.scan.security.LockPrompt
+import com.nibras.scan.translate.TranslateActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -110,6 +117,7 @@ class MainActivity : AppCompatActivity() {
         sort = runCatching { Library.Sort.valueOf(getPreferences(MODE_PRIVATE).getString("sort", sort.name)!!) }.getOrDefault(sort)
         binding.btnSort.setOnClickListener { chooseSort() }
         buildTools()
+        buildSmartModes()
 
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -127,7 +135,81 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startScan() {
+        if (ScanSession.isEmpty()) ScanSession.bookMode = false
         startActivity(Intent(this, ScanCameraActivity::class.java))
+    }
+
+    private fun startBookMode() {
+        ensureEmptySession {
+            ScanSession.bookMode = true
+            startActivity(Intent(this, ScanCameraActivity::class.java))
+        }
+    }
+
+    // ---------------------------------------------------------------- smart modes (what makes Nibras Scan different)
+
+    private data class Mode(val icon: String, val title: Int, val desc: Int, val color: Int, val action: () -> Unit)
+
+    private fun buildSmartModes() {
+        val modes = listOf(
+            Mode("📖", R.string.mode_book, R.string.mode_book_desc, R.color.mode_book) { startBookMode() },
+            Mode("⇄", R.string.mode_translate, R.string.mode_translate_desc, R.color.mode_translate) {
+                startActivity(Intent(this, TranslateActivity::class.java).putExtra(TranslateActivity.EXTRA_CAPTURE, true))
+            },
+            Mode("ض", R.string.mode_arabic_ocr, R.string.mode_arabic_ocr_desc, R.color.mode_ocr) {
+                SettingsManager.setOcrLanguage(this, SettingsManager.OcrLanguage.ARABIC)
+                pickOcrImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            Mode("🧾", R.string.mode_receipts, R.string.mode_receipts_desc, R.color.mode_receipt) {
+                startActivity(Intent(this, ReceiptsActivity::class.java))
+            },
+            Mode("🪪", R.string.mode_idcard, R.string.mode_idcard_desc, R.color.mode_id) {
+                startActivity(Intent(this, IdCardActivity::class.java))
+            },
+            Mode("🔒", R.string.mode_private, R.string.mode_private_desc, R.color.mode_private) { createPrivateFolder() }
+        )
+        val row = binding.smartModes
+        row.removeAllViews()
+        modes.forEachIndexed { i, m ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(Ui.dp(context, 14), Ui.dp(context, 14), Ui.dp(context, 14), Ui.dp(context, 14))
+                background = android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(ContextCompat.getColor(context, m.color), ContextCompat.getColor(context, R.color.nibras_deep_blue))
+                ).apply { cornerRadius = Ui.dp(context, 18).toFloat() }
+                isClickable = true; isFocusable = true
+                contentDescription = getString(m.title)
+                setOnClickListener { m.action() }
+            }
+            card.addView(TextView(this).apply { text = m.icon; textSize = 26f; setTextColor(android.graphics.Color.WHITE) })
+            card.addView(TextView(this).apply {
+                text = getString(m.title); textSize = 15f; setTypeface(typeface, Typeface.BOLD)
+                setTextColor(android.graphics.Color.WHITE); maxLines = 2
+            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Ui.dp(this@MainActivity, 8) })
+            card.addView(TextView(this).apply {
+                text = getString(m.desc); textSize = 12f; maxLines = 3
+                setTextColor(ContextCompat.getColor(context, R.color.nibras_cyan_glow))
+            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Ui.dp(this@MainActivity, 4) })
+            row.addView(card, LinearLayout.LayoutParams(Ui.dp(this, 158), Ui.dp(this, 150)).apply {
+                if (i > 0) marginStart = Ui.dp(this@MainActivity, 10)
+            })
+        }
+    }
+
+    private fun createPrivateFolder() {
+        LockPrompt.ensurePin(this) {
+            askName(R.string.private_folder_new, getString(R.string.private_folder_default)) { name ->
+                val f = Library.createFolder(FileUtils.documentsDir(this), name)
+                if (f == null) toast(R.string.name_invalid)
+                else { LockManager.lock(f); LockManager.markUnlocked(f); currentFolder = f; refreshDocuments(); toast(R.string.private_folder_created) }
+            }
+        }
+    }
+
+    private fun withUnlocked(folder: File, then: () -> Unit) {
+        if (LockManager.isUnlocked(folder)) { then(); return }
+        LockPrompt.unlock(this, getString(R.string.lock_unlock_title, folder.name)) { LockManager.markUnlocked(folder); then() }
     }
 
     private fun openGallery() {
@@ -324,8 +406,9 @@ class MainActivity : AppCompatActivity() {
         }
         chip(getString(R.string.folder_all), currentFolder == null, { currentFolder = null; refreshDocuments() })
         Library.folders(root).forEach { f ->
-            chip("📁 " + f.name, currentFolder?.absolutePath == f.absolutePath,
-                { currentFolder = f; refreshDocuments() }, { folderMenu(f) })
+            val icon = if (LockManager.isLocked(f)) (if (LockManager.isUnlocked(f)) "🔓 " else "🔒 ") else "📁 "
+            chip(icon + f.name, currentFolder?.absolutePath == f.absolutePath,
+                { withUnlocked(f) { currentFolder = f; refreshDocuments() } }, { withUnlocked(f) { folderMenu(f) } })
         }
         chip("+ " + getString(R.string.new_folder), false, { askName(R.string.new_folder, "") { name ->
             if (Library.createFolder(root, name) == null) toast(R.string.name_invalid) else refreshDocuments()
@@ -333,8 +416,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun folderMenu(folder: File) {
-        val opts = arrayOf(getString(R.string.rename), getString(R.string.delete_folder))
+        val locked = LockManager.isLocked(folder)
+        val opts = arrayOf(getString(R.string.rename), getString(R.string.delete_folder),
+            getString(if (locked) R.string.lock_remove else R.string.lock_folder))
         AlertDialog.Builder(this).setTitle(folder.name).setItems(opts) { _, i ->
+            if (i == 2) {
+                if (locked) { LockManager.removeLock(folder); refreshDocuments() }
+                else LockPrompt.ensurePin(this) { LockManager.lock(folder); LockManager.markUnlocked(folder); refreshDocuments(); toast(R.string.private_folder_created) }
+                return@setItems
+            }
             if (i == 0) askName(R.string.rename, folder.name) { n ->
                 val r = Library.renameFolder(folder, n)
                 if (r == null) toast(R.string.name_invalid) else { if (currentFolder == folder) currentFolder = r; refreshDocuments() }
@@ -384,7 +474,10 @@ class MainActivity : AppCompatActivity() {
             val root = FileUtils.documentsDir(this@MainActivity)
             val folder = currentFolder
             val documents = withContext(Dispatchers.IO) {
-                val files = if (folder == null) Library.allPdfs(root) else Library.pdfsIn(folder)
+                // Locked (private) folders stay out of "All" and search until unlocked.
+                val hidden = LockManager.hiddenFolders(Library.folders(root))
+                val files = (if (folder == null) Library.allPdfs(root) else Library.pdfsIn(folder))
+                    .filter { it.parentFile?.absolutePath !in hidden }
                 files.map { file ->
                     val (count, thumb) = PdfUtils.inspect(file)
                     Document(
@@ -458,6 +551,8 @@ class MainActivity : AppCompatActivity() {
             R.string.extract_text to {
                 startActivity(Intent(this, OcrActivity::class.java).putExtra(OcrActivity.EXTRA_PDF_PATH, file.absolutePath))
             },
+            R.string.searchable_pdf to { makeSearchable(file) },
+            R.string.translate to { translateDoc(file) },
             R.string.tool_sign to { signPdf(file) },
             R.string.add_watermark to { askName(R.string.add_watermark, getString(R.string.watermark_default)) { t -> watermark(file, t) } },
             R.string.protect_pdf to { askPassword(file) },
@@ -478,12 +573,45 @@ class MainActivity : AppCompatActivity() {
                 runCatching {
                     val dest = Library.uniqueFile(file.parentFile!!, file.nameWithoutExtension + "_" + getString(suffix))
                     work(dest)
-                    Library.ocrFile(file).takeIf { it.exists() }?.copyTo(Library.ocrFile(dest), true)
+                    if (!Library.ocrFile(dest).exists()) Library.ocrFile(file).takeIf { it.exists() }?.copyTo(Library.ocrFile(dest), true)
                     dest
                 }.getOrNull()
             }
             if (out == null) toast(R.string.pdf_failed)
             else { Toast.makeText(this@MainActivity, getString(R.string.saved_as, out.name), Toast.LENGTH_LONG).show(); refreshDocuments() }
+        }
+    }
+
+    /** OCR every page and write a copy with an invisible, selectable/searchable text layer. */
+    private fun makeSearchable(file: File) {
+        val langs = SettingsManager.OcrLanguage.values()
+        val labels = arrayOf(getString(R.string.ocr_lang_latin), getString(R.string.ocr_lang_arabic), getString(R.string.ocr_lang_cyrillic))
+        AlertDialog.Builder(this).setTitle(R.string.searchable_pdf)
+            .setSingleChoiceItems(labels, SettingsManager.getOcrLanguage(this).ordinal) { d, i ->
+                d.dismiss()
+                val lang = langs[i]
+                Toast.makeText(this, R.string.searchable_pdf_working, Toast.LENGTH_LONG).show()
+                val q = SettingsManager.getPdfQuality(this)
+                runTool(file, R.string.suffix_searchable) { dest ->
+                    val count = PdfTools.pageCount(file)
+                    val sb = StringBuilder()
+                    SearchablePdf.forContext(this).write(count, dest, q.jpegQuality) { p ->
+                        val bmp = PdfTools.renderPage(file, p, maxOf(q.maxDimensionPx, 2000))
+                        val r = runCatching { OcrEngine.recognize(this, bmp, lang) }.getOrNull()
+                        if (r != null) { if (count > 1) sb.append("— ").append(p + 1).append(" —\n"); sb.append(r.text.trim()).append("\n\n") }
+                        SearchablePdf.PageInput(bmp, r?.words ?: emptyList())
+                    }
+                    Library.ocrFile(dest).writeText(sb.toString().trim())
+                }
+            }.show()
+    }
+
+    private fun translateDoc(file: File) {
+        toast(R.string.processing)
+        lifecycleScope.launch {
+            val text = withContext(Dispatchers.IO) { runCatching { Library.ocrText(file).ifBlank { OcrIndexer.index(this@MainActivity, file) } }.getOrDefault("") }
+            if (text.isBlank()) { toast(R.string.no_text_found); return@launch }
+            startActivity(Intent(this@MainActivity, TranslateActivity::class.java).putExtra(TranslateActivity.EXTRA_TEXT, text))
         }
     }
 

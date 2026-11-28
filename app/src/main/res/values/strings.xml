@@ -1,6 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nibras Scan</string>
-    <string name="tagline">Scan • Save • Organize</string>
+    <string name="app_name" translatable="false">Nibras Scan</string>
+    <string name="tagline">Skan et • Oxu • Tərcümə et • Sırala</string>
     <string name="btn_scan">Skan et</string>
     <string name="recent_documents">Son sənədlər</string>
     <string name="no_documents">Hələ heç bir sənəd yoxdur.\nBaşlamaq üçün \"Skan et\" düyməsinə basın.</string>
@@ -9,8 +10,8 @@
     <string name="crop_title">Kənarları düzəlt</string>
     <string name="btn_confirm_crop">Təsdiqlə</string>
     <string name="btn_retake">Yenidən çək</string>
-    <string name="filter_original">Original</string>
-    <string name="filter_auto">Auto</string>
+    <string name="filter_original" translatable="false">Original</string>
+    <string name="filter_auto" translatable="false">Auto</string>
     <string name="filter_bw">Ağ-qara</string>
     <string name="filter_grayscale">Boz ton</string>
     <string name="add_page">Səhifə əlavə et</string>
@@ -53,30 +54,29 @@
     <string name="quality_low">Aşağı (kiçik fayl)</string>
     <string name="quality_medium">Orta</string>
     <string name="quality_high">Yüksək (böyük fayl)</string>
-    <string name="ocr_lang_latin">Latın (Azərbaycan, İngilis…)</string>
-    <string name="ocr_lang_arabic">العربية (Ərəb)</string>
+    <string name="ocr_lang_latin">Latın (Azərbaycan, İngilis, Türk…)</string>
+    <string name="ocr_lang_arabic">العربية (Ərəb, hərəkəli)</string>
     <string name="privacy_policy">Məxfilik siyasəti</string>
     <string name="official_website">Rəsmi sayt</string>
-    <string name="website_url_display">nibrascode.com</string>
+    <string name="website_url_display" translatable="false">nibrascode.com</string>
     <string name="share_app">Tətbiqi paylaş</string>
     <string name="rate_app">Tətbiqi qiymətləndir</string>
     <string name="contact_support">Dəstək ilə əlaqə</string>
     <string name="version">Versiya</string>
     <string name="setting_app_name_label">Tətbiq adı</string>
     <string name="setting_contact_label">Əlaqə</string>
-    <string name="support_email_display">nibrascode@gmail.com</string>
-    <string name="share_app_text">Nibras Scan — skan et, PDF hazırla, mətni tanı, imza at, QR oxu. Hamısı oflayn.</string>
+    <string name="support_email_display" translatable="false">nibrascode@gmail.com</string>
+    <string name="share_app_text">Nibras Scan – hərəkəli ərəb OCR, kitab rejimi, skan et və tərcümə et, qəbz arxivi, vəsiqə surəti, PDF alətləri. Məxfi və oflayn.</string>
     <string name="no_email_app">E-poçt tətbiqi tapılmadı</string>
     <string name="discard_scan_confirm">Skan edilmiş səhifələr silinsin?</string>
     <string name="discard">Sil</string>
     <string name="crop_failed">Kəsmə alınmadı, yenidən cəhd edin</string>
-    <string name="lang_az">Azərbaycan</string>
-    <string name="lang_en">English</string>
-    <string name="lang_tr">Türkçe</string>
-    <string name="lang_ru">Русский</string>
-    <string name="lang_ar">العربية</string>
+    <string name="lang_az" translatable="false">Azərbaycan</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_tr" translatable="false">Türkçe</string>
+    <string name="lang_ru" translatable="false">Русский</string>
+    <string name="lang_ar" translatable="false">العربية</string>
     <string name="no_browser_app">Brauzer tapılmadı</string>
-
     <string name="import_gallery">Qalereyadan</string>
     <string name="flash">Flaş</string>
     <string name="camera_failed">Kamera açıla bilmədi</string>
@@ -98,7 +98,7 @@
     <string name="open_pdf_failed">PDF açan tətbiq tapılmadı</string>
     <string name="permission_settings">Kameraya icazəni ayarlardan açın</string>
     <string name="privacy_dialog_title">Məxfilik siyasəti</string>
-    <string name="privacy_dialog_message">Nibras Scan (developer: Nibras Code) skanlarınızı yalnız cihazınızda işləyir. Şəxsi məlumat toplamırıq, reklam və analitika yoxdur. Kamera yalnız sənəd çəkmək üçündür. Davam etmək üçün məxfilik siyasətini oxuyub razılaşın.</string>
+    <string name="privacy_dialog_message">Nibras Scan (developer: Nibras Code) skanlarınızı yalnız cihazınızda işləyir. Şəxsi məlumat toplamırıq, reklam və analitika yoxdur. Kamera yalnız sənəd çəkmək üçündür. İnternet yalnız oflayn tərcümə dil paketini yükləyəndə istifadə olunur. Davam etmək üçün məxfilik siyasətini oxuyub razılaşın.</string>
     <string name="privacy_dialog_read">Siyasəti oxu</string>
     <string name="privacy_dialog_agree">Razıyam</string>
     <string name="privacy_dialog_disagree">İmtina</string>
@@ -160,4 +160,134 @@
     <string name="qr_history">Tarixçə</string>
     <string name="qr_clear_confirm">Bütün skan tarixçəsi silinsin?</string>
     <string name="qr_history_empty">Hələ skan edilmiş kod yoxdur</string>
+    <string name="smart_modes_title">Ağıllı rejimlər</string>
+    <string name="mode_book">Kitab rejimi</string>
+    <string name="mode_book_desc">Bir şəkil → iki düz səhifə</string>
+    <string name="mode_translate">Skan et və tərcümə et</string>
+    <string name="mode_translate_desc">Telefonda tərcümə və ikidilli PDF</string>
+    <string name="mode_arabic_ocr">Hərəkəli ərəb mətni</string>
+    <string name="mode_arabic_ocr_desc">Hərəkəli ərəbcəni tanı, kopyala, axtar</string>
+    <string name="mode_receipts">Qəbz arxivi</string>
+    <string name="mode_receipts_desc">Məbləğ, tarix, mağaza → aylıq hesabat</string>
+    <string name="mode_idcard">Şəxsiyyət vəsiqəsi surəti</string>
+    <string name="mode_idcard_desc">Ön + arxa bir A4-də, nömrələri gizlət</string>
+    <string name="mode_private">Məxfi qovluq</string>
+    <string name="mode_private_desc">Barmaq izi və ya PIN ilə kilidli</string>
+    <string name="book_camera_hint">Kitab rejimi: kitabın ortasını xəttə tutub hər iki səhifəni çək</string>
+    <string name="book_crop_hint">Kitab rejimi: hər iki səhifəni çərçivəyə al – ayrılıb düzləndiriləcək</string>
+    <string name="source_camera">Kamera</string>
+    <string name="find_in_text">Mətndə axtar</string>
+    <string name="ocr_chip_latin">Latın (AZ/EN/TR)</string>
+    <string name="ocr_chip_arabic">العربية + hərəkə</string>
+    <string name="ocr_chip_cyrillic" translatable="false">Kiril</string>
+    <string name="ocr_chip_harakat">Hərəkələr</string>
+    <string name="ocr_lang_cyrillic">Кириллица (Kiril)</string>
+    <string name="translate">Tərcümə et</string>
+    <string name="translate_title">Skan et və tərcümə et</string>
+    <string name="translate_engine_desc">Tərcümə yalnız telefonda işləyir. Dil paketi bir dəfə Wi-Fi ilə yüklənir; sonra internet lazım deyil. Azərbaycan, qazax və özbək dilləri oflayn modellərdə olmadığı üçün o dillərə tərcümə türkcəyə edilir və tətbiq bunu deyir.</string>
+    <string name="translate_auto">Dili avtomatik tap</string>
+    <string name="translate_swap">Dilləri dəyiş</string>
+    <string name="translate_input_hint">Tərcümə ediləcək mətn – şəkil skan et və ya mətni yapışdır</string>
+    <string name="translate_scan_photo">Şəkildən mətni skan et</string>
+    <string name="translate_result">Tərcümə</string>
+    <string name="translate_offline_unsupported">Cihazdakı tərcümə mühərrikində %1$s üçün model yoxdur.</string>
+    <string name="translate_offline_substitute">Oflayn modellərdə hələ %1$s yoxdur, ona görə bu tərcümə %2$s dilindədir.</string>
+    <string name="translate_model_title">Oflayn dili yüklə</string>
+    <string name="translate_model_message">İnternetsiz tərcümə üçün %1$s dil paketi (hər biri təxminən 30 MB) bir dəfə yüklənir. Bundan sonra tərcümə tam oflayn işləyir.</string>
+    <string name="translate_model_download">Yüklə</string>
+    <string name="translate_model_downloading">Dil paketi yüklənir… (yalnız Wi-Fi seçimi Ayarlardadır)</string>
+    <string name="translate_model_failed">Dil paketi yüklənmədi. Bağlantını yoxla (yalnız Wi-Fi seçimi açıq ola bilər).</string>
+    <string name="translate_failed">Tərcümə alınmadı. Yenidən cəhd et.</string>
+    <string name="receipts_title">Qəbz arxivi</string>
+    <string name="receipt_add">Qəbz əlavə et</string>
+    <string name="receipt_export_csv">CSV ixrac et</string>
+    <string name="receipt_export_pdf">PDF hesabat</string>
+    <string name="receipt_month_total">Bu ay xərclənib</string>
+    <string name="receipt_empty_month">Bu ay hələ qəbz yoxdur.</string>
+    <string name="receipt_private_note">Qəbzlər yalnız bu telefonda oxunur və saxlanılır.</string>
+    <string name="receipt_unknown_merchant">Naməlum mağaza</string>
+    <string name="receipt_detected">Bu qəbzə oxşayır.</string>
+    <string name="receipt_add_to_archive">Qəbzlərə əlavə et</string>
+    <string name="receipt_not_detected">Bu, qəbz kimi oxunmadı – xanaları yoxla.</string>
+    <string name="receipt_check_title">Qəbzi yoxla</string>
+    <string name="receipt_edit_title">Qəbzi düzəlt</string>
+    <string name="receipt_merchant">Mağaza</string>
+    <string name="receipt_amount">Məbləğ</string>
+    <string name="receipt_date">Tarix</string>
+    <string name="receipt_category">Kateqoriya</string>
+    <string name="receipt_note">Qeyd</string>
+    <string name="receipt_amount_invalid">Məbləği yaz</string>
+    <string name="receipt_delete_confirm">Bu qəbz silinsin?</string>
+    <string name="cat_grocery">Ərzaq</string>
+    <string name="cat_restaurant">Restoran və kafe</string>
+    <string name="cat_transport">Nəqliyyat və yanacaq</string>
+    <string name="cat_health">Sağlamlıq və aptek</string>
+    <string name="cat_shopping">Alış-veriş</string>
+    <string name="cat_utilities">Kommunal və telefon</string>
+    <string name="cat_other">Digər</string>
+    <string name="idcard_title">Şəxsiyyət vəsiqəsi surəti</string>
+    <string name="idcard_intro">Ön və arxa tərəfi çək. Hər iki tərəf real ölçüdə (85,6 × 54 mm) bir A4 səhifəyə yerləşdirilir – çap etməyə və ya göndərməyə hazırdır.</string>
+    <string name="idcard_front">Ön tərəf</string>
+    <string name="idcard_back">Arxa tərəf</string>
+    <string name="idcard_tap_to_capture">Çəkmək üçün toxun</string>
+    <string name="idcard_retake">Yenidən çək</string>
+    <string name="idcard_redact">Şəxsi nömrə və tarixləri gizlət</string>
+    <string name="idcard_redact_hint">Nömrələr, tarixlər və maşınla oxunan zona avtomatik qaralanır. Daha çox gizlətmək üçün kartın üstündə sürüşdür; silmək üçün qara qutuya toxun. Gizlədilən hissələr surətdən həmişəlik silinir.</string>
+    <string name="idcard_create_pdf">A4 PDF hazırla</string>
+    <string name="idcard_need_front">Əvvəlcə ön tərəfi çək</string>
+    <string name="searchable_pdf">Axtarıla bilən PDF (mətn qatı)</string>
+    <string name="searchable_pdf_working">Bütün səhifələr tanınır… bir dəqiqə çəkə bilər</string>
+    <string name="suffix_searchable">axtarılan</string>
+    <string name="private_folder_new">Yeni məxfi qovluq</string>
+    <string name="private_folder_default">Məxfi</string>
+    <string name="private_folder_created">Qovluq kilidləndi. Açılana qədər sənədləri gizlidir.</string>
+    <string name="lock_folder">Qovluğu kilidlə</string>
+    <string name="lock_remove">Kilidi götür</string>
+    <string name="lock_unlock">Aç</string>
+    <string name="lock_unlock_title">“%1$s” qovluğunu aç</string>
+    <string name="lock_unlock_subtitle">Məxfi qovluq</string>
+    <string name="lock_use_pin">PIN istifadə et</string>
+    <string name="lock_enter_pin">Nibras Scan PIN-ini daxil et</string>
+    <string name="lock_create_pin">PIN yarat</string>
+    <string name="lock_create_pin_desc">4–12 rəqəm. Məxfi qovluqları qoruyur və bu telefonda yalnız təhlükəsiz hash kimi saxlanılır.</string>
+    <string name="lock_confirm_pin">PIN-i təkrar yaz</string>
+    <string name="lock_pin_hint" translatable="false">PIN</string>
+    <string name="lock_pin_invalid">PIN 4–12 rəqəm olmalıdır</string>
+    <string name="lock_pin_mismatch">PIN-lər uyğun gəlmir</string>
+    <string name="lock_wrong_pin">PIN səhvdir</string>
+    <string name="section_translate_privacy">Tərcümə və məxfilik</string>
+    <string name="setting_keep_harakat">Ərəb mətnində hərəkələri saxla</string>
+    <string name="setting_offline_models">Oflayn tərcümə dilləri</string>
+    <string name="setting_offline_models_desc">Yüklənmiş dil paketləri, yalnız Wi-Fi</string>
+    <string name="setting_private_pin">Məxfi qovluq PIN-i</string>
+    <string name="setting_biometric">Barmaq izi / üz ilə aç</string>
+    <string name="setting_no_tracking">Reklam, analitika, hesab yoxdur</string>
+    <string name="setting_no_tracking_desc">Hər şey bu telefonda qalır</string>
+    <string name="no_tracking_details">Nibras Scan-da reklam, analitika və ya izləmə SDK-sı, hesab yoxdur. Skanlar, OCR mətni, qəbzlər, vəsiqə surətləri və qovluqlar yalnız tətbiqin şəxsi yaddaşında saxlanılır və bulud ehtiyat nüsxəsinə düşmür. İnternet yalnız oflayn tərcümə dil paketini yükləyəndə istifadə olunur. Mətn, şəkil və sənədlər heç vaxt göndərilmir.</string>
+    <string name="models_wifi_only">Yalnız Wi-Fi ilə yüklə</string>
+    <string name="models_delete">%1$s dilini sil</string>
+    <string name="models_none">Hələ dil paketi yüklənməyib. İlk oflayn tərcümədə yüklənir.</string>
+    <string name="pin_set">PIN qoyulub – dəyişmək üçün toxun</string>
+    <string name="pin_not_set">Qoyulmayıb</string>
+    <string name="state_on">Açıq</string>
+    <string name="state_off">Sönülü</string>
+    <string name="onb_next">Növbəti</string>
+    <string name="onb_start">Başla</string>
+    <string name="onb_welcome_title">Skanerdən daha artıq</string>
+    <string name="onb_welcome_body">Nibras Scan hərəkəli ərəbcəni oxuyur, kitab səhifələrini düzləndirir, skan etdiyini tərcümə edir, qəbzlərini arxivləyir və vəsiqə surəti hazırlayır – hamısı telefonunda.</string>
+    <string name="onb_ocr_title">Hərəkəli ərəbcə, ə hərfli Azərbaycan dili</string>
+    <string name="onb_ocr_body">Hərəkəli ərəbcə, Azərbaycan, türk, ingilis və kiril mətnini oflayn tanı. Kopyala, içində axtar və ya axtarıla bilən PDF kimi saxla.</string>
+    <string name="onb_book_title">Kitab rejimi</string>
+    <string name="onb_book_body">Açıq kitabı bir dəfə çək. Nibras Scan kitabın ortasını tapır, iki səhifəni ayırır və əyri sətirləri düzəldir.</string>
+    <string name="onb_translate_title">Skan et → tərcümə et</string>
+    <string name="onb_translate_body">Mətnin şəklini çək və 20-dən çox dilə telefonda tərcümə et. Oxumaq üçün ikidilli PDF saxla. Azərbaycan dili oflayn modellərdə yoxdur, ona görə o istiqamət türkcəyə edilir və tətbiq bunu deyir.</string>
+    <string name="onb_receipt_title">Qəbz arxivi</string>
+    <string name="onb_receipt_body">Qəbzi skan et – mağaza, tarix və məbləğ özü yazılır. Hər ay pulun hara getdiyini gör, CSV və ya PDF ixrac et.</string>
+    <string name="onb_id_title">Vəsiqə surətləri</string>
+    <string name="onb_id_body">Ön və arxa tərəf real ölçüdə bir A4 səhifədə. Surəti göndərməzdən əvvəl şəxsi nömrə və tarixləri gizlət.</string>
+    <string name="onb_private_title">Məxfilik əsasdır</string>
+    <string name="onb_private_body">Susmaya görə oflayn. Reklam, analitika, hesab yoxdur. Qovluqları barmaq izi və ya PIN ilə kilidlə.</string>
+    <string name="translate_save_pdf">İkidilli PDF saxla</string>
+    <string name="translate_save_pdf_need">Əvvəlcə mətni tərcümə et, sonra ikidilli PDF-i saxla.</string>
+    <string name="translate_original">Orijinal</string>
 </resources>

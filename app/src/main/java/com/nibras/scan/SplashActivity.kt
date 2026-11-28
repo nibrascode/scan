@@ -71,7 +71,8 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun openMain() {
-        startActivity(Intent(this, MainActivity::class.java))
+        val next = if (com.nibras.scan.util.SettingsManager.onboardingDone(this)) MainActivity::class.java else OnboardingActivity::class.java
+        startActivity(Intent(this, next))
         finish()
     }
 }

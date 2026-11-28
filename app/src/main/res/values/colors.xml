@@ -20,4 +20,11 @@
     <color name="settings_card">#16224A</color>
     <color name="settings_bg">#0A1128</color>
     <color name="settings_subtitle">#8B96B8</color>
+    <color name="note_amber">#B26A00</color>
+    <color name="mode_book">#6C5CE7</color>
+    <color name="mode_translate">#00A884</color>
+    <color name="mode_receipt">#F08C00</color>
+    <color name="mode_id">#D63384</color>
+    <color name="mode_private">#1F2A44</color>
+    <color name="mode_ocr">#2F80ED</color>
 </resources>

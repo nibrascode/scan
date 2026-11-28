@@ -10,28 +10,140 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/nibras_dark_navy"
+        android:orientation="vertical"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:id="@+id/btnBackOcr"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back"
+                android:src="@drawable/ic_back" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="@string/ocr_title"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chipLangLatin"
+                    style="@style/FilterChip"
+                    android:text="@string/ocr_chip_latin" />
+
+                <TextView
+                    android:id="@+id/chipLangArabic"
+                    style="@style/FilterChip"
+                    android:text="@string/ocr_chip_arabic" />
+
+                <TextView
+                    android:id="@+id/chipLangCyrillic"
+                    style="@style/FilterChip"
+                    android:text="@string/ocr_chip_cyrillic" />
+
+                <TextView
+                    android:id="@+id/chipHarakat"
+                    style="@style/FilterChip"
+                    android:text="@string/ocr_chip_harakat"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bannerReceipt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="12dp"
+        android:visibility="gone">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/ocr_title"
+            android:text="@string/receipt_detected"
+            android:textColor="@color/gray_dark"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/btnAddReceipt"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_button_primary"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/receipt_add_to_archive"
             android:textColor="@color/white"
-            android:textSize="17sp"
             android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <EditText
+            android:id="@+id/etFind"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:hint="@string/find_in_text"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:textColor="@color/gray_dark"
+            android:textColorHint="@color/gray_medium"
+            android:textSize="15sp" />
 
         <TextView
-            android:id="@+id/chipLangLatin"
-            style="@style/FilterChip"
-            android:text="Latin" />
-
-        <TextView
-            android:id="@+id/chipLangArabic"
-            style="@style/FilterChip"
-            android:text="العربية" />
+            android:id="@+id/tvFindCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gray_medium"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <FrameLayout
@@ -40,6 +152,7 @@
         android:layout_weight="1">
 
         <ScrollView
+            android:id="@+id/scrollOcr"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
@@ -47,12 +160,12 @@
                 android:id="@+id/tvOcrResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:lineSpacingExtra="6dp"
                 android:padding="20dp"
                 android:textColor="@color/gray_dark"
                 android:textDirection="anyRtl"
                 android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:lineSpacingExtra="4dp" />
+                android:textSize="17sp" />
         </ScrollView>
 
         <ProgressBar
@@ -81,11 +194,23 @@
             android:id="@+id/btnShareText"
             android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_card"
             android:gravity="center"
             android:text="@string/share"
+            android:textColor="@color/nibras_deep_blue"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnTranslate"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1.2"
+            android:background="@drawable/bg_card"
+            android:gravity="center"
+            android:text="@string/translate"
             android:textColor="@color/nibras_deep_blue"
             android:textStyle="bold" />
 

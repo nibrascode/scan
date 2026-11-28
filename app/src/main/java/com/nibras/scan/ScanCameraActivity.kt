@@ -70,6 +70,7 @@ class ScanCameraActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() { confirmExit() }
         })
+        if (ScanSession.bookMode) addBookGuide()
         binding.btnCapture.setOnClickListener { capturePhoto() }
         binding.btnFlash.setOnClickListener { toggleTorch() }
         binding.btnGallery.setOnClickListener {
@@ -87,6 +88,25 @@ class ScanCameraActivity : AppCompatActivity() {
             askedForCamera = true
             requestPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
+    }
+
+    /** Book mode: a centre guide for the spine and a hint. */
+    private fun addBookGuide() {
+        val root = binding.root as android.widget.FrameLayout
+        val d = resources.displayMetrics.density
+        root.addView(View(this).apply {
+            setBackgroundColor(android.graphics.Color.argb(170, 92, 225, 255))
+        }, 1, android.widget.FrameLayout.LayoutParams((2 * d).toInt(), android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.view.Gravity.CENTER_HORIZONTAL).apply { topMargin = (120 * d).toInt(); bottomMargin = (170 * d).toInt() })
+        root.addView(android.widget.TextView(this).apply {
+            text = getString(R.string.book_camera_hint)
+            setTextColor(android.graphics.Color.WHITE); textSize = 14f
+            gravity = android.view.Gravity.CENTER
+            setBackgroundColor(android.graphics.Color.argb(150, 10, 17, 40))
+            setPadding((14 * d).toInt(), (8 * d).toInt(), (14 * d).toInt(), (8 * d).toInt())
+        }, 2, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER_HORIZONTAL or android.view.Gravity.TOP)
+            .apply { topMargin = (72 * d).toInt() })
     }
 
     override fun onResume() {

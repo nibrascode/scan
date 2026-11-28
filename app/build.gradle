@@ -11,10 +11,10 @@ android {
         applicationId "com.nibras.scan"
         minSdk 24
         targetSdk 36
-        versionCode 3
-        versionName "1.1.0"
+        versionCode 4
+        versionName "1.2.0"
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             debugSymbolLevel 'SYMBOL_TABLE'
             // Standalone APK for Huawei AppGallery: ARM only (all Huawei phones), keeps the download small.
@@ -70,6 +70,7 @@ android {
 
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
@@ -108,7 +109,16 @@ dependencies {
     // PDF password protection (AES) on-device.
     implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
 
+    // On-device translation (offline fallback for scan-to-translate). Models download once on demand.
+    implementation 'com.google.mlkit:translate:17.0.3'
+    // On-device language identification (auto-detect the source language of scanned text).
+    implementation 'com.google.mlkit:language-id:17.0.6'
+
+    // Biometric unlock for private (locked) folders.
+    implementation 'androidx.biometric:biometric:1.1.0'
+
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
     testImplementation 'org.robolectric:robolectric:4.14.1'
     testImplementation 'androidx.test:core:1.6.1'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'

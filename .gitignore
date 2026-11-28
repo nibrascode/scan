@@ -12,3 +12,5 @@ keystore.properties
 secrets/
 *.env
 *.aab
+.kotlin/
+__pycache__/

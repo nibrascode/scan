@@ -12,17 +12,17 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>The developer does not collect or receive your name, e-mail, location, contacts, device identifiers, analytics data, or the content of your scans. The app contains no advertising or analytics SDKs.</p>
 
 <h2>3. Data stored on your device</h2>
-<p>The app stores the following only in its private storage on your device: photos of pages you scan (temporary), the PDF documents you create, and your app settings (default filter, PDF quality, OCR language). This data never leaves your device unless you choose to share it (see section 6). You can delete it at any time via <i>Settings &rarr; Delete all data</i> or by uninstalling the app.</p>
+<p>The app stores the following only in its private storage on your device: photos of pages you scan (temporary), the PDF documents you create, and your app settings (default filter, PDF quality, OCR language). This data never leaves your device unless you choose to share it (see section 6). You can delete it at any time via <i>Settings &rarr; Delete all data</i> or by uninstalling the app. Since version 1.2.0 it also stores, only on your device: your receipt archive (shop, date, amount, category, note and the receipt photo), ID-card copies you create (with any areas you chose to black out permanently removed), the list of private (locked) folders and a salted PBKDF2 hash of your private-folder PIN (never the PIN itself). App data is excluded from Android cloud backup and device transfer.</p>
 
 <h2>4. Permissions</h2>
 <ul>
 <li><b>Camera</b> &mdash; used only to photograph the documents you want to scan. Images are not uploaded anywhere.</li>
-<li><b>Internet</b> &mdash; the app itself does not send your data over the internet. This permission is declared because Google&rsquo;s ML Kit text-recognition component may download its on-device recognition model through Google Play services the first time it is used.</li>
+<li><b>Internet</b> &mdash; the app is offline by default and never uploads your text, images or documents. This permission is declared only so that, when you start a translation, Google ML Kit can download an on-device language pack from Google servers (Wi-Fi only by default).</li>
 </ul>
 
 <h2>5. Third-party components</h2>
 <ul>
-<li><b>Google ML Kit (text recognition)</b> &mdash; recognises text on your device. Text recognition runs on-device; your images are not sent to Google for recognition. Google may process technical information (for example model download and diagnostics) as described in the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><b>Google ML Kit (text recognition and on-device translation)</b> &mdash; recognises text and, after you download a language pack (Wi-Fi only by default), translates it on your device. Images and the text you translate are not sent to Google for recognition or translation. Google may process technical information (for example model download and diagnostics) as described in the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 <li><b>Tesseract OCR</b> (open source) &mdash; used for Arabic text recognition, runs fully offline on your device.</li>
 </ul>
 
@@ -52,17 +52,17 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>Developer sizin adınızı, e-poçtunuzu, məkanınızı, kontaktlarınızı, cihaz identifikatorlarınızı, analitik məlumatlarınızı və skanlarınızın məzmununu toplamır və əldə etmir. Tətbiqdə reklam və ya analitika SDK-ları yoxdur.</p>
 
 <h2>3. Cihazınızda saxlanan məlumatlar</h2>
-<p>Tətbiq yalnız cihazınızdakı şəxsi yaddaşında bunları saxlayır: skan etdiyiniz səhifələrin şəkilləri (müvəqqəti), yaratdığınız PDF sənədlər və tətbiq ayarları (susmaya görə filtr, PDF keyfiyyəti, OCR dili). Siz özünüz paylaşmadıqca (bölmə 6) bu məlumat cihazdan çıxmır. İstənilən vaxt <i>Ayarlar &rarr; Bütün məlumatları sil</i> ilə və ya tətbiqi silməklə onları təmizləyə bilərsiniz.</p>
+<p>Tətbiq yalnız cihazınızdakı şəxsi yaddaşında bunları saxlayır: skan etdiyiniz səhifələrin şəkilləri (müvəqqəti), yaratdığınız PDF sənədlər və tətbiq ayarları (susmaya görə filtr, PDF keyfiyyəti, OCR dili). Siz özünüz paylaşmadıqca (bölmə 6) bu məlumat cihazdan çıxmır. İstənilən vaxt <i>Ayarlar &rarr; Bütün məlumatları sil</i> ilə və ya tətbiqi silməklə onları təmizləyə bilərsiniz. 1.2.0 versiyasından tətbiq yalnız cihazınızda bunları da saxlayır: qəbz arxiviniz (mağaza, tarix, məbləğ, kateqoriya, qeyd və qəbzin şəkli), hazırladığınız vəsiqə surətləri (qaraladığınız hissələr həmişəlik silinmiş halda), məxfi (kilidli) qovluqların siyahısı və məxfi qovluq PIN-inizin duzlanmış PBKDF2 hash-i (PIN-in özü yox). Tətbiq məlumatları Android bulud ehtiyat nüsxəsinə və cihazdan-cihaza köçürməyə daxil edilmir.</p>
 
 <h2>4. İcazələr</h2>
 <ul>
 <li><b>Kamera</b> &mdash; yalnız skan etmək istədiyiniz sənədləri çəkmək üçün. Şəkillər heç bir yerə yüklənmir.</li>
-<li><b>İnternet</b> &mdash; tətbiqin özü məlumatlarınızı internetə göndərmir. Bu icazə Google ML Kit mətn tanıma komponentinin cihaz üzərində işləyən modelini ilk istifadədə Google Play xidmətləri vasitəsilə yükləyə bilməsi üçün elan olunub.</li>
+<li><b>İnternet</b> &mdash; tətbiq susmaya görə oflayndır və mətn, şəkil və ya sənədinizi heç vaxt göndərmir. Bu icazə yalnız siz tərcüməyə başlayanda Google ML Kit-in cihazdakı dil paketini Google serverlərindən yükləyə bilməsi üçündür (susmaya görə yalnız Wi-Fi).</li>
 </ul>
 
 <h2>5. Üçüncü tərəf komponentlər</h2>
 <ul>
-<li><b>Google ML Kit (mətn tanıma)</b> &mdash; mətni cihazınızda tanıyır. Şəkilləriniz tanıma üçün Google-a göndərilmir. Google texniki məlumatları (məsələn model yükləmə və diaqnostika) <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> və <a href="https://policies.google.com/privacy">Google Məxfilik Siyasəti</a> əsasında emal edə bilər.</li>
+<li><b>Google ML Kit (mətn tanıma və cihazdakı tərcümə)</b> &mdash; mətni cihazınızda tanıyır və dil paketini yüklədikdən sonra (susmaya görə yalnız Wi-Fi) cihazınızda tərcümə edir. Şəkilləriniz və tərcümə etdiyiniz mətn tanıma və ya tərcümə üçün Google-a göndərilmir. Google texniki məlumatları (məsələn model yükləmə və diaqnostika) <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> və <a href="https://policies.google.com/privacy">Google Məxfilik Siyasəti</a> əsasında emal edə bilər.</li>
 <li><b>Tesseract OCR</b> (açıq mənbə) &mdash; Ərəb mətninin tanınması üçün, tam offline, cihazınızda işləyir.</li>
 </ul>
 

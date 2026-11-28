@@ -17,10 +17,15 @@ object ScanSession {
     private const val PREFS = "nibras_session"
     private const val KEY_PAGES = "pages"
     private const val KEY_PENDING = "pending"
+    private const val KEY_BOOK = "book_mode"
 
     private val pages = mutableListOf<Page>()
     private val pendingRaw = ArrayDeque<String>()
     private var appContext: Context? = null
+
+    /** Book mode: each captured spread is split into two flattened pages. */
+    var bookMode: Boolean = false
+        set(v) { field = v; persist() }
 
     fun restore(context: Context) {
         appContext = context.applicationContext
@@ -52,6 +57,7 @@ object ScanSession {
                 pages.clear()
             }
         }
+        bookMode = prefs.getBoolean(KEY_BOOK, false) && pages.isNotEmpty()
         val pend = prefs.getString(KEY_PENDING, null).orEmpty()
         if (pend.isNotEmpty()) {
             pend.split('|').filter { it.isNotEmpty() && File(it).exists() }.forEach { pendingRaw.add(it) }
@@ -106,6 +112,7 @@ object ScanSession {
             try { File(path).delete() } catch (_: Exception) {}
         }
         pendingRaw.clear()
+        bookMode = false
         persist()
     }
 
@@ -124,6 +131,7 @@ object ScanSession {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_PAGES, arr.toString())
             .putString(KEY_PENDING, pendingRaw.joinToString("|"))
+            .putBoolean(KEY_BOOK, bookMode)
             .apply()
     }
 }

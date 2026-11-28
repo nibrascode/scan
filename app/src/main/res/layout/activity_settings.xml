@@ -187,6 +187,133 @@
                 <ImageView style="@style/SettingsChevron" />
             </LinearLayout>
 
+            <TextView style="@style/SettingsSection" android:text="@string/section_translate_privacy" />
+
+            <LinearLayout
+                android:id="@+id/rowHarakat"
+                style="@style/SettingsRow"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_settings_card">
+
+                <ImageView
+                    style="@style/SettingsIconBox"
+                    android:backgroundTint="@color/mode_ocr"
+                    android:src="@drawable/ic_text" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingsTitle" android:text="@string/setting_keep_harakat" />
+                    <TextView android:id="@+id/tvHarakatValue" style="@style/SettingsValue" />
+                </LinearLayout>
+
+                <ImageView style="@style/SettingsChevron" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowModels"
+                style="@style/SettingsRow"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_settings_card">
+
+                <ImageView
+                    style="@style/SettingsIconBox"
+                    android:backgroundTint="@color/icon_blue"
+                    android:src="@drawable/ic_folder" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingsTitle" android:text="@string/setting_offline_models" />
+                    <TextView android:id="@+id/tvModelsValue" style="@style/SettingsValue" />
+                </LinearLayout>
+
+                <ImageView style="@style/SettingsChevron" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowPin"
+                style="@style/SettingsRow"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_settings_card">
+
+                <ImageView
+                    style="@style/SettingsIconBox"
+                    android:backgroundTint="@color/mode_private"
+                    android:src="@drawable/ic_shield" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingsTitle" android:text="@string/setting_private_pin" />
+                    <TextView android:id="@+id/tvPinValue" style="@style/SettingsValue" />
+                </LinearLayout>
+
+                <ImageView style="@style/SettingsChevron" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowBiometric"
+                style="@style/SettingsRow"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_settings_card">
+
+                <ImageView
+                    style="@style/SettingsIconBox"
+                    android:backgroundTint="@color/icon_green"
+                    android:src="@drawable/ic_shield" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingsTitle" android:text="@string/setting_biometric" />
+                    <TextView android:id="@+id/tvBiometricValue" style="@style/SettingsValue" />
+                </LinearLayout>
+
+                <ImageView style="@style/SettingsChevron" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowNoTracking"
+                style="@style/SettingsRow"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_settings_card">
+
+                <ImageView
+                    style="@style/SettingsIconBox"
+                    android:backgroundTint="@color/icon_green"
+                    android:src="@drawable/ic_star" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingsTitle" android:text="@string/setting_no_tracking" />
+                    <TextView android:id="@+id/tvNoTrackingValue" style="@style/SettingsValue" />
+                </LinearLayout>
+
+                <ImageView style="@style/SettingsChevron" />
+            </LinearLayout>
+
             <TextView style="@style/SettingsSection" android:text="@string/section_data" />
 
             <LinearLayout

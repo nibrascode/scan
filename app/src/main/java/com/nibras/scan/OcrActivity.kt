@@ -3,23 +3,40 @@ package com.nibras.scan
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import android.text.Editable
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextWatcher
+import android.text.style.BackgroundColorSpan
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.nibras.scan.databinding.ActivityOcrBinding
+import com.nibras.scan.ocr.ArabicText
+import com.nibras.scan.ocr.OcrEngine
+import com.nibras.scan.receipt.ReceiptParser
+import com.nibras.scan.receipt.ReceiptsActivity
+import com.nibras.scan.translate.TranslateActivity
+import com.nibras.scan.util.FileUtils
 import com.nibras.scan.util.InsetsUtil
+import com.nibras.scan.util.Library
+import com.nibras.scan.util.OcrIndexer
 import com.nibras.scan.util.SettingsManager
-import com.nibras.scan.util.TesseractHelper
-import com.googlecode.tesseract.android.TessBaseAPI
+import com.nibras.scan.util.SettingsManager.OcrLanguage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
+/**
+ * Text recognition screen: Latin (Azerbaijani/English/Turkish…), Arabic with harakat, Cyrillic.
+ * Copy, share, find-in-text, translate, and "add to receipts" when the text looks like a receipt.
+ */
 class OcrActivity : AppCompatActivity() {
 
     companion object {
@@ -31,44 +48,38 @@ class OcrActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOcrBinding
     private var imagePath: String? = null
     private var pdfPath: String? = null
+    private var rawText: String = ""
+    private var lang = OcrLanguage.LATIN
+    private var job: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityOcrBinding.inflate(layoutInflater)
         setContentView(binding.root)
         InsetsUtil.apply(binding.root, binding.headerOcr)
+        if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) binding.btnBackOcr.scaleX = -1f
+        binding.btnBackOcr.setOnClickListener { finish() }
 
         imagePath = intent.getStringExtra(EXTRA_IMAGE_PATH)
         pdfPath = intent.getStringExtra(EXTRA_PDF_PATH)
+        if (imagePath == null && pdfPath == null) { finish(); return }
+
         binding.btnShareText.setOnClickListener { shareResult() }
-        if (pdfPath != null) {
-            setupPdfMode(pdfPath!!)
-            return
-        }
-        if (imagePath == null) {
-            finish()
-            return
-        }
-
-        binding.chipLangLatin.setOnClickListener {
-            binding.chipLangLatin.isSelected = true
-            binding.chipLangArabic.isSelected = false
-            runLatinOcr()
-        }
-        binding.chipLangArabic.setOnClickListener {
-            binding.chipLangLatin.isSelected = false
-            binding.chipLangArabic.isSelected = true
-            runArabicOcr()
-        }
         binding.btnCopyText.setOnClickListener { copyResultToClipboard() }
-
-        if (SettingsManager.getOcrLanguage(this) == SettingsManager.OcrLanguage.ARABIC) {
-            binding.chipLangArabic.isSelected = true
-            runArabicOcr()
-        } else {
-            binding.chipLangLatin.isSelected = true
-            runLatinOcr()
+        binding.btnTranslate.setOnClickListener { translate() }
+        binding.btnAddReceipt.setOnClickListener { addToReceipts() }
+        binding.chipLangLatin.setOnClickListener { run(OcrLanguage.LATIN, true) }
+        binding.chipLangArabic.setOnClickListener { run(OcrLanguage.ARABIC, true) }
+        binding.chipLangCyrillic.setOnClickListener { run(OcrLanguage.CYRILLIC, true) }
+        binding.chipHarakat.setOnClickListener {
+            SettingsManager.setKeepHarakat(this, !SettingsManager.keepHarakat(this)); render()
         }
+        binding.etFind.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { render() }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+        run(SettingsManager.getOcrLanguage(this), false)
     }
 
     private fun showLoading(show: Boolean) {
@@ -76,105 +87,113 @@ class OcrActivity : AppCompatActivity() {
         binding.tvOcrStatus.visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    /** ML Kit's on-device recognizer - fast, accurate for Latin-script languages
-     * (Azerbaijani, English, etc.), works fully offline once the model is downloaded. */
-    private fun runLatinOcr() {
-        val path = imagePath ?: return
+    private fun run(l: OcrLanguage, force: Boolean) {
+        lang = l
+        binding.chipLangLatin.isSelected = l == OcrLanguage.LATIN
+        binding.chipLangArabic.isSelected = l == OcrLanguage.ARABIC
+        binding.chipLangCyrillic.isSelected = l == OcrLanguage.CYRILLIC
+        val pdf = pdfPath?.let { File(it) }
+        if (pdf != null && !force) {
+            val cached = Library.ocrText(pdf)
+            if (cached.isNotBlank()) { setText(cached); showLoading(false); return }
+        }
+        job?.cancel()
         showLoading(true)
-        binding.tvOcrResult.text = ""
-
-        val image = InputImage.fromFilePath(this, android.net.Uri.fromFile(java.io.File(path)))
-        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        recognizer.process(image)
-            .addOnSuccessListener { result ->
-                showLoading(false)
-                binding.tvOcrResult.text = result.text.ifBlank { getString(R.string.no_text_found) }
-            }
-            .addOnFailureListener { e ->
-                showLoading(false)
-                binding.tvOcrResult.text = getString(R.string.ocr_error, e.message ?: "")
-            }
-    }
-
-    /** Tesseract - used for Arabic, which ML Kit's on-device recognizer does not support.
-     * Requires ara.traineddata to be bundled under assets/tessdata/ (see TesseractHelper). */
-    private fun runArabicOcr() {
-        val path = imagePath ?: return
-        showLoading(true)
-        binding.tvOcrResult.text = ""
-
-        lifecycleScope.launch {
-            val available = withContext(Dispatchers.IO) {
-                TesseractHelper.ensureLanguageAvailable(this@OcrActivity, "ara")
-            }
-            if (!available) {
-                showLoading(false)
-                binding.tvOcrResult.text = getString(R.string.tessdata_missing)
-                return@launch
-            }
-
+        rawText = ""; binding.tvOcrResult.text = ""
+        job = lifecycleScope.launch {
             val text = withContext(Dispatchers.Default) {
-                recognizeWithTesseract(path)
+                runCatching {
+                    if (pdf != null) {
+                        SettingsManager.setOcrLanguage(this@OcrActivity, l)
+                        OcrIndexer.index(this@OcrActivity, pdf)
+                    } else {
+                        val bmp = FileUtils.decodeSampled(imagePath!!, 2400) ?: return@runCatching null
+                        try { OcrEngine.recognize(this@OcrActivity, bmp, l).text } finally { bmp.recycle() }
+                    }
+                }.getOrElse { e -> getString(R.string.ocr_error, e.message ?: "") }
             }
             showLoading(false)
-            binding.tvOcrResult.text = text.ifBlank { getString(R.string.no_text_found) }
+            if (text == null) { binding.tvOcrResult.setText(R.string.import_failed); return@launch }
+            setText(text)
         }
     }
 
-    private fun recognizeWithTesseract(path: String): String {
-        val dataParentDir = TesseractHelper.tessDataParentDir(this).absolutePath
-        val tess = TessBaseAPI()
-        var bitmap: android.graphics.Bitmap? = null
-        return try {
-            val langs = if (TesseractHelper.ensureLanguageAvailable(this, "eng")) "ara+eng" else "ara"
-            if (!tess.init(dataParentDir, langs)) return getString(R.string.tess_init_failed)
-            tess.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
-            bitmap = com.nibras.scan.util.FileUtils.decodeSampled(path, 2000)
-                ?: return getString(R.string.import_failed)
-            tess.setImage(bitmap)
-            tess.getUTF8Text() ?: ""
-        } catch (e: Exception) {
-            getString(R.string.ocr_error, e.message ?: "")
-        } finally {
-            try { tess.recycle() } catch (_: Exception) {}
-            bitmap?.let { if (!it.isRecycled) it.recycle() }
+    private fun setText(text: String) {
+        rawText = text.trim()
+        binding.chipHarakat.visibility = if (ArabicText.hasHarakat(rawText)) View.VISIBLE else View.GONE
+        binding.bannerReceipt.visibility = if (ReceiptParser.looksLikeReceipt(rawText)) View.VISIBLE else View.GONE
+        render()
+    }
+
+    /** Text as shown/copied: optionally without harakat. */
+    private fun displayText(): String =
+        if (SettingsManager.keepHarakat(this)) rawText else ArabicText.stripHarakat(rawText)
+
+    private fun render() {
+        if (rawText.isBlank()) { binding.tvOcrResult.setText(R.string.no_text_found); binding.tvFindCount.text = ""; return }
+        val shown = displayText()
+        binding.chipHarakat.isSelected = SettingsManager.keepHarakat(this)
+        val q = binding.etFind.text?.toString()?.trim().orEmpty()
+        if (q.isEmpty()) { binding.tvOcrResult.text = shown; binding.tvFindCount.text = ""; return }
+        // Match ignoring case, harakat and Azerbaijani dotless-i, highlight in the shown text.
+        val span = SpannableString(shown)
+        val (folded, map) = fold(shown)
+        val needle = fold(q).first
+        var count = 0
+        var from = 0
+        var first = -1
+        while (needle.isNotEmpty()) {
+            val i = folded.indexOf(needle, from)
+            if (i < 0) break
+            val s = map[i]; val e = if (i + needle.length < map.size) map[i + needle.length] else shown.length
+            span.setSpan(BackgroundColorSpan(Color.argb(140, 255, 214, 0)), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            if (first < 0) first = s
+            count++; from = i + needle.length
+        }
+        binding.tvOcrResult.text = span
+        binding.tvFindCount.text = count.toString()
+        if (first >= 0) binding.tvOcrResult.post {
+            val layout = binding.tvOcrResult.layout ?: return@post
+            binding.scrollOcr.smoothScrollTo(0, layout.getLineTop(layout.getLineForOffset(first)))
         }
     }
 
-    private fun setupPdfMode(path: String) {
-        val pdf = java.io.File(path)
-        binding.btnCopyText.setOnClickListener { copyResultToClipboard() }
-        fun run(lang: SettingsManager.OcrLanguage, force: Boolean) {
-            binding.chipLangLatin.isSelected = lang == SettingsManager.OcrLanguage.LATIN
-            binding.chipLangArabic.isSelected = lang == SettingsManager.OcrLanguage.ARABIC
-            val cached = com.nibras.scan.util.Library.ocrText(pdf)
-            if (!force && cached.isNotBlank()) { binding.tvOcrResult.text = cached; showLoading(false); return }
-            showLoading(true)
-            binding.tvOcrResult.text = ""
-            lifecycleScope.launch {
-                val text = withContext(Dispatchers.IO) {
-                    SettingsManager.setOcrLanguage(this@OcrActivity, lang)
-                    runCatching { com.nibras.scan.util.OcrIndexer.index(this@OcrActivity, pdf) }.getOrElse { "" }
-                }
-                showLoading(false)
-                binding.tvOcrResult.text = text.ifBlank { getString(R.string.no_text_found) }
-            }
+    /** Lower-cases and drops combining marks, returning a map from folded index -> original index. */
+    private fun fold(s: String): Pair<String, IntArray> {
+        val sb = StringBuilder(); val map = ArrayList<Int>()
+        s.forEachIndexed { i, c ->
+            if (Character.getType(c) == Character.NON_SPACING_MARK.toInt() || c == '\u0640') return@forEachIndexed
+            val l = when (c) { 'I', 'ı', 'İ' -> 'i'; 'Ə' -> 'ə'; else -> c.lowercaseChar() }
+            sb.append(l); map.add(i)
         }
-        binding.chipLangLatin.setOnClickListener { run(SettingsManager.OcrLanguage.LATIN, true) }
-        binding.chipLangArabic.setOnClickListener { run(SettingsManager.OcrLanguage.ARABIC, true) }
-        run(SettingsManager.getOcrLanguage(this), false)
+        return sb.toString() to map.toIntArray()
+    }
+
+    private fun translate() {
+        val text = displayText()
+        if (text.isBlank()) return
+        startActivity(Intent(this, TranslateActivity::class.java)
+            .putExtra(TranslateActivity.EXTRA_TEXT, text)
+            .putExtra(TranslateActivity.EXTRA_SOURCE_HINT, when (lang) {
+                OcrLanguage.ARABIC -> "ar"; OcrLanguage.CYRILLIC -> "ru"; else -> null
+            }))
+    }
+
+    private fun addToReceipts() {
+        startActivity(Intent(this, ReceiptsActivity::class.java)
+            .putExtra(ReceiptsActivity.EXTRA_TEXT, rawText)
+            .putExtra(ReceiptsActivity.EXTRA_IMAGE, imagePath))
     }
 
     private fun shareResult() {
-        val text = binding.tvOcrResult.text.toString()
+        val text = displayText()
         if (text.isBlank()) return
-        startActivity(android.content.Intent.createChooser(
-            android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(android.content.Intent.EXTRA_TEXT, text), getString(R.string.share)))
+        startActivity(Intent.createChooser(
+            Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), getString(R.string.share)))
     }
 
     private fun copyResultToClipboard() {
-        val text = binding.tvOcrResult.text.toString()
+        val text = displayText()
         if (text.isBlank()) return
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("Nibras Scan OCR", text))

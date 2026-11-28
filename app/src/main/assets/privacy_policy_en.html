@@ -3,7 +3,7 @@ body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;
 h1{color:#0D1B3E;font-size:1.6em}h2{color:#0D1B3E;font-size:1.15em;margin-top:1.6em}
 a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px solid #dde2e8;margin:2em 0}
 </style></head><body><h1>Privacy Policy — Nibras Scan</h1>
-<p class="meta">Last updated: October 31, 2026 &middot; Version 1.1.0 &middot; App: Nibras Scan &middot; Developer: Nibras Code &middot; Website: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Contact: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
+<p class="meta">Last updated: November 28, 2026 &middot; Version 1.2.0 &middot; App: Nibras Scan &middot; Developer: Nibras Code &middot; Website: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Contact: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
 
 <h2>1. Summary</h2>
 <p>Nibras Scan is a document scanner. Everything you scan is processed and stored <b>on your device</b>. We do not run servers for this app, we do not create accounts, we do not show ads and we do not collect, sell or share your personal data.</p>
@@ -12,15 +12,14 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>The developer does not collect or receive your name, e-mail, location, contacts, device identifiers, analytics data, or the content of your scans. The app contains no advertising or analytics SDKs.</p>
 
 <h2>3. Data stored on your device</h2>
-<p>The app stores the following only in its private storage on your device: photos of pages you scan (temporary), the PDF documents and folders you create, text recognised on the device so you can search inside documents (OCR index), the image of the signature you draw (so you can reuse it), your QR/barcode scan history, and your app settings (filter, PDF quality, OCR language, sort order). Passwords you put on PDFs are never stored. This data never leaves your device unless you choose to share it. You can delete it at any time via Settings → Delete all data, clear the QR history via History → Clear, or uninstall the app.</p>
+<p>The app stores the following only in its private storage on your device: photos of pages you scan (temporary), the PDF documents and folders you create, text recognised on the device so you can search inside documents (OCR index), the image of the signature you draw (so you can reuse it), your QR/barcode scan history, and your app settings (filter, PDF quality, OCR language, sort order). Passwords you put on PDFs are never stored. This data never leaves your device unless you choose to share it. You can delete it at any time via Settings → Delete all data, clear the QR history via History → Clear, or uninstall the app. Since version 1.2.0 it also stores, only on your device: your receipt archive (shop, date, amount, category, note and the receipt photo), ID-card copies you create (with any areas you chose to black out permanently removed), the list of private (locked) folders and a salted PBKDF2 hash of your private-folder PIN (never the PIN itself). App data is excluded from Android cloud backup and device transfer.</p>
 
 
 <h2>4. Permissions</h2>
-<p>The camera is used only to photograph the documents you want to scan and to read QR codes/barcodes. Images are not uploaded anywhere. The app does not request the internet permission and does not send your data over the internet; the text-recognition and barcode models are bundled inside the app. Files are read only from the images and PDFs you pick through Android's picker; no broad storage permission is requested.</p>
-
-
+<p>The camera is used only to photograph the documents, receipts, ID cards and book pages you want to scan and to read QR codes/barcodes. Biometric (fingerprint/face) unlock is handled by Android; the app never sees or stores biometric data. Files are read only from the images and PDFs you pick through Android&rsquo;s picker; no broad storage permission is requested.</p>
+<p><b>Internet (since version 1.2.0).</b> The app is offline by default. The only time it uses the internet is when you start a translation and the on-device language pack is not yet installed: Google ML Kit then downloads that model from Google servers (Wi-Fi only by default). Your text, images and documents are never uploaded. The app contains no analytics, advertising or tracking SDKs, and ML Kit&rsquo;s usage-logging component is removed from the app.</p>
 <h2>5. Third-party components</h2>
-<p>Google ML Kit recognises text (OCR) and QR codes/barcodes on your device; the models ship with the app and your images are not sent to Google. Google ML Kit may process limited technical diagnostics as described in the ML Kit data disclosure and Google Privacy Policy. Tesseract OCR (open source) recognises Arabic text, OpenCV detects document edges, and PdfBox-Android creates and password-protects PDFs — all fully offline on your device.</p>
+<p>Google ML Kit recognises text (OCR) and QR codes/barcodes on your device; those models ship with the app and your images are not sent to Google. After you download a language pack (Wi-Fi only by default), Google ML Kit also translates text <b>on your device</b>; the text is not sent to Google for translation. Google ML Kit may process limited technical diagnostics as described in the ML Kit data disclosure and Google Privacy Policy. Tesseract OCR (open source) recognises Arabic text, OpenCV detects document edges, and PdfBox-Android creates and password-protects PDFs — all fully offline on your device.</p>
 
 
 <h2>6. Sharing</h2>

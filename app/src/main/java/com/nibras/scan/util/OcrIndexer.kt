@@ -1,11 +1,8 @@
 package com.nibras.scan.util
 
 import android.content.Context
-import com.google.android.gms.tasks.Tasks
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.googlecode.tesseract.android.TessBaseAPI
+import com.nibras.scan.ocr.OcrEngine
+import com.nibras.scan.ocr.OcrResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -15,8 +12,8 @@ import kotlinx.coroutines.sync.withLock
 import java.io.File
 
 /**
- * Builds the searchable text of a PDF on the device (ML Kit Latin, plus Tesseract
- * Arabic when that OCR language is chosen) and stores it beside the PDF.
+ * Builds the searchable text of a PDF on the device (ML Kit Latin, Tesseract Arabic with
+ * harakat, or Tesseract Cyrillic – whichever OCR language is chosen) and stores it beside the PDF.
  */
 object OcrIndexer {
 
@@ -33,40 +30,34 @@ object OcrIndexer {
 
     /** Blocking; call off the main thread. Returns the recognised text. */
     fun index(context: Context, pdf: File): String {
-        val count = PdfTools.pageCount(pdf)
+        val result = recognizePages(context, pdf, SettingsManager.getOcrLanguage(context), 2000) { _, _ -> }
         val sb = StringBuilder()
-        val arabic = SettingsManager.getOcrLanguage(context) == SettingsManager.OcrLanguage.ARABIC
-        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        try {
-            for (i in 0 until count) {
-                val bmp = PdfTools.renderPage(pdf, i, 2000)
-                try {
-                    val text = if (arabic) tesseract(context, bmp)
-                    else Tasks.await(recognizer.process(InputImage.fromBitmap(bmp, 0))).text
-                    if (count > 1) sb.append("— ").append(i + 1).append(" —\n")
-                    sb.append(text.trim()).append("\n\n")
-                } finally {
-                    bmp.recycle()
-                }
-            }
-        } finally {
-            recognizer.close()
+        result.forEachIndexed { i, r ->
+            if (result.size > 1) sb.append("— ").append(i + 1).append(" —\n")
+            sb.append(r.text.trim()).append("\n\n")
         }
-        val result = sb.toString().trim()
-        if (pdf.exists()) Library.ocrFile(pdf).writeText(result)
-        return result
+        val text = sb.toString().trim()
+        if (pdf.exists()) Library.ocrFile(pdf).writeText(text)
+        return text
     }
 
-    private fun tesseract(context: Context, bmp: android.graphics.Bitmap): String {
-        if (!TesseractHelper.ensureLanguageAvailable(context, "ara")) return ""
-        val tess = TessBaseAPI()
-        return try {
-            val langs = if (TesseractHelper.ensureLanguageAvailable(context, "eng")) "ara+eng" else "ara"
-            if (!tess.init(TesseractHelper.tessDataParentDir(context).absolutePath, langs)) return ""
-            tess.setImage(bmp)
-            tess.getUTF8Text() ?: ""
-        } finally {
-            runCatching { tess.recycle() }
+    /** Recognises every page (rendered at [maxDim]); [onPage] gets each rendered bitmap with its result before it is recycled. */
+    fun recognizePages(
+        context: Context, pdf: File, lang: SettingsManager.OcrLanguage, maxDim: Int,
+        onPage: (android.graphics.Bitmap, OcrResult) -> Unit
+    ): List<OcrResult> {
+        val count = PdfTools.pageCount(pdf)
+        val out = ArrayList<OcrResult>(count)
+        for (i in 0 until count) {
+            val bmp = PdfTools.renderPage(pdf, i, maxDim)
+            try {
+                val r = runCatching { OcrEngine.recognize(context, bmp, lang) }.getOrElse { OcrResult("", emptyList()) }
+                onPage(bmp, r)
+                out.add(r)
+            } finally {
+                if (!bmp.isRecycled) bmp.recycle()
+            }
         }
+        return out
     }
 }
