@@ -14,6 +14,10 @@ RES = os.path.join(HERE, "..", "..", "app", "src", "main", "res")
 sys.path.insert(0, HERE)
 from new_strings import S, UPDATED  # noqa
 
+DROP = {"translate_online", "translate_offline", "translate_online_not_configured",
+        "translate_online_consent_title", "translate_online_consent", "translate_online_failed",
+        "setting_online_translate", "setting_online_translate_desc"}
+
 # resource dir -> Google MT target code
 LOCALES = {
     "values-en-rGB": None, "values-tr": "tr", "values-ru": "ru", "values-ar": "ar", "values-de": "de", "values-fr": "fr",
@@ -118,10 +122,6 @@ def head_version(d):
 
 # Hand fixes where MT left English or was weak.
 OVERRIDES = {
-    ("values-kk", "translate_offline_substitute"): "Офлайн үлгілерде әлі %1$s жоқ, сондықтан бұл офлайн аударма %2$s тілінде. Нақты %1$s үшін онлайн аударманы қосыңыз.",
-    ("values-kk", "translate_engine_desc"): "Офлайн режимде бәрі телефоныңызда қалады. Онлайн ең жақсы сапаны (және нақты әзірбайжан тілін) береді, бірақ мәтінді Nibras серверіне жібереді.",
-    ("values-kk", "translate_online_not_configured"): "Бұл нұсқада онлайн аударма қолжетімді емес. Офлайн аударма жұмыс істейді.",
-    ("values-kk", "translate_online_consent"): "Аудару түймесін басқанда, тек аударылатын мәтін шифрланған байланыс арқылы Nibras аударма серверіне жіберіледі, ол оны AI үлгісімен аударады. Мәтін сақталмайды және басқа мақсатта пайдаланылмайды. Сканерлеулер, суреттер және құжаттар телефоннан шықпайды. Мұны кез келген уақытта Баптаулардан өшіре аласыз.",
 }
 NON_LATIN = {"ru", "ar", "uk", "kk", "hi", "ur", "zh-CN", "zh-TW", "ja", "ko", "th"}
 
@@ -129,7 +129,7 @@ NON_LATIN = {"ru", "ar", "uk", "kk", "hi", "ur", "zh-CN", "zh-TW", "ja", "ko", "
 def main():
     base = read(os.path.join(RES, "values", "strings.xml"))
     en = read(os.path.join(RES, "values-en", "strings.xml"))
-    order = list(base.keys())
+    order = [k for k in base.keys() if k not in DROP]
     for k, (e, a) in list(S.items()) + list(UPDATED.items()):
         base[k] = a; en[k] = e
         if k not in order:

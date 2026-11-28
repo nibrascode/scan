@@ -3,9 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- Offline by default. INTERNET is used ONLY when the user explicitly (1) turns on online
-         translation and taps Translate, or (2) downloads an offline translation model.
-         Scans, OCR, receipts, ID cards and folders never leave the device. -->
+    <!-- Translation, OCR, receipts, ID cards and folders all run on the device. INTERNET
+         and ACCESS_NETWORK_STATE are declared only so the user can download an on-device
+         ML Kit translation language pack (Wi-Fi only by default). No text, images or
+         documents are uploaded. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />

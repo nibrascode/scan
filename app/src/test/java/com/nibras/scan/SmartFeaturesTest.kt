@@ -113,6 +113,17 @@ class SmartFeaturesTest {
         }
     }
 
+    // ------------------------------------------------------------------ bilingual PDF wrap
+
+    @Test fun bilingualPdfWrapsWordsAndKeepsParagraphs() {
+        val lines = com.nibras.scan.translate.BilingualPdf.wrap(
+            "one two three four\n\nHello",
+            { s -> s.length * 10f },
+            80f
+        )
+        assertEquals(listOf("one two", "three", "four", "", "Hello"), lines)
+    }
+
     // ------------------------------------------------------------------ translation routing
 
     @Test fun offlineFallbacksForMissingLanguages() {
@@ -122,7 +133,6 @@ class SmartFeaturesTest {
         assertFalse(TranslateLangs.offlineIsSubstitute("ru"))
         assertEquals("id", TranslateLangs.offlineFor("in"))
         assertEquals("zh", TranslateLangs.offlineFor("zh-TW"))
-        assertTrue(TranslateLangs.isOnlineSupported("az"))
         assertEquals("az", TranslateLangs.defaultTarget("az"))
         assertEquals("az", TranslateLangs.defaultTarget("xx"))
         assertEquals("ru", TranslateLangs.defaultTarget("ru"))

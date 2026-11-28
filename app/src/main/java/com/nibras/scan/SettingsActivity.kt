@@ -43,7 +43,6 @@ class SettingsActivity : AppCompatActivity() {
         binding.rowRate.setOnClickListener { rateApp() }
         binding.rowContact.setOnClickListener { contactSupport() }
         binding.rowHarakat.setOnClickListener { SettingsManager.setKeepHarakat(this, !SettingsManager.keepHarakat(this)); refreshValues() }
-        binding.rowOnlineTranslate.setOnClickListener { toggleOnline() }
         binding.rowModels.setOnClickListener { manageModels() }
         binding.rowPin.setOnClickListener { com.nibras.scan.security.LockPrompt.createPin(this) { refreshValues() } }
         binding.rowBiometric.setOnClickListener {
@@ -85,13 +84,6 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun onOff(on: Boolean) = getString(if (on) R.string.state_on else R.string.state_off)
 
-    private fun toggleOnline() {
-        if (SettingsManager.isOnlineTranslate(this)) { SettingsManager.setOnlineTranslate(this, false); refreshValues(); return }
-        AlertDialog.Builder(this).setTitle(R.string.translate_online_consent_title).setMessage(R.string.translate_online_consent)
-            .setPositiveButton(R.string.privacy_dialog_agree) { _, _ -> SettingsManager.setOnlineTranslate(this, true); refreshValues() }
-            .setNegativeButton(R.string.cancel, null).show()
-    }
-
     private fun manageModels() {
         Thread {
             val langs = com.nibras.scan.translate.OfflineTranslator.downloadedLanguages().filter { it != "en" }
@@ -116,7 +108,6 @@ class SettingsActivity : AppCompatActivity() {
         binding.tvQualityValue.text = qualityLabel(SettingsManager.getPdfQuality(this))
         binding.tvOcrLangValue.text = langLabel(SettingsManager.getOcrLanguage(this))
         binding.tvHarakatValue.text = onOff(SettingsManager.keepHarakat(this))
-        binding.tvOnlineTranslateValue.text = onOff(SettingsManager.isOnlineTranslate(this)) + " · " + getString(R.string.setting_online_translate_desc)
         binding.tvModelsValue.text = getString(R.string.setting_offline_models_desc)
         binding.tvPinValue.text = getString(if (com.nibras.scan.security.LockManager.hasPin(this)) R.string.pin_set else R.string.pin_not_set)
         binding.tvBiometricValue.text = onOff(com.nibras.scan.security.LockManager.useBiometric(this))

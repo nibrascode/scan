@@ -6,7 +6,7 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p class="meta">Effective date: September 28, 2026 &middot; Developer: Nibras Code &middot; Website: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Contact: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
 
 <h2>1. Summary</h2>
-<p>Nibras Scan is a document scanner. Everything you scan is processed and stored <b>on your device</b>. Apart from the optional online translation described below, we do not run servers that receive your data, we do not create accounts, we do not show ads and we do not collect, sell or share your personal data.</p>
+<p>Nibras Scan is a document scanner. Everything you scan is processed and stored <b>on your device</b>. We do not run servers for this app, we do not create accounts, we do not show ads and we do not collect, sell or share your personal data.</p>
 
 <h2>2. Information we do not collect</h2>
 <p>The developer does not collect or receive your name, e-mail, location, contacts, device identifiers, analytics data, or the content of your scans. The app contains no advertising or analytics SDKs.</p>
@@ -17,12 +17,12 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <h2>4. Permissions</h2>
 <ul>
 <li><b>Camera</b> &mdash; used only to photograph the documents you want to scan. Images are not uploaded anywhere.</li>
-<li><b>Internet</b> &mdash; the app itself does not send your data over the internet. This permission is declared because Google&rsquo;s ML Kit text-recognition component may download its on-device recognition model through Google Play services the first time it is used.</li>
+<li><b>Internet</b> &mdash; the app is offline by default and never uploads your text, images or documents. This permission is declared only so that, when you start a translation, Google ML Kit can download an on-device language pack from Google servers (Wi-Fi only by default).</li>
 </ul>
 
 <h2>5. Third-party components</h2>
 <ul>
-<li><b>Google ML Kit (text recognition)</b> &mdash; recognises text on your device. Text recognition runs on-device; your images are not sent to Google for recognition. Google may process technical information (for example model download and diagnostics) as described in the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><b>Google ML Kit (text recognition and on-device translation)</b> &mdash; recognises text and, after you download a language pack (Wi-Fi only by default), translates it on your device. Images and the text you translate are not sent to Google for recognition or translation. Google may process technical information (for example model download and diagnostics) as described in the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 <li><b>Tesseract OCR</b> (open source) &mdash; used for Arabic text recognition, runs fully offline on your device.</li>
 </ul>
 
@@ -57,12 +57,12 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <h2>4. İcazələr</h2>
 <ul>
 <li><b>Kamera</b> &mdash; yalnız skan etmək istədiyiniz sənədləri çəkmək üçün. Şəkillər heç bir yerə yüklənmir.</li>
-<li><b>İnternet</b> &mdash; tətbiqin özü məlumatlarınızı internetə göndərmir. Bu icazə Google ML Kit mətn tanıma komponentinin cihaz üzərində işləyən modelini ilk istifadədə Google Play xidmətləri vasitəsilə yükləyə bilməsi üçün elan olunub.</li>
+<li><b>İnternet</b> &mdash; tətbiq susmaya görə oflayndır və mətn, şəkil və ya sənədinizi heç vaxt göndərmir. Bu icazə yalnız siz tərcüməyə başlayanda Google ML Kit-in cihazdakı dil paketini Google serverlərindən yükləyə bilməsi üçündür (susmaya görə yalnız Wi-Fi).</li>
 </ul>
 
 <h2>5. Üçüncü tərəf komponentlər</h2>
 <ul>
-<li><b>Google ML Kit (mətn tanıma)</b> &mdash; mətni cihazınızda tanıyır. Şəkilləriniz tanıma üçün Google-a göndərilmir. Google texniki məlumatları (məsələn model yükləmə və diaqnostika) <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> və <a href="https://policies.google.com/privacy">Google Məxfilik Siyasəti</a> əsasında emal edə bilər.</li>
+<li><b>Google ML Kit (mətn tanıma və cihazdakı tərcümə)</b> &mdash; mətni cihazınızda tanıyır və dil paketini yüklədikdən sonra (susmaya görə yalnız Wi-Fi) cihazınızda tərcümə edir. Şəkilləriniz və tərcümə etdiyiniz mətn tanıma və ya tərcümə üçün Google-a göndərilmir. Google texniki məlumatları (məsələn model yükləmə və diaqnostika) <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> və <a href="https://policies.google.com/privacy">Google Məxfilik Siyasəti</a> əsasında emal edə bilər.</li>
 <li><b>Tesseract OCR</b> (açıq mənbə) &mdash; Ərəb mətninin tanınması üçün, tam offline, cihazınızda işləyir.</li>
 </ul>
 

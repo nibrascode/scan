@@ -47,18 +47,10 @@ object SettingsManager {
 
     // ---------------------------------------------------------------- 1.2 features
 
-    private const val KEY_ONLINE_TRANSLATE = "online_translate"
-    private const val KEY_ONLINE_ASKED = "online_translate_asked"
     private const val KEY_TARGET_LANG = "translate_target"
     private const val KEY_KEEP_HARAKAT = "keep_harakat"
     private const val KEY_WIFI_MODELS = "wifi_only_models"
     private const val KEY_ONBOARDING = "onboarding_done_v12"
-
-    /** Online (server) translation is OFF by default – the app is fully offline until the user opts in. */
-    fun isOnlineTranslate(c: Context) = prefs(c).getBoolean(KEY_ONLINE_TRANSLATE, false)
-    fun setOnlineTranslate(c: Context, on: Boolean) =
-        prefs(c).edit().putBoolean(KEY_ONLINE_TRANSLATE, on).putBoolean(KEY_ONLINE_ASKED, true).apply()
-    fun onlineTranslateAsked(c: Context) = prefs(c).getBoolean(KEY_ONLINE_ASKED, false)
 
     fun getTargetLanguage(c: Context): String? = prefs(c).getString(KEY_TARGET_LANG, null)
     fun setTargetLanguage(c: Context, tag: String) = prefs(c).edit().putString(KEY_TARGET_LANG, tag).apply()

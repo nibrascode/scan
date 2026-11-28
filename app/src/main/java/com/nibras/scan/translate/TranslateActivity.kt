@@ -6,8 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -31,23 +29,23 @@ import com.nibras.scan.ocr.OcrEngine
 import com.nibras.scan.tools.Ui
 import com.nibras.scan.util.FileUtils
 import com.nibras.scan.util.InsetsUtil
+import com.nibras.scan.util.Library
 import com.nibras.scan.util.SettingsManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Scan-to-translate. Two engines:
- *  - Online (opt-in): Nibras Edge Function with an AI model – best quality, real Azerbaijani.
- *  - Offline: ML Kit on-device models – private, no internet after a one-time model download.
- * If online fails (no network / server off) it falls back to offline automatically.
+ * Scan-to-translate, fully on the phone (ML Kit). After a one-time language-pack
+ * download, no internet is used. Azerbaijani, Kazakh and Uzbek are not in the
+ * on-device models, so those directions fall back to Turkish and the UI says so.
+ * The result can be saved as a bilingual study PDF in the library.
  */
 class TranslateActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_TEXT = "text"
         const val EXTRA_SOURCE_HINT = "source_hint"
-        /** Start by capturing a photo (home "Scan & translate" tool). */
         const val EXTRA_CAPTURE = "capture"
     }
 
@@ -58,9 +56,6 @@ class TranslateActivity : AppCompatActivity() {
     private lateinit var progress: ProgressBar
     private lateinit var srcSpinner: Spinner
     private lateinit var tgtSpinner: Spinner
-    private lateinit var chipOnline: TextView
-    private lateinit var chipOffline: TextView
-    private var online = false
     private var sourceHint: String? = null
     private var ocrLang = SettingsManager.OcrLanguage.ARABIC
 
@@ -77,18 +72,12 @@ class TranslateActivity : AppCompatActivity() {
         scroll.addView(col)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
-        // Engine chips
-        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        chipOnline = chip(getString(R.string.translate_online)) { chooseOnline() }
-        chipOffline = chip(getString(R.string.translate_offline)) { setOnline(false) }
-        chips.addView(chipOffline); chips.addView(chipOnline)
-        col.addView(chips)
         col.addView(TextView(this).apply {
-            setText(R.string.translate_engine_desc); setTextColor(ContextCompat.getColor(context, R.color.gray_medium)); textSize = 12.5f
-            setPadding(dp(4), dp(6), dp(4), 0)
+            setText(R.string.translate_engine_desc)
+            setTextColor(ContextCompat.getColor(context, R.color.gray_medium)); textSize = 12.5f
+            setPadding(dp(4), dp(2), dp(4), dp(4))
         })
 
-        // Languages
         val names = listOf(getString(R.string.translate_auto)) + langs.map { it.second }
         srcSpinner = Spinner(this).apply { adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, names) }
         tgtSpinner = Spinner(this).apply { adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, langs.map { it.second }) }
@@ -107,10 +96,8 @@ class TranslateActivity : AppCompatActivity() {
             hint = getString(R.string.translate_input_hint); textDirection = View.TEXT_DIRECTION_ANY_RTL
             setBackgroundColor(Color.TRANSPARENT)
         }
-        val inCard = Ui.card(this).apply { addView(input) }
-        col.addView(inCard, Ui.lp(-1, -2).apply { topMargin = dp(12) })
+        col.addView(Ui.card(this).apply { addView(input) }, Ui.lp(-1, -2).apply { topMargin = dp(12) })
         col.addView(Ui.secondaryButton(this, getString(R.string.translate_scan_photo)) { scanPhoto() }, Ui.lp(-1, dp(44)).apply { topMargin = dp(10) })
-
         col.addView(Ui.primaryButton(this, getString(R.string.translate)) { translate() }, Ui.lp(-1, dp(50)).apply { topMargin = dp(12) })
         progress = ProgressBar(this).apply { visibility = View.GONE }
         col.addView(progress, LinearLayout.LayoutParams(-2, -2).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(12) })
@@ -131,10 +118,11 @@ class TranslateActivity : AppCompatActivity() {
             actions.addView(Ui.secondaryButton(this@TranslateActivity, getString(R.string.share)) { share() },
                 LinearLayout.LayoutParams(0, dp(40), 1f).apply { marginStart = dp(8) })
             addView(actions, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            addView(Ui.secondaryButton(this@TranslateActivity, getString(R.string.translate_save_pdf)) { savePdf() },
+                LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(8) })
         }
         col.addView(outCard, Ui.lp(-1, -2).apply { topMargin = dp(14) })
 
-        // Defaults
         sourceHint = intent.getStringExtra(EXTRA_SOURCE_HINT)
         input.setText(intent.getStringExtra(EXTRA_TEXT).orEmpty())
         srcSpinner.setSelection(sourceHint?.let { h -> langs.indexOfFirst { it.first == h } + 1 }?.coerceAtLeast(0) ?: 0)
@@ -145,32 +133,10 @@ class TranslateActivity : AppCompatActivity() {
             override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) = SettingsManager.setTargetLanguage(this@TranslateActivity, langs[pos].first)
             override fun onNothingSelected(p: AdapterView<*>?) {}
         }
-        setOnline(SettingsManager.isOnlineTranslate(this) && OnlineTranslator.isConfigured())
-        if (!OnlineTranslator.isConfigured()) chipOnline.alpha = 0.4f
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_CAPTURE, false)) scanPhoto()
     }
 
     private fun dp(v: Int) = Ui.dp(this, v)
-
-    private fun chip(label: String, onClick: () -> Unit) = TextView(this).apply {
-        text = label; setBackgroundResource(R.drawable.bg_chip); setTextColor(Color.WHITE); textSize = 13.5f
-        setPadding(dp(16), dp(9), dp(16), dp(9)); setOnClickListener { onClick() }
-        layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) }
-    }
-
-    private fun setOnline(on: Boolean) {
-        online = on
-        chipOnline.isSelected = on; chipOffline.isSelected = !on
-    }
-
-    private fun chooseOnline() {
-        if (!OnlineTranslator.isConfigured()) { Toast.makeText(this, R.string.translate_online_not_configured, Toast.LENGTH_LONG).show(); return }
-        if (SettingsManager.isOnlineTranslate(this)) { setOnline(true); return }
-        AlertDialog.Builder(this).setTitle(R.string.translate_online_consent_title)
-            .setMessage(R.string.translate_online_consent)
-            .setPositiveButton(R.string.privacy_dialog_agree) { _, _ -> SettingsManager.setOnlineTranslate(this, true); setOnline(true) }
-            .setNegativeButton(R.string.cancel, null).show()
-    }
 
     private fun swap() {
         val s = srcSpinner.selectedItemPosition
@@ -204,12 +170,6 @@ class TranslateActivity : AppCompatActivity() {
         }
     }
 
-    private fun hasNetwork(): Boolean {
-        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-    }
-
     private fun translate() {
         val text = input.text?.toString()?.trim().orEmpty()
         if (text.isBlank()) return
@@ -218,13 +178,6 @@ class TranslateActivity : AppCompatActivity() {
         progress.visibility = View.VISIBLE; note.visibility = View.GONE; output.text = ""
         lifecycleScope.launch {
             val source = chosenSource ?: withContext(Dispatchers.Default) { OfflineTranslator.detect(text) } ?: sourceHint
-            if (online && hasNetwork()) {
-                val r = withContext(Dispatchers.IO) {
-                    runCatching { OnlineTranslator.translate(text, source, target, versionName()) }.getOrNull()
-                }
-                if (r != null) { show(r.text, null); return@launch }
-                showNote(getString(R.string.translate_online_failed))
-            }
             offline(text, source, target)
         }
     }
@@ -268,6 +221,36 @@ class TranslateActivity : AppCompatActivity() {
         }
     }
 
+    private fun savePdf() {
+        val src = input.text?.toString()?.trim().orEmpty()
+        val tgt = output.text?.toString()?.trim().orEmpty()
+        if (src.isBlank() || tgt.isBlank()) {
+            Toast.makeText(this, R.string.translate_save_pdf_need, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val srcPos = srcSpinner.selectedItemPosition
+        val srcLabel = getString(R.string.translate_original) + " · " +
+            if (srcPos == 0) getString(R.string.translate_auto) else langs[srcPos - 1].second
+        val tgtLabel = getString(R.string.translate_result) + " · " + langs[tgtSpinner.selectedItemPosition].second
+        progress.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            val dest = withContext(Dispatchers.IO) {
+                runCatching {
+                    val f = Library.uniqueFile(FileUtils.documentsDir(this@TranslateActivity), "TR_" + FileUtils.defaultDocumentName().substringAfter('_'))
+                    BilingualPdf.write(this@TranslateActivity, f, getString(R.string.translate_title), srcLabel, src, tgtLabel, tgt)
+                    Library.ocrFile(f).writeText("$src\n\n$tgt")
+                    f
+                }.getOrNull()
+            }
+            progress.visibility = View.GONE
+            if (dest == null) Toast.makeText(this@TranslateActivity, R.string.pdf_failed, Toast.LENGTH_LONG).show()
+            else {
+                Toast.makeText(this@TranslateActivity, getString(R.string.saved_as, dest.name), Toast.LENGTH_LONG).show()
+                startActivity(Intent.createChooser(FileUtils.buildShareIntent(this@TranslateActivity, dest), getString(R.string.share)))
+            }
+        }
+    }
+
     private fun show(text: String, n: String?) {
         progress.visibility = View.GONE
         output.text = text
@@ -275,8 +258,6 @@ class TranslateActivity : AppCompatActivity() {
     }
 
     private fun showNote(s: String) { note.text = s; note.visibility = View.VISIBLE }
-
-    private fun versionName() = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "1.2"
 
     private fun copy() {
         val t = output.text?.toString().orEmpty(); if (t.isBlank()) return

@@ -14,12 +14,7 @@ android {
         versionCode 4
         versionName "1.2.0"
 
-        // Online scan-to-translate endpoint (Supabase Edge Function). No API key is shipped:
-        // the function holds the AI key as a server secret. Override with -PtranslateUrl=...
-        def translateUrl = project.findProperty("translateUrl") ?: System.getenv("NIBRAS_TRANSLATE_URL") ?: "https://rbnhwyvpuobdmgqjdiyj.supabase.co/functions/v1/nibras-scan-translate"
-        buildConfigField "String", "TRANSLATE_URL", "\"${translateUrl}\""
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             debugSymbolLevel 'SYMBOL_TABLE'
             // Standalone APK for Huawei AppGallery: ARM only (all Huawei phones), keeps the download small.

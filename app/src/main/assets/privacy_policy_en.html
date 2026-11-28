@@ -6,7 +6,7 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p class="meta">Last updated: November 28, 2026 &middot; Version 1.2.0 &middot; App: Nibras Scan &middot; Developer: Nibras Code &middot; Website: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Contact: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
 
 <h2>1. Summary</h2>
-<p>Nibras Scan is a document scanner. Everything you scan is processed and stored <b>on your device</b>. Apart from the optional online translation described below, we do not run servers that receive your data, we do not create accounts, we do not show ads and we do not collect, sell or share your personal data.</p>
+<p>Nibras Scan is a document scanner. Everything you scan is processed and stored <b>on your device</b>. We do not run servers for this app, we do not create accounts, we do not show ads and we do not collect, sell or share your personal data.</p>
 
 <h2>2. Information we do not collect</h2>
 <p>The developer does not collect or receive your name, e-mail, location, contacts, device identifiers, analytics data, or the content of your scans. The app contains no advertising or analytics SDKs.</p>
@@ -17,11 +17,9 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 
 <h2>4. Permissions</h2>
 <p>The camera is used only to photograph the documents, receipts, ID cards and book pages you want to scan and to read QR codes/barcodes. Biometric (fingerprint/face) unlock is handled by Android; the app never sees or stores biometric data. Files are read only from the images and PDFs you pick through Android&rsquo;s picker; no broad storage permission is requested.</p>
-<p><b>Internet (since version 1.2.0).</b> The app is offline by default. It uses the internet only in two cases that you start yourself: (1) <b>online translation</b> &ndash; off by default; only after you turn it on and tap <i>Translate</i>, the text you chose to translate (never images or documents) is sent over HTTPS to the Nibras translation service (a Supabase Edge Function operated by the developer), which passes it to an AI translation model (Google Gemini API) and returns the result; the text is not stored or logged by Nibras and is not used for anything else; (2) <b>offline language packs</b> &ndash; when you translate offline for the first time, Google ML Kit downloads the language model from Google servers (Wi-Fi only by default). The app contains no analytics, advertising or tracking SDKs, and ML Kit&rsquo;s usage-logging component is removed from the app.</p>
-
-
+<p><b>Internet (since version 1.2.0).</b> The app is offline by default. The only time it uses the internet is when you start a translation and the on-device language pack is not yet installed: Google ML Kit then downloads that model from Google servers (Wi-Fi only by default). Your text, images and documents are never uploaded. The app contains no analytics, advertising or tracking SDKs, and ML Kit&rsquo;s usage-logging component is removed from the app.</p>
 <h2>5. Third-party components</h2>
-<p>Google ML Kit recognises text (OCR) and QR codes/barcodes on your device; the models ship with the app and your images are not sent to Google. Google ML Kit may process limited technical diagnostics as described in the ML Kit data disclosure and Google Privacy Policy. Tesseract OCR (open source) recognises Arabic text, OpenCV detects document edges, and PdfBox-Android creates and password-protects PDFs — all fully offline on your device.</p>
+<p>Google ML Kit recognises text (OCR) and QR codes/barcodes on your device; those models ship with the app and your images are not sent to Google. After you download a language pack (Wi-Fi only by default), Google ML Kit also translates text <b>on your device</b>; the text is not sent to Google for translation. Google ML Kit may process limited technical diagnostics as described in the ML Kit data disclosure and Google Privacy Policy. Tesseract OCR (open source) recognises Arabic text, OpenCV detects document edges, and PdfBox-Android creates and password-protects PDFs — all fully offline on your device.</p>
 
 
 <h2>6. Sharing</h2>

@@ -1,10 +1,9 @@
 package com.nibras.scan.translate
 
 /**
- * Languages offered for scan-to-translate. Online (server AI) supports all of them.
- * Offline uses Google ML Kit on-device models, which have no Azerbaijani, Kazakh or Uzbek:
- * for those the offline engine translates into the closest supported language (Turkish)
- * and the UI says so.
+ * Languages offered for scan-to-translate. Translation uses Google ML Kit on-device models,
+ * which have no Azerbaijani, Kazakh or Uzbek: for those the engine translates into the
+ * closest supported language (Turkish) and the UI says so.
  */
 object TranslateLangs {
 
@@ -26,12 +25,10 @@ object TranslateLangs {
 
     fun base(tag: String): String = tag.substringBefore('-').substringBefore('_').lowercase().let { if (it == "in") "id" else it }
 
-    fun isOnlineSupported(tag: String) = ALL.any { it.first == base(tag) }
-
-    /** Offline engine language for [tag], or null if impossible. */
+    /** On-device engine language for [tag], or null if impossible. */
     fun offlineFor(tag: String): String? = base(tag).let { b -> if (b in MLKIT) b else FALLBACK[b] }
 
-    /** True when the offline result will be in a different language than asked (e.g. az -> tr). */
+    /** True when the on-device result will be in a different language than asked (e.g. az -> tr). */
     fun offlineIsSubstitute(tag: String): Boolean = offlineFor(tag).let { it != null && it != base(tag) }
 
     fun name(tag: String): String = ALL.firstOrNull { it.first == base(tag) }?.second ?: tag

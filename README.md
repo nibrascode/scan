@@ -15,7 +15,7 @@ OpenCV və ehtiyat kənar tapma, qalereya, flaş, yarımçıq skanın saxlanmas�
 ## 1.2.0 (versionCode 4) — fərqləndirici funksiyalar
 - **Hərəkəli ərəb OCR** (Tesseract *best* `ara`), Azərbaycan/Latın (ML Kit), Kiril (`rus`); mətndə axtarış, kopyala/paylaş, hərəkələri göstər/gizlət; **axtarıla bilən PDF** (görünməz mətn qatı, Noto şriftləri daxildir).
 - **Kitab rejimi**: açıq kitabın bir şəkli → onurğa tapılır, iki səhifəyə bölünür, əyri sətirlər düzləndirilir (`book/BookProcessor.kt`).
-- **Skan et və tərcümə et**: onlayn (istəyə bağlı, Supabase Edge Function + AI, tətbiqdə açar yoxdur) və oflayn (ML Kit; Azərbaycan dili olmadığı üçün oflayn türkcəyə düşür və bunu deyir). Backend: `supabase/`.
+- **Skan et və tərcümə et**: yalnız telefonda (ML Kit). Dil paketi bir dəfə yüklənir (susmaya görə Wi-Fi). Azərbaycan, qazax və özbək dilləri oflayn modellərdə olmadığı üçün o istiqamət türkcəyə düşür və tətbiq bunu deyir. Nəticəni **ikidilli PDF** kimi saxlamaq olar.
 - **Qəbz arxivi**: qəbzi tanıma, mağaza/tarix/məbləğ/valyuta/kateqoriya, aylıq hesabat, CSV və PDF ixrac.
 - **Vəsiqə rejimi**: ön + arxa real ölçüdə bir A4-də, avtomatik + əl ilə qaralama (piksellər silinir).
 - **Məxfi qovluqlar**: barmaq izi/üz və ya PIN (PBKDF2), kilidli qovluqlar axtarışda görünmür; backup söndürülüb; ML Kit telemetriyası çıxarılıb.

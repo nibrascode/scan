@@ -215,31 +215,6 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/rowOnlineTranslate"
-                style="@style/SettingsRow"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_settings_card">
-
-                <ImageView
-                    style="@style/SettingsIconBox"
-                    android:backgroundTint="@color/mode_translate"
-                    android:src="@drawable/ic_language" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView style="@style/SettingsTitle" android:text="@string/setting_online_translate" />
-                    <TextView android:id="@+id/tvOnlineTranslateValue" style="@style/SettingsValue" />
-                </LinearLayout>
-
-                <ImageView style="@style/SettingsChevron" />
-            </LinearLayout>
-
-            <LinearLayout
                 android:id="@+id/rowModels"
                 style="@style/SettingsRow"
                 android:layout_marginBottom="10dp"
