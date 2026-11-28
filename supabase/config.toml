@@ -1,0 +1,3 @@
+# Only the Nibras Scan function lives in this repo. Deploy into the project you choose (see README.md).
+[functions.nibras-scan-translate]
+verify_jwt = false

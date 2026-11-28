@@ -26,18 +26,31 @@ object TesseractHelper {
 
     /** Returns true if the requested language file is available (either already copied,
      * or successfully copied from assets just now). */
+    /** Bump when bundled .traineddata files change (1.2.0: Arabic "best" model + Russian). */
+    private const val ASSETS_VERSION = 2
+
+    private fun refreshIfOutdated(context: Context) {
+        val prefs = context.getSharedPreferences("nibras_tess", Context.MODE_PRIVATE)
+        if (prefs.getInt("v", 0) == ASSETS_VERSION) return
+        File(tessDataParentDir(context), "tessdata").listFiles()?.forEach { it.delete() }
+        prefs.edit().putInt("v", ASSETS_VERSION).apply()
+    }
+
+    @Synchronized
     fun ensureLanguageAvailable(context: Context, languageCode: String): Boolean {
+        refreshIfOutdated(context)
         val parentDir = tessDataParentDir(context)
         val targetFile = File(parentDir, "tessdata/$languageCode.traineddata")
         if (targetFile.exists()) return true
 
         return try {
+            val tmp = File(targetFile.path + ".part")
             context.assets.open("tessdata/$languageCode.traineddata").use { input ->
-                FileOutputStream(targetFile).use { output ->
+                FileOutputStream(tmp).use { output ->
                     input.copyTo(output)
                 }
             }
-            true
+            tmp.renameTo(targetFile)
         } catch (e: Exception) {
             // Language file was not bundled in assets/tessdata/ - see class doc above.
             false

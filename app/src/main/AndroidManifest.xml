@@ -3,9 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- Fully offline app: ML Kit models are bundled. Drop the INTERNET permission that
-         ML Kit's diagnostics library would otherwise merge in. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Offline by default. INTERNET is used ONLY when the user explicitly (1) turns on online
+         translation and taps Translate, or (2) downloads an offline translation model.
+         Scans, OCR, receipts, ID cards and folders never leave the device. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-feature android:name="android.hardware.camera.any" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
@@ -18,7 +21,9 @@
 
     <application
         android:name=".NibrasScanApp"
-        android:allowBackup="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:largeHeap="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -57,6 +62,22 @@
         <activity android:name=".tools.QrScanActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".tools.QrHistoryActivity" android:exported="false" />
         <activity android:name=".tools.SignActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".OnboardingActivity" android:exported="false" />
+        <activity android:name=".translate.TranslateActivity" android:exported="false" />
+        <activity android:name=".receipt.ReceiptsActivity" android:exported="false" />
+        <activity android:name=".idcard.IdCardActivity" android:exported="false" />
+
+        <!-- No analytics / telemetry: ML Kit's usage-logging transport (Firebase datatransport)
+             is removed so nothing is reported to Google, even though INTERNET is declared. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            tools:node="remove" />
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            tools:node="remove" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
