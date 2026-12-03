@@ -14,3 +14,4 @@ secrets/
 *.aab
 .kotlin/
 __pycache__/
+local-build.log

@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">Kualiti PDF</string>
     <string name="setting_ocr_language">bahasa OCR</string>
     <string name="setting_delete_data">Padam semua data</string>
-    <string name="setting_delete_data_desc">Mengalih keluar semua dokumen yang disimpan dan imej sementara</string>
-    <string name="delete_all_confirm">Semua dokumen dan imej akan dipadamkan secara kekal. teruskan?</string>
+    <string name="setting_delete_data_desc">Memadam dokumen, resit, tandatangan, sejarah QR, PIN dan tetapan</string>
+    <string name="delete_all_confirm">Semua dokumen, resit, tandatangan tersimpan, sejarah QR, PIN folder peribadi dan tetapan akan dipadam secara kekal daripada peranti ini. Teruskan?</string>
     <string name="all_data_deleted">Semua data dipadamkan</string>
     <string name="quality_low">Rendah (fail kecil)</string>
     <string name="quality_medium">Sederhana</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Simpan PDF dwibahasa</string>
     <string name="translate_save_pdf_need">Terjemah teks dahulu, kemudian simpan PDF dwibahasa.</string>
     <string name="translate_original">Asal</string>
+    <string name="camera_rationale_title">Akses kamera</string>
+    <string name="camera_rationale_message">Nibras Scan menggunakan kamera hanya untuk memotret dokumen, resit, kad pengenalan, halaman buku dan kod QR yang anda pilih untuk diimbas. Foto kekal pada peranti anda dan tidak pernah dimuat naik.</string>
+    <string name="camera_rationale_continue">Teruskan</string>
+    <string name="idcard_disclaimer">Untuk kegunaan peribadi sahaja. Salinan yang dibuat dengan aplikasi ini bukan dokumen rasmi atau yang disahkan dan tidak dikeluarkan oleh mana-mana pihak berkuasa. Salin hanya dokumen milik anda dan kongsikan dengan berhati-hati.</string>
 </resources>

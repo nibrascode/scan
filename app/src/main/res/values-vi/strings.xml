@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">chất lượng PDF</string>
     <string name="setting_ocr_language">ngôn ngữ OCR</string>
     <string name="setting_delete_data">Xóa tất cả dữ liệu</string>
-    <string name="setting_delete_data_desc">Xóa tất cả tài liệu đã lưu và hình ảnh tạm thời</string>
-    <string name="delete_all_confirm">Tất cả tài liệu và hình ảnh sẽ bị xóa vĩnh viễn. Tiếp tục?</string>
+    <string name="setting_delete_data_desc">Xóa tài liệu, hóa đơn, chữ ký, lịch sử QR, mã PIN và cài đặt</string>
+    <string name="delete_all_confirm">Tất cả tài liệu, hóa đơn, chữ ký đã lưu, lịch sử QR, mã PIN thư mục riêng tư và cài đặt sẽ bị xóa vĩnh viễn khỏi thiết bị này. Tiếp tục?</string>
     <string name="all_data_deleted">Tất cả dữ liệu đã bị xóa</string>
     <string name="quality_low">Thấp (tệp nhỏ)</string>
     <string name="quality_medium">Trung bình</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Lưu PDF song ngữ</string>
     <string name="translate_save_pdf_need">Dịch văn bản trước, sau đó lưu bản PDF song ngữ.</string>
     <string name="translate_original">Nguyên bản</string>
+    <string name="camera_rationale_title">Quyền truy cập máy ảnh</string>
+    <string name="camera_rationale_message">Nibras Scan chỉ dùng máy ảnh để chụp tài liệu, hóa đơn, giấy tờ tùy thân, trang sách và mã QR mà bạn chọn quét. Ảnh được lưu trên thiết bị của bạn và không bao giờ được tải lên.</string>
+    <string name="camera_rationale_continue">Tiếp tục</string>
+    <string name="idcard_disclaimer">Chỉ dùng cho mục đích cá nhân. Bản sao tạo bằng ứng dụng này không phải là giấy tờ chính thức hay có chứng thực và không do cơ quan nào cấp. Chỉ sao chép giấy tờ của chính bạn và chia sẻ cẩn thận.</string>
 </resources>

@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">पीडीएफ गुणवत्ता</string>
     <string name="setting_ocr_language">ओसीआर भाषा</string>
     <string name="setting_delete_data">सारा डेटा हटा दें</string>
-    <string name="setting_delete_data_desc">सभी सहेजे गए दस्तावेज़ों और अस्थायी छवियों को हटा देता है</string>
-    <string name="delete_all_confirm">सभी दस्तावेज़ और छवियाँ स्थायी रूप से हटा दी जाएंगी। जारी रखना?</string>
+    <string name="setting_delete_data_desc">दस्तावेज़, रसीदें, हस्ताक्षर, QR इतिहास, PIN और सेटिंग हटाता है</string>
+    <string name="delete_all_confirm">सभी दस्तावेज़, रसीदें, सहेजा हुआ हस्ताक्षर, QR इतिहास, निजी फ़ोल्डर का PIN और सेटिंग इस डिवाइस से हमेशा के लिए हटा दिए जाएँगे। जारी रखें?</string>
     <string name="all_data_deleted">सारा डेटा मिटा दिया गया</string>
     <string name="quality_low">कम (छोटी फ़ाइल)</string>
     <string name="quality_medium">मध्यम</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">द्विभाषी पीडीएफ सहेजें</string>
     <string name="translate_save_pdf_need">पहले पाठ का अनुवाद करें, फिर द्विभाषी पीडीएफ को सहेजें।</string>
     <string name="translate_original">मूल</string>
+    <string name="camera_rationale_title">कैमरा एक्सेस</string>
+    <string name="camera_rationale_message">Nibras Scan कैमरे का उपयोग केवल उन दस्तावेज़ों, रसीदों, पहचान पत्रों, किताब के पन्नों और QR कोड की फ़ोटो लेने के लिए करता है जिन्हें आप स्कैन करना चुनते हैं। फ़ोटो आपके डिवाइस पर ही रहती हैं और कभी अपलोड नहीं की जातीं।</string>
+    <string name="camera_rationale_continue">जारी रखें</string>
+    <string name="idcard_disclaimer">केवल व्यक्तिगत उपयोग के लिए। इस ऐप से बनी प्रति कोई आधिकारिक या प्रमाणित दस्तावेज़ नहीं है और किसी प्राधिकरण द्वारा जारी नहीं की गई है। केवल अपने दस्तावेज़ों की प्रति बनाएँ और उन्हें सावधानी से साझा करें।</string>
 </resources>

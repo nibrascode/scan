@@ -65,7 +65,9 @@ class CaptureFlow(private val activity: AppCompatActivity, private val crop: Boo
 
     private fun camera() {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) launchCamera()
-        else permission.launch(Manifest.permission.CAMERA)
+        else com.nibras.scan.util.CameraRationale.show(activity,
+            onContinue = { permission.launch(Manifest.permission.CAMERA) },
+            onCancel = { Toast.makeText(activity, R.string.camera_permission_required, Toast.LENGTH_LONG).show() })
     }
 
     private fun launchCamera() {

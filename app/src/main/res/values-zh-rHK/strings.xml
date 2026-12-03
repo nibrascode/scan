@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF 品質</string>
     <string name="setting_ocr_language">OCR語言</string>
     <string name="setting_delete_data">刪除所有數據</string>
-    <string name="setting_delete_data_desc">刪除所有已儲存的文件和臨時影像</string>
-    <string name="delete_all_confirm">所有文件和圖像將永久刪除。繼續？</string>
+    <string name="setting_delete_data_desc">刪除文件、收據、簽名、QR 碼記錄、PIN 和設定</string>
+    <string name="delete_all_confirm">所有文件、收據、已儲存的簽名、QR 碼記錄、私人資料夾 PIN 和設定將從此裝置永久刪除。要繼續嗎？</string>
     <string name="all_data_deleted">所有數據已刪除</string>
     <string name="quality_low">低（小文件）</string>
     <string name="quality_medium">中等的</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">保存雙語 PDF</string>
     <string name="translate_save_pdf_need">先翻譯文本，然後儲存雙語 PDF。</string>
     <string name="translate_original">原來的</string>
+    <string name="camera_rationale_title">相機權限</string>
+    <string name="camera_rationale_message">Nibras Scan 僅使用相機拍攝您選擇掃描的文件、收據、證件、書頁和 QR 碼。照片只會保留在您的裝置上，絕不會上傳。</string>
+    <string name="camera_rationale_continue">繼續</string>
+    <string name="idcard_disclaimer">僅供個人使用。使用本應用程式產生的副本不是官方或經認證的文件，也並非由任何機關核發。請僅影印屬於您本人的證件，並謹慎分享。</string>
 </resources>

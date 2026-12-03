@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF-Qualität</string>
     <string name="setting_ocr_language">OCR-Sprache</string>
     <string name="setting_delete_data">Alle Daten löschen</string>
-    <string name="setting_delete_data_desc">Entfernt alle gespeicherten Dokumente und temporären Bilder</string>
-    <string name="delete_all_confirm">Alle Dokumente und Bilder werden dauerhaft gelöscht. Weitermachen?</string>
+    <string name="setting_delete_data_desc">Löscht Dokumente, Belege, Unterschrift, QR-Verlauf, PIN und Einstellungen</string>
+    <string name="delete_all_confirm">Alle Dokumente, Belege, Ihre gespeicherte Unterschrift, der QR-Verlauf, die PIN des privaten Ordners und die Einstellungen werden von diesem Gerät dauerhaft gelöscht. Fortfahren?</string>
     <string name="all_data_deleted">Alle Daten gelöscht</string>
     <string name="quality_low">Niedrig (kleine Datei)</string>
     <string name="quality_medium">Medium</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Zweisprachiges PDF speichern</string>
     <string name="translate_save_pdf_need">Übersetzen Sie zuerst den Text und speichern Sie dann das zweisprachige PDF.</string>
     <string name="translate_original">Original</string>
+    <string name="camera_rationale_title">Kamerazugriff</string>
+    <string name="camera_rationale_message">Nibras Scan verwendet die Kamera nur, um Dokumente, Belege, Ausweise, Buchseiten und QR-Codes zu fotografieren, die Sie scannen möchten. Die Fotos bleiben auf Ihrem Gerät und werden nie hochgeladen.</string>
+    <string name="camera_rationale_continue">Weiter</string>
+    <string name="idcard_disclaimer">Nur für den persönlichen Gebrauch. Eine mit dieser App erstellte Kopie ist kein amtliches oder beglaubigtes Dokument und wurde von keiner Behörde ausgestellt. Kopieren Sie nur Dokumente, die Ihnen gehören, und geben Sie sie sorgfältig weiter.</string>
 </resources>

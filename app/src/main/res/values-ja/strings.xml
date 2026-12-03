@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDFの品質</string>
     <string name="setting_ocr_language">OCR言語</string>
     <string name="setting_delete_data">すべてのデータを削除する</string>
-    <string name="setting_delete_data_desc">保存されているすべてのドキュメントと一時画像を削除します</string>
-    <string name="delete_all_confirm">すべての文書と画像は完全に削除されます。続く？</string>
+    <string name="setting_delete_data_desc">書類、レシート、署名、QR 履歴、PIN、設定を削除します</string>
+    <string name="delete_all_confirm">すべての書類、レシート、保存した署名、QR 履歴、プライベートフォルダーの PIN、設定がこの端末から完全に削除されます。続行しますか？</string>
     <string name="all_data_deleted">すべてのデータが削除されました</string>
     <string name="quality_low">低 (ファイルが小さい)</string>
     <string name="quality_medium">中くらい</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">バイリンガル PDF を保存する</string>
     <string name="translate_save_pdf_need">まずテキストを翻訳してから、バイリンガル PDF を保存します。</string>
     <string name="translate_original">オリジナル</string>
+    <string name="camera_rationale_title">カメラへのアクセス</string>
+    <string name="camera_rationale_message">Nibras Scan は、スキャンすることを選んだ書類、レシート、身分証、本のページ、QR コードを撮影するためだけにカメラを使用します。写真は端末内に保存され、アップロードされることはありません。</string>
+    <string name="camera_rationale_continue">続行</string>
+    <string name="idcard_disclaimer">個人利用のみを目的としています。このアプリで作成したコピーは公的・認証済みの書類ではなく、いかなる機関も発行したものではありません。ご自身の書類のみをコピーし、共有には十分ご注意ください。</string>
 </resources>

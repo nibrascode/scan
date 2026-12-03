@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF сапасы</string>
     <string name="setting_ocr_language">OCR тілі</string>
     <string name="setting_delete_data">Барлық деректерді жойыңыз</string>
-    <string name="setting_delete_data_desc">Барлық сақталған құжаттар мен уақытша кескіндерді жояды</string>
-    <string name="delete_all_confirm">Барлық құжаттар мен суреттер біржола жойылады. Жалғастыру керек пе?</string>
+    <string name="setting_delete_data_desc">Құжаттарды, чектерді, қол таңбаны, QR тарихын, PIN-кодты және параметрлерді жояды</string>
+    <string name="delete_all_confirm">Барлық құжаттар, чектер, сақталған қол таңба, QR тарихы, жеке қалтаның PIN-коды және параметрлер осы құрылғыдан біржола жойылады. Жалғастыру керек пе?</string>
     <string name="all_data_deleted">Барлық деректер жойылды</string>
     <string name="quality_low">Төмен (шағын файл)</string>
     <string name="quality_medium">Орташа</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Екі тілді PDF файлын сақтаңыз</string>
     <string name="translate_save_pdf_need">Алдымен мәтінді аударыңыз, содан кейін екі тілді PDF файлын сақтаңыз.</string>
     <string name="translate_original">Түпнұсқа</string>
+    <string name="camera_rationale_title">Камераға рұқсат</string>
+    <string name="camera_rationale_message">Nibras Scan камераны тек сіз сканерлеуді таңдаған құжаттарды, чектерді, жеке куәліктерді, кітап беттерін және QR кодтарды суретке түсіру үшін ғана пайдаланады. Суреттер құрылғыңызда қалады және ешқашан жүктелмейді.</string>
+    <string name="camera_rationale_continue">Жалғастыру</string>
+    <string name="idcard_disclaimer">Тек жеке пайдалануға арналған. Осы қолданбамен жасалған көшірме ресми немесе расталған құжат емес және ешбір орган бермеген. Тек өзіңізге тиесілі құжаттардың көшірмесін жасаңыз және оларды абайлап бөлісіңіз.</string>
 </resources>

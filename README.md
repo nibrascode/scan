@@ -20,3 +20,10 @@ OpenCV və ehtiyat kənar tapma, qalereya, flaş, yarımçıq skanın saxlanmas�
 - **Vəsiqə rejimi**: ön + arxa real ölçüdə bir A4-də, avtomatik + əl ilə qaralama (piksellər silinir).
 - **Məxfi qovluqlar**: barmaq izi/üz və ya PIN (PBKDF2), kilidli qovluqlar axtarışda görünmür; backup söndürülüb; ML Kit telemetriyası çıxarılıb.
 - Yeni onboarding, ana səhifədə "Ağıllı rejimlər", 30 interfeys dili (`tools/i18n/build_strings.py`).
+
+## 1.2.1 (versionCode 5) — store compliance
+- Camera: a prominent in-app explanation (camera only for documents/QR, nothing uploaded) is shown before the system permission prompt (`util/CameraRationale.kt`) in the scanner, QR scanner and smart-mode capture.
+- Settings → Delete all data now also removes the saved signature, receipts, QR history, the private-folder PIN/biometric choice, session state and settings (`util/DataWiper.kt`).
+- ID-card copy screen shows a personal-use-only notice (not an official or certified document).
+- Privacy policy (in-app az/en/zh and `docs/`) updated to 1.2.1; store texts (`tools/store_texts.py`) and `store/PLAY_STORE_GUIDE.md` cover 1.2.x and add zh-CN.
+- New strings for all 31 locales: `tools/i18n/add_121_strings.py`.

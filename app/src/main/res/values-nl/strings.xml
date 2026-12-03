@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF-kwaliteit</string>
     <string name="setting_ocr_language">OCR-taal</string>
     <string name="setting_delete_data">Verwijder alle gegevens</string>
-    <string name="setting_delete_data_desc">Verwijdert alle opgeslagen documenten en tijdelijke afbeeldingen</string>
-    <string name="delete_all_confirm">Alle documenten en afbeeldingen worden permanent verwijderd. Doorgaan?</string>
+    <string name="setting_delete_data_desc">Verwijdert documenten, bonnetjes, handtekening, QR-geschiedenis, pincode en instellingen</string>
+    <string name="delete_all_confirm">Alle documenten, bonnetjes, je opgeslagen handtekening, de QR-geschiedenis, de pincode van de privémap en de instellingen worden definitief van dit apparaat verwijderd. Doorgaan?</string>
     <string name="all_data_deleted">Alle gegevens verwijderd</string>
     <string name="quality_low">Laag (klein bestand)</string>
     <string name="quality_medium">Medium</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Bewaar tweetalige PDF</string>
     <string name="translate_save_pdf_need">Vertaal eerst de tekst en sla vervolgens de tweetalige pdf op.</string>
     <string name="translate_original">Origineel</string>
+    <string name="camera_rationale_title">Cameratoegang</string>
+    <string name="camera_rationale_message">Nibras Scan gebruikt de camera alleen om de documenten, bonnetjes, identiteitsbewijzen, boekpagina\'s en QR-codes te fotograferen die je wilt scannen. Foto\'s blijven op je apparaat en worden nooit geüpload.</string>
+    <string name="camera_rationale_continue">Doorgaan</string>
+    <string name="idcard_disclaimer">Alleen voor persoonlijk gebruik. Een kopie die met deze app is gemaakt, is geen officieel of gewaarmerkt document en is niet door een instantie afgegeven. Kopieer alleen documenten die van jou zijn en deel ze zorgvuldig.</string>
 </resources>

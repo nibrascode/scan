@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">جودة PDF</string>
     <string name="setting_ocr_language">لغة التعرف الضوئي</string>
     <string name="setting_delete_data">حذف جميع البيانات</string>
-    <string name="setting_delete_data_desc">يحذف جميع المستندات المحفوظة والصور المؤقتة</string>
-    <string name="delete_all_confirm">سيتم حذف جميع المستندات والصور نهائيًا. هل تريد المتابعة؟</string>
+    <string name="setting_delete_data_desc">يحذف المستندات والإيصالات والتوقيع وسجل QR ورمز PIN والإعدادات</string>
+    <string name="delete_all_confirm">سيتم حذف جميع المستندات والإيصالات والتوقيع المحفوظ وسجل QR ورمز PIN للمجلد الخاص والإعدادات نهائيًا من هذا الجهاز. هل تريد المتابعة؟</string>
     <string name="all_data_deleted">تم حذف جميع البيانات</string>
     <string name="quality_low">منخفضة (ملف صغير)</string>
     <string name="quality_medium">متوسطة</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">حفظ ملف PDF ثنائي اللغة</string>
     <string name="translate_save_pdf_need">قم بترجمة النص أولاً، ثم احفظ ملف PDF ثنائي اللغة.</string>
     <string name="translate_original">إبداعي</string>
+    <string name="camera_rationale_title">الوصول إلى الكاميرا</string>
+    <string name="camera_rationale_message">يستخدم Nibras Scan الكاميرا فقط لتصوير المستندات والإيصالات وبطاقات الهوية وصفحات الكتب ورموز QR التي تختار مسحها. تبقى الصور على جهازك ولا يتم رفعها أبدًا.</string>
+    <string name="camera_rationale_continue">متابعة</string>
+    <string name="idcard_disclaimer">للاستخدام الشخصي فقط. النسخة التي ينشئها هذا التطبيق ليست وثيقة رسمية أو موثّقة ولم تصدرها أي جهة. انسخ فقط المستندات التي تخصّك وشاركها بحذر.</string>
 </resources>

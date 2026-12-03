@@ -209,12 +209,8 @@ class SettingsActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setMessage(R.string.delete_all_confirm)
             .setPositiveButton(R.string.delete) { _, _ ->
-                FileUtils.documentsDir(this).listFiles()?.forEach { it.deleteRecursively() }
-                com.nibras.scan.receipt.ReceiptStore.dir(this).deleteRecursively()
-                com.nibras.scan.tools.QrHistory.clear(this)
-                FileUtils.clearPagesDir(this)
-                cacheDir.listFiles()?.forEach { it.delete() }
-                ScanSession.clear()
+                com.nibras.scan.util.DataWiper.wipeAll(this)
+                refreshValues()
                 Toast.makeText(this, R.string.all_data_deleted, Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton(R.string.cancel, null).show()

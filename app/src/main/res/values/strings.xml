@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF keyfiyyəti</string>
     <string name="setting_ocr_language">OCR dili</string>
     <string name="setting_delete_data">Bütün məlumatları sil</string>
-    <string name="setting_delete_data_desc">Bütün saxlanmış sənədlər və müvəqqəti şəkillər silinir</string>
-    <string name="delete_all_confirm">Bütün sənədlər və şəkillər həmişəlik silinəcək. Davam edilsin?</string>
+    <string name="setting_delete_data_desc">Sənədlər, qəbzlər, imza, QR tarixçəsi, PIN və ayarlar silinir</string>
+    <string name="delete_all_confirm">Bütün sənədlər, qəbzlər, saxlanmış imza, QR tarixçəsi, məxfi qovluq PIN-i və ayarlar bu cihazdan həmişəlik silinəcək. Davam edilsin?</string>
     <string name="all_data_deleted">Bütün məlumatlar silindi</string>
     <string name="quality_low">Aşağı (kiçik fayl)</string>
     <string name="quality_medium">Orta</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">İkidilli PDF saxla</string>
     <string name="translate_save_pdf_need">Əvvəlcə mətni tərcümə et, sonra ikidilli PDF-i saxla.</string>
     <string name="translate_original">Orijinal</string>
+    <string name="camera_rationale_title">Kameraya icazə</string>
+    <string name="camera_rationale_message">Nibras Scan kameradan yalnız skan etmək istədiyiniz sənəd, qəbz, vəsiqə, kitab səhifəsi və QR kodları çəkmək üçün istifadə edir. Şəkillər cihazınızda qalır və heç vaxt yüklənmir.</string>
+    <string name="camera_rationale_continue">Davam et</string>
+    <string name="idcard_disclaimer">Yalnız şəxsi istifadə üçündür. Bu tətbiqlə hazırlanan surət rəsmi və ya təsdiqlənmiş sənəd deyil, heç bir orqan tərəfindən verilməyib. Yalnız özünüzə aid sənədlərdən surət çıxarın və onları diqqətlə paylaşın.</string>
 </resources>

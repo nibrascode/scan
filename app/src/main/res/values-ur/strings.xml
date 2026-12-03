@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">پی ڈی ایف کوالٹی</string>
     <string name="setting_ocr_language">OCR زبان</string>
     <string name="setting_delete_data">تمام ڈیٹا کو حذف کریں۔</string>
-    <string name="setting_delete_data_desc">تمام محفوظ شدہ دستاویزات اور عارضی تصاویر کو ہٹاتا ہے۔</string>
-    <string name="delete_all_confirm">تمام دستاویزات اور تصاویر مستقل طور پر حذف کر دی جائیں گی۔ جاری رکھیں؟</string>
+    <string name="setting_delete_data_desc">دستاویزات، رسیدیں، دستخط، QR ہسٹری، PIN اور سیٹنگز حذف کرتا ہے</string>
+    <string name="delete_all_confirm">تمام دستاویزات، رسیدیں، محفوظ شدہ دستخط، QR ہسٹری، نجی فولڈر کا PIN اور سیٹنگز اس آلے سے ہمیشہ کے لیے حذف ہو جائیں گی۔ جاری رکھیں؟</string>
     <string name="all_data_deleted">تمام ڈیٹا حذف کر دیا گیا۔</string>
     <string name="quality_low">کم (چھوٹی فائل)</string>
     <string name="quality_medium">درمیانہ</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">دو لسانی پی ڈی ایف کو محفوظ کریں۔</string>
     <string name="translate_save_pdf_need">پہلے متن کا ترجمہ کریں، پھر دو لسانی پی ڈی ایف کو محفوظ کریں۔</string>
     <string name="translate_original">اصل</string>
+    <string name="camera_rationale_title">کیمرے تک رسائی</string>
+    <string name="camera_rationale_message">Nibras Scan کیمرہ صرف ان دستاویزات، رسیدوں، شناختی کارڈز، کتاب کے صفحات اور QR کوڈز کی تصویر لینے کے لیے استعمال کرتا ہے جنہیں آپ اسکین کرنا چاہتے ہیں۔ تصاویر آپ کے آلے پر ہی رہتی ہیں اور کبھی اپ لوڈ نہیں کی جاتیں۔</string>
+    <string name="camera_rationale_continue">جاری رکھیں</string>
+    <string name="idcard_disclaimer">صرف ذاتی استعمال کے لیے۔ اس ایپ سے بنائی گئی کاپی کوئی سرکاری یا تصدیق شدہ دستاویز نہیں ہے اور کسی ادارے نے جاری نہیں کی۔ صرف اپنی دستاویزات کی کاپی بنائیں اور احتیاط سے شیئر کریں۔</string>
 </resources>

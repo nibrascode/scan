@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">Calitate PDF</string>
     <string name="setting_ocr_language">limbaj OCR</string>
     <string name="setting_delete_data">Ștergeți toate datele</string>
-    <string name="setting_delete_data_desc">Elimină toate documentele salvate și imaginile temporare</string>
-    <string name="delete_all_confirm">Toate documentele și imaginile vor fi șterse definitiv. Continua?</string>
+    <string name="setting_delete_data_desc">Șterge documentele, bonurile, semnătura, istoricul QR, PIN-ul și setările</string>
+    <string name="delete_all_confirm">Toate documentele, bonurile, semnătura salvată, istoricul QR, PIN-ul dosarului privat și setările vor fi șterse definitiv de pe acest dispozitiv. Continui?</string>
     <string name="all_data_deleted">Toate datele au fost șterse</string>
     <string name="quality_low">Scăzut (fișier mic)</string>
     <string name="quality_medium">Mediu</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Salvați PDF bilingv</string>
     <string name="translate_save_pdf_need">Traduceți mai întâi textul, apoi salvați PDF-ul bilingv.</string>
     <string name="translate_original">Original</string>
+    <string name="camera_rationale_title">Acces la cameră</string>
+    <string name="camera_rationale_message">Nibras Scan folosește camera doar pentru a fotografia documentele, bonurile, actele de identitate, paginile de carte și codurile QR pe care alegi să le scanezi. Fotografiile rămân pe dispozitivul tău și nu sunt încărcate niciodată.</string>
+    <string name="camera_rationale_continue">Continuă</string>
+    <string name="idcard_disclaimer">Doar pentru uz personal. O copie realizată cu această aplicație nu este un document oficial sau certificat și nu este emisă de nicio autoritate. Copiază doar documente care îți aparțin și distribuie-le cu atenție.</string>
 </resources>

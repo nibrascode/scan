@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF 质量</string>
     <string name="setting_ocr_language">OCR语言</string>
     <string name="setting_delete_data">删除所有数据</string>
-    <string name="setting_delete_data_desc">删除所有保存的文档和临时图像</string>
-    <string name="delete_all_confirm">所有文档和图像将被永久删除。继续？</string>
+    <string name="setting_delete_data_desc">删除文档、收据、签名、二维码历史、PIN 和设置</string>
+    <string name="delete_all_confirm">所有文档、收据、已保存的签名、二维码历史、私密文件夹 PIN 和设置将从此设备永久删除。继续？</string>
     <string name="all_data_deleted">所有数据已删除</string>
     <string name="quality_low">低（小文件）</string>
     <string name="quality_medium">中等的</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">保存双语 PDF</string>
     <string name="translate_save_pdf_need">先翻译文本，然后保存双语 PDF。</string>
     <string name="translate_original">原来的</string>
+    <string name="camera_rationale_title">相机权限</string>
+    <string name="camera_rationale_message">Nibras Scan 仅使用相机拍摄您选择扫描的文档、收据、证件、书页和二维码。照片只保存在您的设备上，绝不会上传。</string>
+    <string name="camera_rationale_continue">继续</string>
+    <string name="idcard_disclaimer">仅供个人使用。使用本应用生成的副本不是官方或经认证的文件，也并非由任何机构签发。请仅复印属于您本人的证件，并谨慎分享。</string>
 </resources>

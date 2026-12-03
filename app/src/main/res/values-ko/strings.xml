@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF 품질</string>
     <string name="setting_ocr_language">OCR 언어</string>
     <string name="setting_delete_data">모든 데이터 삭제</string>
-    <string name="setting_delete_data_desc">저장된 모든 문서와 임시 이미지를 제거합니다.</string>
-    <string name="delete_all_confirm">모든 문서와 이미지가 영구적으로 삭제됩니다. 계속하다?</string>
+    <string name="setting_delete_data_desc">문서, 영수증, 서명, QR 기록, PIN 및 설정을 삭제합니다</string>
+    <string name="delete_all_confirm">모든 문서, 영수증, 저장된 서명, QR 기록, 비공개 폴더 PIN 및 설정이 이 기기에서 영구적으로 삭제됩니다. 계속하시겠습니까?</string>
     <string name="all_data_deleted">모든 데이터가 삭제되었습니다.</string>
     <string name="quality_low">낮음(작은 파일)</string>
     <string name="quality_medium">중간</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">이중 언어 PDF 저장</string>
     <string name="translate_save_pdf_need">먼저 텍스트를 번역한 다음 이중 언어 PDF를 저장하세요.</string>
     <string name="translate_original">원래의</string>
+    <string name="camera_rationale_title">카메라 접근</string>
+    <string name="camera_rationale_message">Nibras Scan은 스캔하기로 선택한 문서, 영수증, 신분증, 책 페이지, QR 코드를 촬영하는 용도로만 카메라를 사용합니다. 사진은 기기에만 저장되며 업로드되지 않습니다.</string>
+    <string name="camera_rationale_continue">계속</string>
+    <string name="idcard_disclaimer">개인 용도로만 사용하세요. 이 앱으로 만든 사본은 공식 문서나 인증된 문서가 아니며 어떤 기관에서도 발급하지 않았습니다. 본인 소유의 문서만 복사하고 신중하게 공유하세요.</string>
 </resources>

@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy / Məxfilik siyasəti — Nibras Scan</title><style>
-body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;color:#1c2330;max-width:820px;margin:0 auto;padding:20px}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy / Məxfilik siyasəti / 隐私政策 — Nibras Scan</title><style>
+body{font-family:-apple-system,Segoe UI,"PingFang SC","Microsoft YaHei",Roboto,Arial,sans-serif;line-height:1.6;color:#1c2330;max-width:820px;margin:0 auto;padding:20px}
 h1{color:#0D1B3E;font-size:1.6em}h2{color:#0D1B3E;font-size:1.15em;margin-top:1.6em}
 a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px solid #dde2e8;margin:2em 0}
 </style></head><body><h1>Privacy Policy — Nibras Scan</h1>
-<p class="meta">Effective date: September 28, 2026 &middot; Developer: Nibras Code &middot; Website: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Contact: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
+<p class="meta">Last updated: December 3, 2026 &middot; Version 1.2.1 &middot; App: Nibras Scan &middot; Developer: Nibras Code &middot; Website: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Contact: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
 
 <h2>1. Summary</h2>
 <p>Nibras Scan is a document scanner. Everything you scan is processed and stored <b>on your device</b>. We do not run servers for this app, we do not create accounts, we do not show ads and we do not collect, sell or share your personal data.</p>
@@ -12,25 +12,21 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>The developer does not collect or receive your name, e-mail, location, contacts, device identifiers, analytics data, or the content of your scans. The app contains no advertising or analytics SDKs.</p>
 
 <h2>3. Data stored on your device</h2>
-<p>The app stores the following only in its private storage on your device: photos of pages you scan (temporary), the PDF documents you create, and your app settings (default filter, PDF quality, OCR language). This data never leaves your device unless you choose to share it (see section 6). You can delete it at any time via <i>Settings &rarr; Delete all data</i> or by uninstalling the app. Since version 1.2.0 it also stores, only on your device: your receipt archive (shop, date, amount, category, note and the receipt photo), ID-card copies you create (with any areas you chose to black out permanently removed), the list of private (locked) folders and a salted PBKDF2 hash of your private-folder PIN (never the PIN itself). App data is excluded from Android cloud backup and device transfer.</p>
+<p>The app stores the following only in its private storage on your device: photos of pages you scan (temporary), the PDF documents and folders you create, text recognised on the device so you can search inside documents (OCR index), the image of the signature you draw (so you can reuse it), your QR/barcode scan history, and your app settings (filter, PDF quality, OCR language, sort order). Passwords you put on PDFs are never stored. This data never leaves your device unless you choose to share it. You can delete it at any time via Settings → Delete all data, clear the QR history via History → Clear, or uninstall the app. Since version 1.2.0 it also stores, only on your device: your receipt archive (shop, date, amount, category, note and the receipt photo), ID-card copies you create (with any areas you chose to black out permanently removed), the list of private (locked) folders and a salted PBKDF2 hash of your private-folder PIN (never the PIN itself). App data is excluded from Android cloud backup and device transfer.</p>
+
 
 <h2>4. Permissions</h2>
-<ul>
-<li><b>Camera</b> &mdash; used only to photograph the documents you want to scan. Images are not uploaded anywhere.</li>
-<li><b>Internet</b> &mdash; the app is offline by default and never uploads your text, images or documents. This permission is declared only so that, when you start a translation, Google ML Kit can download an on-device language pack from Google servers (Wi-Fi only by default).</li>
-</ul>
-
+<p>The camera is used only to photograph the documents, receipts, ID cards and book pages you want to scan and to read QR codes/barcodes. Biometric (fingerprint/face) unlock is handled by Android; the app never sees or stores biometric data. Files are read only from the images and PDFs you pick through Android&rsquo;s picker; no broad storage permission is requested. Before Android shows its camera prompt, the app explains in a dialog that the camera is used only for this purpose and that nothing is uploaded.</p>
+<p><b>Internet (since version 1.2.0).</b> The app is offline by default. The only time it uses the internet is when you start a translation and the on-device language pack is not yet installed: Google ML Kit then downloads that model from Google servers (Wi-Fi only by default). Your text, images and documents are never uploaded. The app contains no analytics, advertising or tracking SDKs, and ML Kit&rsquo;s usage-logging component is removed from the app.</p>
 <h2>5. Third-party components</h2>
-<ul>
-<li><b>Google ML Kit (text recognition and on-device translation)</b> &mdash; recognises text and, after you download a language pack (Wi-Fi only by default), translates it on your device. Images and the text you translate are not sent to Google for recognition or translation. Google may process technical information (for example model download and diagnostics) as described in the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-<li><b>Tesseract OCR</b> (open source) &mdash; used for Arabic text recognition, runs fully offline on your device.</li>
-</ul>
+<p>Google ML Kit recognises text (OCR) and QR codes/barcodes on your device; those models ship with the app and your images are not sent to Google. After you download a language pack (Wi-Fi only by default), Google ML Kit also translates text <b>on your device</b>; the text is not sent to Google for translation. Google ML Kit may process limited technical diagnostics as described in the ML Kit data disclosure and Google Privacy Policy. Tesseract OCR (open source) recognises Arabic text, OpenCV detects document edges, and PdfBox-Android creates and password-protects PDFs — all fully offline on your device.</p>
+
 
 <h2>6. Sharing</h2>
-<p>A document leaves the app only when you explicitly share or open it using Android&rsquo;s share sheet or another app. What that other app does with the file is governed by that app&rsquo;s own privacy policy.</p>
+<p>A document leaves the app only when you explicitly share or open it using Android&rsquo;s share sheet or another app. What that other app does with the file is governed by that app&rsquo;s own privacy policy. ID-card copies are for personal use only; they are not official or certified documents.</p>
 
 <h2>7. Retention and deletion</h2>
-<p>Your documents stay on your device until you delete them. Use <i>Settings &rarr; Delete all data</i> to remove all documents and temporary images, or uninstall the app to remove all app data. Because we do not hold your data on any server, there is nothing for us to delete remotely.</p>
+<p>Your documents stay on your device until you delete them. Use <i>Settings &rarr; Delete all data</i> to remove all documents, receipts, ID-card copies, your saved signature, QR history, private-folder PIN, settings and temporary images, or uninstall the app to remove all app data. Because we do not hold your data on any server, there is nothing for us to delete remotely.</p>
 
 <h2>8. Children</h2>
 <p>Nibras Scan is not directed to children under 13 and we do not knowingly collect personal information from anyone.</p>
@@ -42,8 +38,8 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>If we change this policy we will update the effective date above and publish the new version in the app and on this page.</p>
 
 <h2>11. Contact</h2>
-<p>Questions about this policy: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a>.</p><hr><h1>Məxfilik siyasəti — Nibras Scan</h1>
-<p class="meta">Qüvvəyə minmə tarixi: 28 sentyabr 2026 &middot; Developer: Nibras Code &middot; Əlaqə: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
+<p>Developer: Nibras Code. Questions about this policy: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a>.</p><hr><h1>Məxfilik siyasəti — Nibras Scan</h1>
+<p class="meta">Son yenilənmə: 3 dekabr 2026 &middot; Versiya 1.2.1 &middot; Tətbiq: Nibras Scan &middot; Developer: Nibras Code &middot; Sayt: <a href="https://nibrascode.com">nibrascode.com</a> &middot; Əlaqə: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
 
 <h2>1. Qısa məzmun</h2>
 <p>Nibras Scan sənəd skaneridir. Skan etdiyiniz hər şey <b>yalnız sizin cihazınızda</b> işlənir və saxlanılır. Bu tətbiq üçün server işlətmirik, hesab yaratmırıq, reklam göstərmirik, şəxsi məlumatlarınızı toplamırıq, satmırıq və üçüncü tərəflərlə paylaşmırıq.</p>
@@ -52,25 +48,21 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>Developer sizin adınızı, e-poçtunuzu, məkanınızı, kontaktlarınızı, cihaz identifikatorlarınızı, analitik məlumatlarınızı və skanlarınızın məzmununu toplamır və əldə etmir. Tətbiqdə reklam və ya analitika SDK-ları yoxdur.</p>
 
 <h2>3. Cihazınızda saxlanan məlumatlar</h2>
-<p>Tətbiq yalnız cihazınızdakı şəxsi yaddaşında bunları saxlayır: skan etdiyiniz səhifələrin şəkilləri (müvəqqəti), yaratdığınız PDF sənədlər və tətbiq ayarları (susmaya görə filtr, PDF keyfiyyəti, OCR dili). Siz özünüz paylaşmadıqca (bölmə 6) bu məlumat cihazdan çıxmır. İstənilən vaxt <i>Ayarlar &rarr; Bütün məlumatları sil</i> ilə və ya tətbiqi silməklə onları təmizləyə bilərsiniz. 1.2.0 versiyasından tətbiq yalnız cihazınızda bunları da saxlayır: qəbz arxiviniz (mağaza, tarix, məbləğ, kateqoriya, qeyd və qəbzin şəkli), hazırladığınız vəsiqə surətləri (qaraladığınız hissələr həmişəlik silinmiş halda), məxfi (kilidli) qovluqların siyahısı və məxfi qovluq PIN-inizin duzlanmış PBKDF2 hash-i (PIN-in özü yox). Tətbiq məlumatları Android bulud ehtiyat nüsxəsinə və cihazdan-cihaza köçürməyə daxil edilmir.</p>
+<p>Tətbiq yalnız cihazınızdakı şəxsi yaddaşında bunları saxlayır: skan etdiyiniz səhifələrin şəkilləri (müvəqqəti), hazırladığınız PDF sənədlər və qovluqlar, sənədlərin içində axtarış üçün cihazda tanınmış mətn (OCR indeksi), çəkdiyiniz imzanın şəkli (növbəti dəfə istifadə üçün), QR/barkod skan tarixçəsi və tətbiq ayarları (filtr, PDF keyfiyyəti, OCR dili, sıralama). PDF-ə qoyduğunuz parol heç yerdə saxlanmır. Siz özünüz paylaşmadıqca bu məlumat cihazdan çıxmır. İstənilən vaxt Ayarlar → Bütün məlumatları sil ilə, QR tarixçəsini isə Tarixçə → Təmizlə ilə və ya tətbiqi silməklə təmizləyə bilərsiniz. 1.2.0 versiyasından tətbiq yalnız cihazınızda bunları da saxlayır: qəbz arxiviniz (mağaza, tarix, məbləğ, kateqoriya, qeyd və qəbzin şəkli), hazırladığınız vəsiqə surətləri (qaraladığınız hissələr həmişəlik silinmiş halda), məxfi (kilidli) qovluqların siyahısı və məxfi qovluq PIN-inizin duzlanmış PBKDF2 hash-i (PIN-in özü yox). Tətbiq məlumatları Android bulud ehtiyat nüsxəsinə və cihazdan-cihaza köçürməyə daxil edilmir.</p>
+
 
 <h2>4. İcazələr</h2>
-<ul>
-<li><b>Kamera</b> &mdash; yalnız skan etmək istədiyiniz sənədləri çəkmək üçün. Şəkillər heç bir yerə yüklənmir.</li>
-<li><b>İnternet</b> &mdash; tətbiq susmaya görə oflayndır və mətn, şəkil və ya sənədinizi heç vaxt göndərmir. Bu icazə yalnız siz tərcüməyə başlayanda Google ML Kit-in cihazdakı dil paketini Google serverlərindən yükləyə bilməsi üçündür (susmaya görə yalnız Wi-Fi).</li>
-</ul>
-
+<p>Kamera yalnız skan etmək istədiyiniz sənədləri, qəbzləri, şəxsiyyət vəsiqələrini və kitab səhifələrini çəkmək və QR kod/barkod oxumaq üçün istifadə olunur. Barmaq izi/üz ilə açma Android tərəfindən idarə olunur; tətbiq biometrik məlumatı görmür və saxlamır. Fayllar yalnız Android seçicisi ilə seçdiyiniz şəkil və PDF-lərdən oxunur; geniş yaddaş icazəsi istənilmir. Android kamera sorğusunu göstərməzdən əvvəl tətbiq dialoqda kameranın yalnız bu məqsədlə istifadə olunduğunu və heç nəyin yüklənmədiyini izah edir.</p>
+<p><b>İnternet (1.2.0 versiyasından).</b> Tətbiq susmaya görə oflayndır. İnternet yalnız siz tərcüməyə başlayanda və cihazdakı dil paketi hələ yüklənməyəndə istifadə olunur: o zaman Google ML Kit həmin modeli Google serverlərindən yükləyir (susmaya görə yalnız Wi-Fi ilə). Mətn, şəkil və sənədlər heç vaxt göndərilmir. Tətbiqdə analitika, reklam və ya izləmə SDK-sı yoxdur, ML Kit-in istifadə statistikası komponenti tətbiqdən çıxarılıb.</p>
 <h2>5. Üçüncü tərəf komponentlər</h2>
-<ul>
-<li><b>Google ML Kit (mətn tanıma və cihazdakı tərcümə)</b> &mdash; mətni cihazınızda tanıyır və dil paketini yüklədikdən sonra (susmaya görə yalnız Wi-Fi) cihazınızda tərcümə edir. Şəkilləriniz və tərcümə etdiyiniz mətn tanıma və ya tərcümə üçün Google-a göndərilmir. Google texniki məlumatları (məsələn model yükləmə və diaqnostika) <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> və <a href="https://policies.google.com/privacy">Google Məxfilik Siyasəti</a> əsasında emal edə bilər.</li>
-<li><b>Tesseract OCR</b> (açıq mənbə) &mdash; Ərəb mətninin tanınması üçün, tam offline, cihazınızda işləyir.</li>
-</ul>
+<p>Google ML Kit mətni (OCR) və QR/barkodları cihazınızda tanıyır; bu modellər tətbiqlə birlikdə gəlir və şəkilləriniz Google-a göndərilmir. Dil paketini yüklədikdən sonra (susmaya görə yalnız Wi-Fi) Google ML Kit mətni də <b>cihazınızda</b> tərcümə edir; mətn tərcümə üçün Google-a göndərilmir. Google ML Kit bəzi texniki diaqnostika məlumatlarını ML Kit data disclosure və Google Məxfilik Siyasəti əsasında emal edə bilər. Tesseract OCR (açıq mənbə) ərəb mətnini, OpenCV kənar tapmanı, PdfBox-Android isə PDF yaratma və parolla qorumanı tam oflayn, cihazınızda edir.</p>
+
 
 <h2>6. Paylaşma</h2>
-<p>Sənəd tətbiqdən yalnız siz onu Android-in paylaşma menyusu ilə və ya başqa tətbiqdə açanda çıxır. Həmin tətbiqin faylla nə etməsi onun öz məxfilik siyasətinə tabedir.</p>
+<p>Sənəd tətbiqdən yalnız siz onu Android-in paylaşma menyusu ilə və ya başqa tətbiqdə açanda çıxır. Həmin tətbiqin faylla nə etməsi onun öz məxfilik siyasətinə tabedir. Vəsiqə surətləri yalnız şəxsi istifadə üçündür; onlar rəsmi və ya təsdiqlənmiş sənəd deyil.</p>
 
 <h2>7. Saxlanma və silinmə</h2>
-<p>Sənədləriniz siz silənə qədər cihazınızda qalır. Bütün sənədləri və müvəqqəti şəkilləri silmək üçün <i>Ayarlar &rarr; Bütün məlumatları sil</i> istifadə edin, tətbiqi silsəniz bütün tətbiq məlumatı silinir. Məlumatlarınız heç bir serverdə saxlanmadığı üçün bizim tərəfdən uzaqdan silinəcək bir şey yoxdur.</p>
+<p>Sənədləriniz siz silənə qədər cihazınızda qalır. Bütün sənədləri, qəbzləri, vəsiqə surətlərini, saxlanmış imzanı, QR tarixçəsini, məxfi qovluq PIN-ini, ayarları və müvəqqəti şəkilləri silmək üçün <i>Ayarlar &rarr; Bütün məlumatları sil</i> istifadə edin, tətbiqi silsəniz bütün tətbiq məlumatı silinir. Məlumatlarınız heç bir serverdə saxlanmadığı üçün bizim tərəfdən uzaqdan silinəcək bir şey yoxdur.</p>
 
 <h2>8. Uşaqlar</h2>
 <p>Nibras Scan 13 yaşdan kiçik uşaqlara yönəlməyib və biz heç kimdən şəxsi məlumat toplamırıq.</p>
@@ -82,4 +74,18 @@ a{color:#1478c8}.meta{color:#6b7480;font-size:.9em}hr{border:0;border-top:1px so
 <p>Siyasəti dəyişsək, yuxarıdakı tarixi yeniləyəcək və yeni versiyanı tətbiqdə və bu səhifədə dərc edəcəyik.</p>
 
 <h2>11. Əlaqə</h2>
-<p>Bu siyasətlə bağlı suallar: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a>.</p></body></html>
+<p>Developer: Nibras Code. Bu siyasətlə bağlı suallar: <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a>.</p><p class="meta"><a href="https://nibrascode.com/privacy/nibras-scan-zh.html">简体中文</a></p><hr><h1>Nibras Scan 隐私政策</h1>
+<p class="meta">最后更新：2026年12月3日 &middot; 应用版本 1.2.1<br>应用名称：Nibras Scan &middot; 开发者：Nibras Code &middot; 网站：<a href="https://nibrascode.com">nibrascode.com</a> &middot; 联系方式：<a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a></p>
+<h2>1. 概述</h2><p>Nibras Scan 是一款文档扫描应用。您扫描的所有内容仅在<b>您的设备上</b>处理和存储。我们不为本应用运行服务器，不创建账户，不展示广告，也不收集、出售或共享您的个人信息。</p>
+<h2>2. 我们不收集的信息</h2><p>开发者不会收集或获取您的姓名、电子邮件、位置、联系人、设备标识符、分析数据或扫描内容。本应用不包含任何广告或分析 SDK。</p>
+<h2>3. 存储在您设备上的数据</h2><p>本应用仅在设备的私有存储中保存：您扫描页面的照片（临时）、您创建的 PDF 文档和文件夹、为便于在文档内搜索而在设备上识别出的文字（OCR 索引）、您绘制的签名图片（便于再次使用）、二维码/条形码扫描历史，以及应用设置（滤镜、PDF 质量、OCR 语言、排序方式）。您为 PDF 设置的密码不会被保存。除非您主动分享，这些数据不会离开您的设备。您可随时通过“设置 → 删除所有数据”、在“历史 → 清除”中清空扫描历史，或卸载应用将其删除。自 1.2.0 版起，本应用还仅在您的设备上保存：收据档案（商家、日期、金额、类别、备注及收据照片）、您生成的身份证复印件（您选择遮盖的区域已被永久清除）、私密（加锁）文件夹列表，以及私密文件夹 PIN 的加盐 PBKDF2 哈希值（不保存 PIN 本身）。应用数据不会纳入 Android 云备份或设备迁移。</p>
+<h2>4. 权限</h2><p>相机仅用于拍摄您要扫描的文档、收据、身份证件和书页，以及读取二维码/条形码。指纹/面部解锁由 Android 系统处理，本应用不会获取或保存任何生物特征数据。在 Android 显示相机权限提示之前，本应用会先通过对话框说明：相机仅用于上述用途，不会上传任何内容。</p><p><b>网络（自 1.2.0 版起）。</b>本应用默认离线运行。只有在您开始翻译且设备上尚未安装语言模型时才会使用网络：此时 Google ML Kit 会从 Google 服务器下载该模型（默认仅限 Wi-Fi）。您的文字、图片和文档绝不会被上传。本应用不含任何统计分析、广告或跟踪 SDK，且已移除 ML Kit 的使用日志组件。</p>
+<h2>5. 第三方组件</h2><p>Google ML Kit 在您的设备上识别文字（OCR）和二维码/条形码；这些模型随应用一起提供，您的图片不会发送给 Google。下载语言模型后（默认仅限 Wi-Fi），Google ML Kit 还在<b>您的设备上</b>翻译文字，不会将文字发送到 Google 进行翻译。Google ML Kit 可能按照 ML Kit 数据披露说明及 Google 隐私政策处理有限的技术诊断信息。Tesseract OCR（开源）识别阿拉伯文，OpenCV 检测文档边缘，PdfBox-Android 创建 PDF 并为其设置密码保护——全部在设备上离线完成。</p>
+<h2>6. 分享</h2><p>只有当您通过 Android 分享菜单主动分享文档或在其他应用中打开时，文档才会离开本应用。其他应用如何处理该文件受其自身隐私政策约束。身份证复印件仅供个人使用，不是官方或经认证的文件。</p>
+<h2>7. 保留与删除</h2><p>您的文档会保留在设备上，直到您将其删除。使用“设置 → 删除所有数据”可删除所有文档、收据、身份证复印件、已保存的签名、二维码历史、私密文件夹 PIN、设置和临时图片。卸载应用会删除所有应用数据。由于我们不在任何服务器上保存您的数据，因此无需远程删除。</p>
+<h2>8. 儿童</h2><p>Nibras Scan 不面向 13 岁以下儿童。我们不会有意收集任何人的个人信息。</p>
+<h2>9. 安全</h2><p>您的文件保存在受 Android 应用沙箱保护的私有存储中。任何存储方式都无法做到绝对安全，请为您的设备设置屏幕锁。</p>
+<h2>10. 政策变更</h2><p>如本政策发生变更，我们将更新日期，并在应用内及本页面发布新版本。</p>
+<h2>11. 联系我们</h2><p>开发者：Nibras Code。如对本政策有任何疑问，请发送邮件至 <a href="mailto:nibrascode@gmail.com">nibrascode@gmail.com</a>。</p>
+<p class="meta"><a href="https://nibrascode.com/privacy/nibras-scan">English / other languages</a></p>
+</body></html>

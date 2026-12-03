@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">Якість PDF</string>
     <string name="setting_ocr_language">мова OCR</string>
     <string name="setting_delete_data">Видалити всі дані</string>
-    <string name="setting_delete_data_desc">Видаляє всі збережені документи та тимчасові зображення</string>
-    <string name="delete_all_confirm">Усі документи та зображення буде остаточно видалено. Продовжити?</string>
+    <string name="setting_delete_data_desc">Видаляє документи, чеки, підпис, історію QR, PIN-код і налаштування</string>
+    <string name="delete_all_confirm">Усі документи, чеки, збережений підпис, історія QR, PIN-код приватної папки та налаштування буде остаточно видалено з цього пристрою. Продовжити?</string>
     <string name="all_data_deleted">Усі дані видалено</string>
     <string name="quality_low">Низький (маленький файл)</string>
     <string name="quality_medium">Середній</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Зберегти двомовний PDF</string>
     <string name="translate_save_pdf_need">Спочатку перекладіть текст, а потім збережіть двомовний PDF-файл.</string>
     <string name="translate_original">Оригінал</string>
+    <string name="camera_rationale_title">Доступ до камери</string>
+    <string name="camera_rationale_message">Nibras Scan використовує камеру лише для фотографування документів, чеків, посвідчень особи, сторінок книг і QR-кодів, які ви вирішили відсканувати. Фото залишаються на вашому пристрої й ніколи не завантажуються.</string>
+    <string name="camera_rationale_continue">Продовжити</string>
+    <string name="idcard_disclaimer">Лише для особистого користування. Копія, створена в цьому застосунку, не є офіційним або засвідченим документом і не видана жодним органом. Копіюйте лише власні документи та передавайте їх обережно.</string>
 </resources>

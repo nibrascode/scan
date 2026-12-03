@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">Qualité PDF</string>
     <string name="setting_ocr_language">Langue OCR</string>
     <string name="setting_delete_data">Supprimer toutes les données</string>
-    <string name="setting_delete_data_desc">Supprime tous les documents enregistrés et les images temporaires</string>
-    <string name="delete_all_confirm">Tous les documents et images seront définitivement supprimés. Continuer?</string>
+    <string name="setting_delete_data_desc">Supprime documents, reçus, signature, historique QR, code PIN et réglages</string>
+    <string name="delete_all_confirm">Tous les documents, reçus, votre signature enregistrée, l\'historique QR, le code PIN du dossier privé et les réglages seront définitivement supprimés de cet appareil. Continuer ?</string>
     <string name="all_data_deleted">Toutes les données supprimées</string>
     <string name="quality_low">Faible (petit fichier)</string>
     <string name="quality_medium">Moyen</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Enregistrer un PDF bilingue</string>
     <string name="translate_save_pdf_need">Traduisez d\'abord le texte, puis enregistrez le PDF bilingue.</string>
     <string name="translate_original">Original</string>
+    <string name="camera_rationale_title">Accès à l\'appareil photo</string>
+    <string name="camera_rationale_message">Nibras Scan utilise l\'appareil photo uniquement pour photographier les documents, reçus, cartes d\'identité, pages de livre et codes QR que vous choisissez de numériser. Les photos restent sur votre appareil et ne sont jamais envoyées.</string>
+    <string name="camera_rationale_continue">Continuer</string>
+    <string name="idcard_disclaimer">Pour un usage strictement personnel. Une copie réalisée avec cette application n\'est pas un document officiel ou certifié et n\'est délivrée par aucune autorité. Ne copiez que vos propres documents et partagez-les avec précaution.</string>
 </resources>

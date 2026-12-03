@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF quality</string>
     <string name="setting_ocr_language">OCR language</string>
     <string name="setting_delete_data">Delete all data</string>
-    <string name="setting_delete_data_desc">Removes all saved documents and temporary images</string>
-    <string name="delete_all_confirm">All documents and images will be permanently deleted. Continue?</string>
+    <string name="setting_delete_data_desc">Removes documents, receipts, signature, QR history, PIN and settings</string>
+    <string name="delete_all_confirm">All documents, receipts, your saved signature, QR history, private-folder PIN and settings will be permanently deleted from this device. Continue?</string>
     <string name="all_data_deleted">All data deleted</string>
     <string name="quality_low">Low (small file)</string>
     <string name="quality_medium">Medium</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Save bilingual PDF</string>
     <string name="translate_save_pdf_need">Translate the text first, then save the bilingual PDF.</string>
     <string name="translate_original">Original</string>
+    <string name="camera_rationale_title">Camera access</string>
+    <string name="camera_rationale_message">Nibras Scan uses the camera only to photograph the documents, receipts, ID cards, book pages and QR codes you choose to scan. Photos stay on your device and are never uploaded.</string>
+    <string name="camera_rationale_continue">Continue</string>
+    <string name="idcard_disclaimer">For personal use only. A copy made with this app is not an official or certified document and is not issued by any authority. Copy only documents that belong to you and share them carefully.</string>
 </resources>

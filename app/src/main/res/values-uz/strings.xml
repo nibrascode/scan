@@ -48,8 +48,8 @@
     <string name="setting_pdf_quality">PDF sifati</string>
     <string name="setting_ocr_language">OCR tili</string>
     <string name="setting_delete_data">Barcha ma\'lumotlarni o\'chirish</string>
-    <string name="setting_delete_data_desc">Barcha saqlangan hujjatlar va vaqtinchalik tasvirlarni olib tashlaydi</string>
-    <string name="delete_all_confirm">Barcha hujjatlar va rasmlar butunlay o\'chiriladi. Davom ettirilsinmi?</string>
+    <string name="setting_delete_data_desc">Hujjatlar, cheklar, imzo, QR tarixi, PIN-kod va sozlamalarni o\'chiradi</string>
+    <string name="delete_all_confirm">Barcha hujjatlar, cheklar, saqlangan imzo, QR tarixi, shaxsiy jild PIN-kodi va sozlamalar ushbu qurilmadan butunlay o\'chiriladi. Davom etilsinmi?</string>
     <string name="all_data_deleted">Barcha maʼlumotlar oʻchirildi</string>
     <string name="quality_low">Past (kichik fayl)</string>
     <string name="quality_medium">O\'rta</string>
@@ -290,4 +290,8 @@
     <string name="translate_save_pdf">Ikki tilli PDF-ni saqlang</string>
     <string name="translate_save_pdf_need">Avval matnni tarjima qiling, keyin ikki tilli PDF-ni saqlang.</string>
     <string name="translate_original">Asl</string>
+    <string name="camera_rationale_title">Kameraga ruxsat</string>
+    <string name="camera_rationale_message">Nibras Scan kameradan faqat siz skanerlashni tanlagan hujjatlar, cheklar, shaxsiy guvohnomalar, kitob sahifalari va QR kodlarni suratga olish uchun foydalanadi. Suratlar qurilmangizda qoladi va hech qachon yuklanmaydi.</string>
+    <string name="camera_rationale_continue">Davom etish</string>
+    <string name="idcard_disclaimer">Faqat shaxsiy foydalanish uchun. Ushbu ilova bilan yaratilgan nusxa rasmiy yoki tasdiqlangan hujjat emas va hech qanday organ tomonidan berilmagan. Faqat o\'zingizga tegishli hujjatlardan nusxa oling va ularni ehtiyotkorlik bilan ulashing.</string>
 </resources>
