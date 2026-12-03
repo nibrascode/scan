@@ -1,0 +1,52 @@
+Language: de-DE  (Huawei AppGallery)
+
+== App name ==
+Nibras Scan
+
+== Brief introduction (20/25) ==
+Buchscan, OCR & Word
+
+== Introduction (2630/8000) ==
+Nibras Scan ist ein privates Dokumentenbüro für Ihr Handy: ganze Bücher scannen, Fotos in bearbeitbare Word-Dateien und durchsuchbare PDFs verwandeln, auf dem Gerät übersetzen und alles ordentlich sortieren. Kein Konto, keine Werbung. Ihre Scans verlassen nie Ihr Handy.
+
+BUCHMODUS
+• Fotografieren Sie ein aufgeschlagenes Buch: jede Doppelseite wird automatisch in zwei gerade Seiten geteilt
+• Seite für Seite im Stapel scannen und das ganze Buch als eine PDF speichern
+• Buchscans landen im smarten Ordner „Bücher“
+
+TEXT ZU WORD & DURCHSUCHBARE PDF
+• OCR zu bearbeitbarem Text für lateinische, kyrillische und arabische Schrift
+• Arabische OCR kann Diakritika (Harakat) erhalten, wenn sie deutlich gedruckt sind; das Ergebnis hängt von der Druckqualität ab
+• Export als Word (DOCX) mit erhaltener Rechts-nach-links-Schrift, als TXT oder als durchsuchbare PDF mit unsichtbarer Textebene
+
+ÜBERSETZEN AUF DEM GERÄT
+• Gescannten Text zwischen Aserbaidschanisch, Englisch, Türkisch, Russisch und Arabisch übersetzen, dazu rund 20 weitere Sprachen
+• Funktioniert offline nach einmaligem Download des Sprachpakets; Ihr Text wird nie an einen Server gesendet
+• Zweisprachige PDF mit Original und Übersetzung nebeneinander speichern
+
+SMARTE ORDNER & SUCHE
+• Belege, Ausweise, Bücher und Dokumente werden automatisch auf dem Gerät sortiert
+• Volltextsuche in jedem Scan, nicht nur in Dateinamen
+• Private Ordner, gesperrt mit PIN oder Fingerabdruck
+
+WEITERE WERKZEUGE
+Automatische Kantenerkennung, Zuschneiden und Filter; PDFs zusammenfügen, sortieren, komprimieren, mit Wasserzeichen und Passwort schützen; Dokumente signieren; QR- und Barcode-Scanner; Belegarchiv mit Monatssummen; Ausweiskopie (Vorder- und Rückseite auf einer A4-Seite, Nummern ausblendbar).
+
+NIBRAS SCAN PRO (OPTIONAL)
+• Kostenlos: Scannen, OCR mit Kopieren und TXT, Zusammenfügen, Signieren, QR, Belege, Ordner, 3 Übersetzungen am Tag, Buchscans bis 10 Seiten, bis 30 Seiten pro Dokument.
+• Pro: Buchmodus ohne Limit, Export als Word und durchsuchbare PDF, unbegrenzte Übersetzung, smarte Ordner, große Stapel.
+• 1,99 EUR pro Monat oder 9,99 EUR pro Jahr (Preis kann je nach Land variieren). Das Abo verlängert sich automatisch; jederzeit in den Konto-Einstellungen des Stores kündbar.
+
+DATENSCHUTZ
+• Alles läuft auf Ihrem Gerät. Das Internet dient nur zum Herunterladen optionaler Übersetzungs-Sprachpakete und zur Bestätigung eines Pro-Abos.
+• Die Kamera wird nur zum Scannen verwendet. Alle Daten lassen sich jederzeit in den Einstellungen löschen.
+• Ausweiskopien sind nur für den persönlichen Gebrauch und keine amtlichen Dokumente.
+
+Nibras Code — nibrascode.com
+
+== New features (1.3.0) (210/500) ==
+• Buchmodus: Doppelseiten werden geteilt, ganzes Buch in einer PDF
+• OCR zu Word (DOCX) und durchsuchbarer PDF
+• Übersetzung auf dem Gerät az/en/tr/ru ↔ ar
+• Smarte Ordner und Volltextsuche
+• Optionales Pro-Abo

@@ -1,0 +1,52 @@
+Language: pt-BR  (Google Play)
+
+== App name (28/30) ==
+Nibras Scan: livro PDF e OCR
+
+== Short description (67/80) ==
+Scanner de livros, OCR para Word, PDF pesquisável, tradução offline
+
+== Full description (2655/4000) ==
+O Nibras Scan é um escritório de documentos privado no seu celular: digitalize livros inteiros, transforme fotos em arquivos Word editáveis e PDFs pesquisáveis, traduza no dispositivo e mantenha tudo organizado. Sem conta, sem anúncios. Suas digitalizações nunca saem do celular.
+
+MODO LIVRO
+• Fotografe um livro aberto: cada página dupla é dividida automaticamente em duas páginas planas
+• Digitalize em lote página por página e salve o livro inteiro em um único PDF
+• Os livros digitalizados vão para a pasta inteligente “Livros”
+
+TEXTO PARA WORD E PDF PESQUISÁVEL
+• OCR para texto editável em escritas latina, cirílica e árabe
+• O OCR árabe pode manter os diacríticos (harakat) quando estão bem impressos; o resultado depende da qualidade da impressão
+• Exporte para Word (DOCX) mantendo o texto da direita para a esquerda, para TXT ou para PDF pesquisável com camada de texto invisível
+
+TRADUÇÃO NO DISPOSITIVO
+• Traduza o texto digitalizado entre azerbaijano, inglês, turco, russo e árabe, além de cerca de 20 outros idiomas
+• Funciona offline após baixar o pacote de idioma uma vez; seu texto nunca é enviado a um servidor
+• Salve um PDF bilíngue com o original e a tradução lado a lado
+
+PASTAS INTELIGENTES E BUSCA
+• Recibos, documentos de identidade, livros e documentos são organizados automaticamente no dispositivo
+• Busca em texto completo dentro de cada digitalização, não só nos nomes dos arquivos
+• Pastas privadas bloqueadas com PIN ou impressão digital
+
+MAIS FERRAMENTAS
+Detecção automática de bordas, recorte e filtros; mesclar, reordenar, comprimir, marca d'água e senha em PDFs; assinatura de documentos; leitor de QR e códigos de barras; arquivo de recibos com totais mensais; cópia de documento de identidade (frente e verso em um A4, números podem ser ocultados).
+
+NIBRAS SCAN PRO (OPCIONAL)
+• Grátis: digitalização, OCR com copiar e TXT, mesclar, assinar, QR, recibos, pastas, 3 traduções por dia, livros de até 10 páginas, até 30 páginas por documento.
+• Pro: modo livro ilimitado, exportação para Word e PDF pesquisável, tradução ilimitada, pastas inteligentes, lotes grandes.
+• EUR 1,99 por mês ou EUR 9,99 por ano (o preço pode variar por país). A assinatura é renovada automaticamente; cancele quando quiser nas configurações da conta da loja.
+
+PRIVACIDADE
+• Tudo funciona no seu dispositivo. A internet é usada apenas para baixar pacotes de idioma de tradução opcionais e confirmar uma assinatura Pro.
+• A câmera é usada apenas para digitalizar. Exclua todos os dados quando quiser em Configurações.
+• Cópias de documentos de identidade são apenas para uso pessoal e não são documentos oficiais.
+
+Nibras Code — nibrascode.com
+
+== What's new in 1.3.0 (221/500) ==
+• Modo livro: páginas duplas divididas, livro inteiro em um PDF
+• OCR para Word (DOCX) e PDF pesquisável
+• Tradução no dispositivo az/en/tr/ru ↔ ar
+• Pastas inteligentes e busca em texto completo
+• Assinatura Pro opcional

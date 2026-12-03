@@ -248,10 +248,21 @@ class EditPagesActivity : AppCompatActivity() {
     }
 
     private fun showSaveDialog() {
+        // Free plan: up to FREE_BATCH_PAGES pages per document and FREE_BOOK_PAGES pages per book scan.
+        if (!com.nibras.scan.billing.ProManager.isPro(this)) {
+            if (ScanSession.bookMode && pages.size > com.nibras.scan.billing.ProManager.FREE_BOOK_PAGES) {
+                com.nibras.scan.billing.ProGate.prompt(this, getString(R.string.pro_limit_book, com.nibras.scan.billing.ProManager.FREE_BOOK_PAGES)); return
+            }
+            if (pages.size > com.nibras.scan.billing.ProManager.FREE_BATCH_PAGES) {
+                com.nibras.scan.billing.ProGate.prompt(this, getString(R.string.pro_limit_batch, com.nibras.scan.billing.ProManager.FREE_BATCH_PAGES)); return
+            }
+        }
         val dialogBinding = DialogSaveDocumentBinding.inflate(layoutInflater)
         val targetDir = intent.getStringExtra(EXTRA_TARGET_DIR)?.let { File(it) }?.takeIf { it.isDirectory }
             ?: FileUtils.documentsDir(this)
-        dialogBinding.etDocName.setText(intent.getStringExtra(EXTRA_TARGET_NAME) ?: FileUtils.defaultDocumentName())
+        dialogBinding.etDocName.setText(intent.getStringExtra(EXTRA_TARGET_NAME)
+            ?: if (ScanSession.bookMode) com.nibras.scan.util.SmartCategory.BOOK_PREFIX + "_" + FileUtils.defaultDocumentName().substringAfter('_')
+            else FileUtils.defaultDocumentName())
         AlertDialog.Builder(this)
             .setView(dialogBinding.root)
             .setPositiveButton(R.string.save) { _, _ ->
@@ -274,6 +285,7 @@ class EditPagesActivity : AppCompatActivity() {
 
     private fun createPdf(outputFile: File) {
         val pagesSnapshot = pages.toList()
+        val isBook = ScanSession.bookMode
         val quality = SettingsManager.getPdfQuality(this)
         val maxDim = quality.maxDimensionPx
 
@@ -296,6 +308,7 @@ class EditPagesActivity : AppCompatActivity() {
             }
 
             if (success) {
+                if (isBook) com.nibras.scan.util.Library.setCategory(outputFile, com.nibras.scan.util.DocCategory.BOOK)
                 com.nibras.scan.util.OcrIndexer.indexAsync(this@EditPagesActivity, outputFile)
                 ScanSession.clear()
                 FileUtils.clearPagesDir(this@EditPagesActivity)

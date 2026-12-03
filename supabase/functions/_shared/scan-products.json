@@ -1,0 +1,8 @@
+{
+  "$comment": "Nibras Scan Pro products — the ONE place to change product ids on the server. Same ids in Google Play Console (subscriptions) and AppGallery Connect (auto-renewable subscriptions, group 'Nibras Scan Pro'). priceEur is documentation only; real prices come from the stores.",
+  "group": "Nibras Scan Pro",
+  "products": [
+    { "id": "nibras_scan_pro_monthly", "period": "P1M", "priceEur": 1.99 },
+    { "id": "nibras_scan_pro_yearly", "period": "P1Y", "priceEur": 9.99 }
+  ]
+}

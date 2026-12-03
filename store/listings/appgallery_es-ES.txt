@@ -1,0 +1,52 @@
+Language: es-ES  (Huawei AppGallery)
+
+== App name ==
+Nibras Scan
+
+== Brief introduction (18/25) ==
+Libros, OCR y Word
+
+== Introduction (2657/8000) ==
+Nibras Scan es una oficina de documentos privada en tu móvil: escanea libros enteros, convierte fotos en archivos Word editables y PDF con búsqueda, traduce en el dispositivo y mantén todo ordenado. Sin cuenta ni anuncios. Tus escaneos nunca salen de tu teléfono.
+
+MODO LIBRO
+• Fotografía un libro abierto: cada página doble se divide automáticamente en dos páginas planas
+• Escanea por lotes página a página y guarda el libro entero en un solo PDF
+• Los libros escaneados se guardan en la carpeta inteligente «Libros»
+
+TEXTO A WORD Y PDF CON BÚSQUEDA
+• OCR a texto editable para escrituras latina, cirílica y árabe
+• El OCR árabe puede conservar los signos diacríticos (harakat) cuando están bien impresos; el resultado depende de la calidad de impresión
+• Exporta a Word (DOCX) conservando el texto de derecha a izquierda, a TXT o a PDF con búsqueda y capa de texto invisible
+
+TRADUCCIÓN EN EL DISPOSITIVO
+• Traduce el texto escaneado entre azerí, inglés, turco, ruso y árabe, además de unos 20 idiomas más
+• Funciona sin conexión tras descargar una vez el paquete de idioma; tu texto nunca se envía a un servidor
+• Guarda un PDF bilingüe con el original y la traducción lado a lado
+
+CARPETAS INTELIGENTES Y BÚSQUEDA
+• Recibos, documentos de identidad, libros y documentos se ordenan automáticamente en el dispositivo
+• Búsqueda de texto completo dentro de cada escaneo, no solo en los nombres de archivo
+• Carpetas privadas bloqueadas con PIN o huella dactilar
+
+MÁS HERRAMIENTAS
+Detección automática de bordes, recorte y filtros; unir, reordenar, comprimir, marca de agua y contraseña para PDF; firma de documentos; lector de QR y códigos de barras; archivo de recibos con totales mensuales; copia de documento de identidad (anverso y reverso en un A4, números ocultables).
+
+NIBRAS SCAN PRO (OPCIONAL)
+• Gratis: escaneo, OCR con copiar y TXT, unir, firmar, QR, recibos, carpetas, 3 traducciones al día, libros de hasta 10 páginas, hasta 30 páginas por documento.
+• Pro: modo libro ilimitado, exportación a Word y PDF con búsqueda, traducción ilimitada, carpetas inteligentes, lotes grandes.
+• 1,99 EUR al mes o 9,99 EUR al año (el precio puede variar según el país). La suscripción se renueva automáticamente; cancélala cuando quieras en los ajustes de tu cuenta de la tienda.
+
+PRIVACIDAD
+• Todo funciona en tu dispositivo. Internet se usa solo para descargar paquetes de idioma de traducción opcionales y confirmar una suscripción Pro.
+• La cámara se usa solo para escanear. Elimina todos los datos cuando quieras en Ajustes.
+• Las copias de documentos de identidad son solo para uso personal y no son documentos oficiales.
+
+Nibras Code — nibrascode.com
+
+== New features (1.3.0) (229/500) ==
+• Modo libro: páginas dobles divididas, libro entero en un PDF
+• OCR a Word (DOCX) y PDF con búsqueda
+• Traducción en el dispositivo az/en/tr/ru ↔ ar
+• Carpetas inteligentes y búsqueda de texto completo
+• Suscripción Pro opcional

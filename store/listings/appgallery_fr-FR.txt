@@ -1,0 +1,52 @@
+Language: fr-FR  (Huawei AppGallery)
+
+== App name ==
+Nibras Scan
+
+== Brief introduction (25/25) ==
+Scan de livres, OCR, Word
+
+== Introduction (2840/8000) ==
+Nibras Scan est un bureau de documents privé sur votre téléphone : numérisez des livres entiers, transformez des photos en fichiers Word modifiables et en PDF recherchables, traduisez sur l'appareil et gardez tout bien rangé. Sans compte ni publicité. Vos numérisations ne quittent jamais votre téléphone.
+
+MODE LIVRE
+• Photographiez un livre ouvert : chaque double page est automatiquement séparée en deux pages bien droites
+• Numérisez page après page par lots, puis enregistrez tout le livre dans un seul PDF
+• Les livres numérisés sont classés dans le dossier intelligent « Livres »
+
+TEXTE VERS WORD ET PDF RECHERCHABLE
+• OCR vers du texte modifiable pour les écritures latine, cyrillique et arabe
+• L'OCR arabe peut conserver les diacritiques (harakat) lorsqu'ils sont bien imprimés ; le résultat dépend de la qualité d'impression
+• Export en Word (DOCX) avec le texte de droite à gauche préservé, en TXT ou en PDF recherchable avec une couche de texte invisible
+
+TRADUCTION SUR L'APPAREIL
+• Traduisez le texte numérisé entre azéri, anglais, turc, russe et arabe, et environ 20 autres langues
+• Fonctionne hors ligne après un téléchargement unique du pack de langue ; votre texte n'est jamais envoyé à un serveur
+• Enregistrez un PDF bilingue avec l'original et la traduction côte à côte
+
+DOSSIERS INTELLIGENTS ET RECHERCHE
+• Reçus, pièces d'identité, livres et documents sont triés automatiquement sur l'appareil
+• Recherche en texte intégral dans chaque numérisation, pas seulement dans les noms de fichiers
+• Dossiers privés verrouillés par code PIN ou empreinte digitale
+
+PLUS D'OUTILS
+Détection automatique des bords, recadrage et filtres ; fusion, réorganisation, compression, filigrane et mot de passe pour les PDF ; signature de documents ; lecteur de QR codes et codes-barres ; archive de reçus avec totaux mensuels ; copie de pièce d'identité (recto et verso sur un seul A4, numéros masquables).
+
+NIBRAS SCAN PRO (OPTIONNEL)
+• Gratuit : numérisation, OCR avec copie et TXT, fusion, signature, QR, reçus, dossiers, 3 traductions par jour, livres jusqu'à 10 pages, jusqu'à 30 pages par document.
+• Pro : mode livre illimité, export Word et PDF recherchable, traduction illimitée, dossiers intelligents, gros lots.
+• 1,99 EUR par mois ou 9,99 EUR par an (le prix peut varier selon le pays). L'abonnement se renouvelle automatiquement ; résiliable à tout moment dans les réglages du compte de la boutique.
+
+CONFIDENTIALITÉ
+• Tout fonctionne sur votre appareil. Internet sert uniquement à télécharger les packs de langues de traduction facultatifs et à confirmer un abonnement Pro.
+• L'appareil photo sert uniquement à numériser. Supprimez toutes les données à tout moment dans les Réglages.
+• Les copies de pièces d'identité sont à usage strictement personnel et ne sont pas des documents officiels.
+
+Nibras Code — nibrascode.com
+
+== New features (1.3.0) (233/500) ==
+• Mode livre : doubles pages séparées, livre entier dans un PDF
+• OCR vers Word (DOCX) et PDF recherchable
+• Traduction sur l'appareil az/en/tr/ru ↔ ar
+• Dossiers intelligents et recherche en texte intégral
+• Abonnement Pro optionnel

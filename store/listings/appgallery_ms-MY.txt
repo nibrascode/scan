@@ -1,0 +1,52 @@
+Language: ms-MY  (Huawei AppGallery)
+
+== App name ==
+Nibras Scan
+
+== Brief introduction (21/25) ==
+Imbas buku, OCR, Word
+
+== Introduction (2592/8000) ==
+Nibras Scan ialah pejabat dokumen peribadi di telefon anda: imbas buku penuh, tukar foto kepada fail Word yang boleh disunting dan PDF yang boleh dicari, terjemah pada peranti dan susun semuanya dengan kemas. Tiada akaun, tiada iklan. Imbasan anda tidak pernah keluar dari telefon.
+
+MOD BUKU
+• Ambil gambar buku yang terbuka: setiap halaman berganda dipisahkan secara automatik kepada dua halaman rata
+• Imbas kelompok halaman demi halaman, kemudian simpan seluruh buku sebagai satu PDF
+• Imbasan buku disimpan dalam folder pintar “Buku”
+
+TEKS KE WORD & PDF BOLEH DICARI
+• OCR kepada teks boleh suntingan untuk tulisan Latin, Cyrillic dan Arab
+• OCR Arab boleh mengekalkan tanda baris (harakat) jika dicetak dengan jelas; hasil bergantung pada kualiti cetakan
+• Eksport sebagai Word (DOCX) dengan teks kanan-ke-kiri dikekalkan, sebagai TXT atau PDF boleh dicari dengan lapisan teks tidak kelihatan
+
+TERJEMAHAN PADA PERANTI
+• Terjemah teks imbasan antara bahasa Azerbaijan, Inggeris, Turki, Rusia dan Arab, serta kira-kira 20 bahasa lain
+• Berfungsi luar talian selepas pek bahasa dimuat turun sekali; teks anda tidak pernah dihantar ke pelayan
+• Simpan PDF dwibahasa dengan teks asal dan terjemahan bersebelahan
+
+FOLDER PINTAR & CARIAN
+• Resit, kad pengenalan, buku dan dokumen disusun secara automatik pada peranti
+• Carian teks penuh dalam setiap imbasan, bukan hanya nama fail
+• Folder peribadi dikunci dengan PIN atau cap jari
+
+LEBIH BANYAK ALATAN
+Pengesanan tepi automatik, pangkas dan penapis; gabung, susun semula, mampat, tera air dan kata laluan untuk PDF; tandatangan dokumen; pengimbas QR dan kod bar; arkib resit dengan jumlah bulanan; salinan kad pengenalan (depan dan belakang pada satu A4, nombor boleh disembunyikan).
+
+NIBRAS SCAN PRO (PILIHAN)
+• Percuma: pengimbasan, OCR dengan salin dan TXT, gabung, tandatangan, QR, resit, folder, 3 terjemahan sehari, imbasan buku sehingga 10 halaman, sehingga 30 halaman setiap dokumen.
+• Pro: mod buku tanpa had, eksport Word dan PDF boleh dicari, terjemahan tanpa had, folder pintar, kelompok besar.
+• EUR 1.99 sebulan atau EUR 9.99 setahun (harga mungkin berbeza mengikut negara). Langganan diperbaharui secara automatik; batalkan pada bila-bila masa dalam tetapan akaun kedai.
+
+PRIVASI
+• Semuanya berjalan pada peranti anda. Internet hanya digunakan untuk memuat turun pek bahasa terjemahan pilihan dan mengesahkan langganan Pro.
+• Kamera hanya digunakan untuk mengimbas. Padam semua data pada bila-bila masa dalam Tetapan.
+• Salinan kad pengenalan hanya untuk kegunaan peribadi dan bukan dokumen rasmi.
+
+Nibras Code — nibrascode.com
+
+== New features (1.3.0) (215/500) ==
+• Mod buku: halaman berganda dipisahkan, seluruh buku dalam satu PDF
+• OCR ke Word (DOCX) dan PDF boleh dicari
+• Terjemahan pada peranti az/en/tr/ru ↔ ar
+• Folder pintar dan carian teks penuh
+• Langganan Pro pilihan

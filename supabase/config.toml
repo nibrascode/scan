@@ -1,0 +1,9 @@
+# Nibras Scan edge functions (deployed to the shared NibrasQR project rbnhwyvpuobdmgqjdiyj).
+project_id = "rbnhwyvpuobdmgqjdiyj"
+
+[functions.scan-verify]
+verify_jwt = true
+[functions.scan-huawei-notify]
+verify_jwt = false
+[functions.scan-google-notify]
+verify_jwt = false

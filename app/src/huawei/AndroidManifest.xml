@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HUAWEI AppGallery flavor: merged on top of src/main/AndroidManifest.xml. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Payments in this build go through HMS IAP, not Google Play Billing. -->
+    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove" />
+
+    <application>
+        <!-- AppGallery Connect app id of Nibras Scan (set with -PhmsAppId=... or env HMS_APP_ID).
+             Lets HMS Core find the app without the AGConnect gradle plugin. -->
+        <meta-data
+            android:name="com.huawei.hms.client.appid"
+            android:value="appid=${hmsAppId}" />
+    </application>
+</manifest>

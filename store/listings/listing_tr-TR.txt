@@ -1,0 +1,52 @@
+Language: tr-TR  (Google Play)
+
+== App name (29/30) ==
+Nibras Scan: Kitap PDF ve OCR
+
+== Short description (79/80) ==
+Kitap tarayıcı, Word'e OCR, aranabilir PDF, çevrimdışı çeviri, akıllı klasörler
+
+== Full description (2376/4000) ==
+Nibras Scan telefonunuz için özel bir belge ofisidir: tüm kitapları tarayın, fotoğrafları düzenlenebilir Word dosyalarına ve aranabilir PDF'lere dönüştürün, cihazda çevirin ve her şeyi düzenli tutun. Hesap yok, reklam yok. Taramalarınız telefonunuzdan çıkmaz.
+
+KİTAP MODU
+• Açık bir kitabı çekin: iki sayfalık her açılım otomatik olarak iki düz sayfaya bölünür
+• Sayfa sayfa toplu tarayın, sonra tüm kitabı tek PDF olarak kaydedin
+• Kitap taramaları “Kitaplar” akıllı klasörüne girer
+
+METİN → WORD VE ARANABİLİR PDF
+• Latin, Kiril ve Arap yazıları için düzenlenebilir metne OCR
+• Arapça OCR, net basılmış harekeleri (harakat) koruyabilir; sonuç baskı kalitesine bağlıdır
+• Word (DOCX) olarak (sağdan sola metin korunur), TXT olarak veya görünmez metin katmanlı aranabilir PDF olarak dışa aktarın
+
+CİHAZDA ÇEVİRİ
+• Taranan metni Azerbaycanca, İngilizce, Türkçe, Rusça ve Arapça arasında, ayrıca yaklaşık 20 dilde çevirin
+• Dil paketi bir kez indirildikten sonra çevrimdışı çalışır; metniniz hiçbir sunucuya gönderilmez
+• Orijinal ve çeviriyi yan yana gösteren iki dilli PDF kaydedin
+
+AKILLI KLASÖRLER VE ARAMA
+• Fişler, kimlikler, kitaplar ve belgeler cihazda otomatik sıralanır
+• Yalnızca dosya adlarında değil, her taramanın içinde tam metin arama
+• PIN veya parmak iziyle kilitli özel klasörler
+
+DAHA FAZLA ARAÇ
+Otomatik kenar algılama, kırpma ve filtreler; PDF birleştirme, sıralama, sıkıştırma, filigran ve parola koruması; imza; QR ve barkod tarayıcı; aylık toplamlı fiş arşivi; kimlik kopyası (ön ve arka tek A4'te, numaralar gizlenebilir).
+
+NIBRAS SCAN PRO (İSTEĞE BAĞLI)
+• Ücretsiz: tarama, kopyalama ve TXT ile OCR, birleştirme, imza, QR, fişler, klasörler, günde 3 çeviri, 10 sayfaya kadar kitap taraması, belge başına 30 sayfaya kadar.
+• Pro: sınırsız kitap modu, Word ve aranabilir PDF dışa aktarma, sınırsız çeviri, akıllı klasörler, büyük toplu taramalar.
+• Aylık 1,99 EUR veya yıllık 9,99 EUR (fiyat ülkeye göre değişebilir). Abonelik otomatik yenilenir; istediğiniz zaman mağaza hesap ayarlarından iptal edin.
+
+GİZLİLİK
+• Her şey cihazınızda çalışır. İnternet yalnızca isteğe bağlı çeviri dil paketlerini indirmek ve Pro aboneliğini doğrulamak için kullanılır.
+• Kamera yalnızca tarama için kullanılır. Tüm verileri istediğiniz zaman Ayarlar'dan silin.
+• Kimlik kopyaları yalnızca kişisel kullanım içindir ve resmî belge değildir.
+
+Nibras Code — nibrascode.com
+
+== What's new in 1.3.0 (201/500) ==
+• Kitap modu: açılımlar sayfalara bölünür, tüm kitap tek PDF'de
+• Word (DOCX) ve aranabilir PDF'e OCR
+• Cihazda çeviri az/en/tr/ru ↔ ar
+• Akıllı klasörler ve tam metin arama
+• İsteğe bağlı Pro abonelik

@@ -1,0 +1,52 @@
+Language: uz  (Google Play)
+
+== App name (29/30) ==
+Nibras Scan: kitob PDF va OCR
+
+== Short description (72/80) ==
+Kitob skaneri, Word'ga OCR, qidiruvli PDF, oflayn tarjima, aqlli jildlar
+
+== Full description (2543/4000) ==
+Nibras Scan — telefoningizdagi shaxsiy hujjat ofisi: butun kitoblarni skanerlang, rasmlarni tahrirlanadigan Word fayllari va qidiruvli PDF'ga aylantiring, qurilmada tarjima qiling va hammasini tartibda saqlang. Akkaunt ham, reklama ham yo'q. Skanlaringiz telefondan chiqmaydi.
+
+KITOB REJIMI
+• Ochiq kitobni suratga oling: har bir ikki sahifalik yoyilma avtomatik ravishda ikkita tekis sahifaga bo'linadi
+• Sahifama-sahifa ommaviy skanerlang, so'ng butun kitobni bitta PDF sifatida saqlang
+• Kitob skanlari «Kitoblar» aqlli jildiga tushadi
+
+MATN → WORD VA QIDIRUVLI PDF
+• Lotin, kirill va arab yozuvlari uchun tahrirlanadigan matnga OCR
+• Arab OCR aniq bosilgan bo'lsa harakatlarni (harakat) saqlay oladi; natija bosma sifatiga bog'liq
+• O'ngdan chapga matnni saqlagan holda Word (DOCX), TXT yoki ko'rinmas matn qatlamli qidiruvli PDF sifatida eksport qiling
+
+QURILMADA TARJIMA
+• Skanerlangan matnni ozarbayjon, ingliz, turk, rus va arab tillari o'rtasida, shuningdek yana taxminan 20 tilda tarjima qiling
+• Til paketi bir marta yuklangandan so'ng oflayn ishlaydi; matningiz hech qachon serverga yuborilmaydi
+• Asl matn va tarjima yonma-yon turgan ikki tilli PDF saqlang
+
+AQLLI JILDLAR VA QIDIRUV
+• Cheklar, shaxsiy guvohnomalar, kitoblar va hujjatlar qurilmada avtomatik saralanadi
+• Faqat fayl nomlarida emas, har bir skan ichida to'liq matn qidiruvi
+• PIN yoki barmoq izi bilan qulflangan shaxsiy jildlar
+
+YANA VOSITALAR
+Avtomatik chegara aniqlash, qirqish va filtrlar; PDF'larni birlashtirish, tartiblash, siqish, suv belgisi va parol; hujjatga imzo; QR va shtrix-kod skaneri; oylik jamlanmali chek arxivi; shaxsiy guvohnoma nusxasi (old va orqa tomoni bitta A4'da, raqamlarni yashirish mumkin).
+
+NIBRAS SCAN PRO (IXTIYORIY)
+• Bepul: skanerlash, nusxalash va TXT bilan OCR, birlashtirish, imzo, QR, cheklar, jildlar, kuniga 3 ta tarjima, 10 sahifagacha kitob skani, hujjatga 30 sahifagacha.
+• Pro: cheksiz kitob rejimi, Word va qidiruvli PDF eksporti, cheksiz tarjima, aqlli jildlar, katta paketlar.
+• Oyiga 1,99 EUR yoki yiliga 9,99 EUR (narx mamlakatga qarab farq qilishi mumkin). Obuna avtomatik yangilanadi; do'kon hisobi sozlamalarida istalgan vaqtda bekor qiling.
+
+MAXFIYLIK
+• Hammasi qurilmangizda ishlaydi. Internet faqat ixtiyoriy tarjima til paketlarini yuklash va Pro obunasini tasdiqlash uchun ishlatiladi.
+• Kamera faqat skanerlash uchun ishlatiladi. Barcha ma'lumotlarni istalgan vaqtda sozlamalardan o'chiring.
+• Shaxsiy guvohnoma nusxalari faqat shaxsiy foydalanish uchun va rasmiy hujjat emas.
+
+Nibras Code — nibrascode.com
+
+== What's new in 1.3.0 (211/500) ==
+• Kitob rejimi: yoyilmalar sahifalarga bo'linadi, butun kitob bitta PDF'da
+• Word (DOCX) va qidiruvli PDF'ga OCR
+• Qurilmada tarjima az/en/tr/ru ↔ ar
+• Aqlli jildlar va to'liq matn qidiruvi
+• Ixtiyoriy Pro obuna

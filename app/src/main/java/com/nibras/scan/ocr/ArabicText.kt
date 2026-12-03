@@ -3,7 +3,7 @@ package com.nibras.scan.ocr
 /** Arabic script helpers: harakat (diacritics) detection/removal and digit normalisation. */
 object ArabicText {
 
-    /** Tashkeel: fathatan..sukun, superscript alef, Quranic marks, tatweel. */
+    /** Tashkeel: fathatan..sukun, superscript alef, tatweel. */
     private val HARAKAT = Regex("[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u08D3-\\u08FF]")
 
     fun isArabicChar(c: Char): Boolean =
