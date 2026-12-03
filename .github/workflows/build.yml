@@ -30,35 +30,50 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       # Test APK (debug-signed) - for installing on your own phone.
-      - name: Build debug APK
-        run: ./gradlew assembleDebug
+      - name: Run unit tests
+        run: ./gradlew testPlayDebugUnitTest
+
+      - name: Build debug APKs (play + huawei flavors)
+        run: ./gradlew assemblePlayDebug assembleHuaweiDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: NibrasScan-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/play/debug/*.apk
+            app/build/outputs/apk/huawei/debug/*.apk
 
-      # Play Store bundle (.aab) - only runs if you added the 4 signing secrets.
-      - name: Build signed release AAB
+      # Signed release builds - only run if the 4 signing secrets exist.
+      #   Google Play  : play flavor AAB (Play Billing)
+      #   AppGallery   : huawei flavor APK (arm only) + AAB (HMS IAP, AppGallery update check)
+      # HMS_APP_ID (repository variable) = the AppGallery Connect app id of Nibras Scan; empty until the app exists in AGC.
+      - name: Build signed release AAB and APK
         if: env.HAS_KEYSTORE == 'true'
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          HMS_APP_ID: ${{ vars.HMS_APP_ID }}
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/release.jks
           export KEYSTORE_PATH=$RUNNER_TEMP/release.jks
-          ./gradlew bundleRelease
-          ./gradlew assembleRelease -ParmOnly
+          ./gradlew bundlePlayRelease
+          ./gradlew assemblePlayRelease -ParmOnly
+          ./gradlew bundleHuaweiRelease
+          ./gradlew assembleHuaweiRelease -ParmOnly
 
       - uses: actions/upload-artifact@v4
         if: env.HAS_KEYSTORE == 'true'
         with:
           name: NibrasScan-release-aab
-          path: app/build/outputs/bundle/release/*.aab
+          path: |
+            app/build/outputs/bundle/playRelease/*.aab
+            app/build/outputs/bundle/huaweiRelease/*.aab
 
       - uses: actions/upload-artifact@v4
         if: env.HAS_KEYSTORE == 'true'
         with:
           name: NibrasScan-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: |
+            app/build/outputs/apk/play/release/*.apk
+            app/build/outputs/apk/huawei/release/*.apk

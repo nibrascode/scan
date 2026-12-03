@@ -65,8 +65,20 @@ object Library {
         return dest
     }
 
-    fun sidecars(pdf: File): List<File> = listOf(".nibrasmeta", ".thumb.jpg", OCR_SUFFIX)
+    fun sidecars(pdf: File): List<File> = listOf(".nibrasmeta", ".thumb.jpg", OCR_SUFFIX, CATEGORY_SUFFIX)
         .map { File(pdf.parentFile, pdf.nameWithoutExtension + it) }
+
+    const val CATEGORY_SUFFIX = ".nibrascat"
+
+    fun categoryFile(pdf: File) = File(pdf.parentFile, pdf.nameWithoutExtension + CATEGORY_SUFFIX)
+
+    /** Category the app itself assigned when it created the document (ID copy, book mode), or null. */
+    fun storedCategory(pdf: File): String? = categoryFile(pdf).takeIf { it.exists() }?.let { runCatching { it.readText() }.getOrNull() }
+
+    fun setCategory(pdf: File, c: DocCategory) { runCatching { categoryFile(pdf).writeText(c.key) } }
+
+    fun categoryOf(pdf: File, text: String = ocrText(pdf)): DocCategory =
+        SmartCategory.classify(pdf.nameWithoutExtension, text, storedCategory(pdf))
 
     fun ocrFile(pdf: File) = File(pdf.parentFile, pdf.nameWithoutExtension + OCR_SUFFIX)
 

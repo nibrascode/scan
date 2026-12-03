@@ -88,12 +88,14 @@ object PdfUtils {
         sidecar(file, ".nibrasmeta").delete()
         sidecar(file, ".thumb.jpg").delete()
         sidecar(file, Library.OCR_SUFFIX).delete()
+        sidecar(file, Library.CATEGORY_SUFFIX).delete()
     }
 
     fun moveSidecars(from: File, to: File) {
         sidecar(from, ".nibrasmeta").let { if (it.exists()) it.renameTo(sidecar(to, ".nibrasmeta")) }
         sidecar(from, ".thumb.jpg").let { if (it.exists()) it.renameTo(sidecar(to, ".thumb.jpg")) }
         sidecar(from, Library.OCR_SUFFIX).let { if (it.exists()) it.renameTo(sidecar(to, Library.OCR_SUFFIX)) }
+        sidecar(from, Library.CATEGORY_SUFFIX).let { if (it.exists()) it.renameTo(sidecar(to, Library.CATEGORY_SUFFIX)) }
     }
 
     private fun sidecar(file: File, suffix: String): File {

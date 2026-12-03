@@ -184,6 +184,19 @@
             android:textColor="@color/gray_medium" />
     </FrameLayout>
 
+    <TextView
+        android:id="@+id/btnDocx"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_card"
+        android:gravity="center"
+        android:text="@string/export_docx"
+        android:textColor="@color/nibras_deep_blue"
+        android:textStyle="bold" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -11,7 +11,7 @@ import java.io.File
 object DataWiper {
 
     /** Preference files holding user data or choices. The consent record and OCR-data flag are kept. */
-    val PREF_FILES = listOf("nibras_lock", "nibras_session", "nibras_qr", "nibras_settings")
+    val PREF_FILES = listOf("nibras_lock", "nibras_session", "nibras_qr", "nibras_settings", "nibras_pro")
 
     fun wipeAll(c: Context) {
         FileUtils.documentsDir(c).listFiles()?.forEach { it.deleteRecursively() }

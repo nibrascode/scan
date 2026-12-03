@@ -14,6 +14,10 @@ android {
         versionCode 5
         versionName "1.3.0"
 
+        // Nibras Scan Pro server (edge functions on Supabase). Public anon key only; see supabase/README.md.
+        buildConfigField "String", "SCAN_SUPABASE_URL", "\"${project.findProperty('scanSupabaseUrl') ?: ''}\""
+        buildConfigField "String", "SCAN_SUPABASE_KEY", "\"${project.findProperty('scanSupabaseAnonKey') ?: ''}\""
+
 testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             debugSymbolLevel 'SYMBOL_TABLE'
@@ -33,6 +37,24 @@ testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         unitTests {
             includeAndroidResources = true
             all { maxHeapSize = "3g" }
+        }
+    }
+
+    // Store flavors: `play` = Google Play (Play Billing 8), `huawei` = AppGallery (HMS IAP + AppGallery update check).
+    // Both keep applicationId com.nibras.scan. Pro product ids are identical in both stores.
+    flavorDimensions = ["store"]
+    productFlavors {
+        play {
+            dimension "store"
+            buildConfigField "String", "STORE", "\"google\""
+        }
+        huawei {
+            dimension "store"
+            buildConfigField "String", "STORE", "\"huawei\""
+            // AppGallery Connect app id of Nibras Scan (-PhmsAppId=... or env HMS_APP_ID); see docs/huawei.md.
+            manifestPlaceholders = [hmsAppId: (project.findProperty('hmsAppId') ?: System.getenv('HMS_APP_ID') ?: '')]
+            // Huawei's recommended keep rules (HMS / AppGallery update SDK must never be obfuscated).
+            proguardFile 'proguard-huawei.pro'
         }
     }
 
@@ -116,6 +138,12 @@ dependencies {
 
     // Biometric unlock for private (locked) folders.
     implementation 'androidx.biometric:biometric:1.1.0'
+
+    // Google Play flavor: Play Billing Library (subscriptions).
+    playImplementation 'com.android.billingclient:billing:8.3.0'
+    // Huawei flavor: HMS In-App Purchases + AppGallery Kit (checkAppUpdate).
+    huaweiImplementation 'com.huawei.hms:iap:6.16.6.306'
+    huaweiImplementation 'com.huawei.hms:appservice:6.16.2.300'
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'

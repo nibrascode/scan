@@ -173,6 +173,9 @@ class TranslateActivity : AppCompatActivity() {
     private fun translate() {
         val text = input.text?.toString()?.trim().orEmpty()
         if (text.isBlank()) return
+        if (com.nibras.scan.billing.ProManager.translationsLeft(this) <= 0) {
+            com.nibras.scan.billing.ProGate.prompt(this, getString(R.string.pro_limit_translate, com.nibras.scan.billing.ProManager.FREE_TRANSLATIONS_PER_DAY)); return
+        }
         val target = langs[tgtSpinner.selectedItemPosition].first
         val chosenSource = srcSpinner.selectedItemPosition.let { if (it == 0) null else langs[it - 1].first }
         progress.visibility = View.VISIBLE; note.visibility = View.GONE; output.text = ""
@@ -211,6 +214,7 @@ class TranslateActivity : AppCompatActivity() {
                 runCatching { OfflineTranslator.translate(text, src, tgt, download, SettingsManager.wifiOnlyModels(this@TranslateActivity)) }
             }
             r.onSuccess {
+                com.nibras.scan.billing.ProManager.consumeTranslation(this@TranslateActivity)
                 val sub = if (TranslateLangs.offlineIsSubstitute(requested))
                     getString(R.string.translate_offline_substitute, TranslateLangs.name(requested), TranslateLangs.name(tgt)) else null
                 show(it, sub)

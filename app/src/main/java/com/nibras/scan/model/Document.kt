@@ -10,5 +10,6 @@ data class Document(
     val createdAt: Long,
     val thumb: Bitmap? = null,
     val folder: String? = null,
-    val text: String = ""
+    val text: String = "",
+    val category: com.nibras.scan.util.DocCategory = com.nibras.scan.util.DocCategory.DOCUMENT
 )
