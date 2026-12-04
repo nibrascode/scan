@@ -1,5 +1,7 @@
 # Nibras Scan (Android, Kotlin) — 1.0.0
 
+Website: https://nibrascode.com/apps/nibras-scan
+
 Sənəd skaneri: kamera və ya qalereya → kənar düzəltmə → filtr → çoxsəhifəli PDF → OCR.
 
 ## 1.0.0 sürət
