@@ -177,6 +177,7 @@ class PaywallActivity : ComponentActivity() {
 
     companion object {
         const val TERMS_URL = "https://nibrascode.com/terms"
-        const val PRIVACY_URL = "https://nibrascode.com/privacy/nibras-scan"
+        /** Up-to-date 1.3.0 policy (en/az/zh). The nibrascode.com page still shows the 1.1.0 text. */
+        const val PRIVACY_URL = "https://nibrascode.github.io/scan/privacy-policy.html"
     }
 }
