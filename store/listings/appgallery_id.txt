@@ -1,0 +1,52 @@
+Language: id  (Huawei AppGallery)
+
+== App name ==
+Nibras Scan
+
+== Brief introduction (22/25) ==
+Pindai buku, OCR, Word
+
+== Introduction (2549/8000) ==
+Nibras Scan adalah kantor dokumen pribadi di ponsel Anda: pindai seluruh buku, ubah foto menjadi file Word yang bisa diedit dan PDF yang bisa dicari, terjemahkan di perangkat, dan rapikan semuanya. Tanpa akun, tanpa iklan. Hasil pindai tidak pernah keluar dari ponsel Anda.
+
+MODE BUKU
+• Foto buku yang terbuka: setiap halaman ganda otomatis dibagi menjadi dua halaman rata
+• Pindai massal halaman demi halaman, lalu simpan seluruh buku sebagai satu PDF
+• Hasil pindai buku masuk ke folder pintar “Buku”
+
+TEKS KE WORD & PDF YANG DAPAT DICARI
+• OCR ke teks yang dapat diedit untuk aksara Latin, Sirilik, dan Arab
+• OCR Arab dapat mempertahankan tanda baca (harakat) jika tercetak jelas; hasil tergantung kualitas cetakan
+• Ekspor sebagai Word (DOCX) dengan teks kanan-ke-kiri tetap terjaga, sebagai TXT, atau PDF yang dapat dicari dengan lapisan teks tak terlihat
+
+TERJEMAHAN DI PERANGKAT
+• Terjemahkan teks hasil pindai antara bahasa Azerbaijan, Inggris, Turki, Rusia, dan Arab, ditambah sekitar 20 bahasa lain
+• Berfungsi offline setelah paket bahasa diunduh sekali; teks Anda tidak pernah dikirim ke server
+• Simpan PDF dwibahasa dengan teks asli dan terjemahan berdampingan
+
+FOLDER PINTAR & PENCARIAN
+• Struk, kartu identitas, buku, dan dokumen diurutkan otomatis di perangkat
+• Pencarian teks lengkap di dalam setiap hasil pindai, bukan hanya nama file
+• Folder pribadi yang dikunci dengan PIN atau sidik jari
+
+ALAT LAINNYA
+Deteksi tepi otomatis, pangkas, dan filter; gabung, urutkan ulang, kompres, watermark, dan kata sandi untuk PDF; tanda tangan dokumen; pemindai QR dan barcode; arsip struk dengan total bulanan; salinan kartu identitas (depan dan belakang dalam satu A4, nomor dapat disembunyikan).
+
+NIBRAS SCAN PRO (OPSIONAL)
+• Gratis: pemindaian, OCR dengan salin dan TXT, gabung, tanda tangan, QR, struk, folder, 3 terjemahan per hari, pindai buku hingga 10 halaman, hingga 30 halaman per dokumen.
+• Pro: mode buku tanpa batas, ekspor Word dan PDF yang dapat dicari, terjemahan tanpa batas, folder pintar, pemindaian massal besar.
+• EUR 1,99 per bulan atau EUR 9,99 per tahun (harga dapat berbeda di tiap negara). Langganan diperpanjang otomatis; batalkan kapan saja di pengaturan akun toko.
+
+PRIVASI
+• Semua berjalan di perangkat Anda. Internet hanya dipakai untuk mengunduh paket bahasa terjemahan opsional dan mengonfirmasi langganan Pro.
+• Kamera hanya digunakan untuk memindai. Hapus semua data kapan saja di Pengaturan.
+• Salinan kartu identitas hanya untuk penggunaan pribadi dan bukan dokumen resmi.
+
+Nibras Code — nibrascode.com
+
+== New features (1.3.0) (220/500) ==
+• Mode buku: halaman ganda dibagi, seluruh buku dalam satu PDF
+• OCR ke Word (DOCX) dan PDF yang dapat dicari
+• Terjemahan di perangkat az/en/tr/ru ↔ ar
+• Folder pintar dan pencarian teks lengkap
+• Langganan Pro opsional

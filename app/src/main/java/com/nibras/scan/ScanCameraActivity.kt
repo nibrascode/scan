@@ -86,7 +86,9 @@ class ScanCameraActivity : AppCompatActivity() {
             startCamera()
         } else {
             askedForCamera = true
-            requestPermissionLauncher.launch(Manifest.permission.CAMERA)
+            com.nibras.scan.util.CameraRationale.show(this,
+                onContinue = { requestPermissionLauncher.launch(Manifest.permission.CAMERA) },
+                onCancel = { Toast.makeText(this, R.string.camera_permission_required, Toast.LENGTH_LONG).show(); finish() })
         }
     }
 

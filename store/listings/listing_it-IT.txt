@@ -1,0 +1,52 @@
+Language: it-IT  (Google Play)
+
+== App name (28/30) ==
+Nibras Scan: libri PDF e OCR
+
+== Short description (66/80) ==
+Scanner di libri, OCR in Word, PDF ricercabile, traduzione offline
+
+== Full description (2650/4000) ==
+Nibras Scan è un ufficio documenti privato sul tuo telefono: scansiona libri interi, trasforma le foto in file Word modificabili e PDF ricercabili, traduci sul dispositivo e tieni tutto in ordine. Nessun account, nessuna pubblicità. Le tue scansioni non lasciano mai il telefono.
+
+MODALITÀ LIBRO
+• Fotografa un libro aperto: ogni doppia pagina viene divisa automaticamente in due pagine piane
+• Scansiona in batch pagina dopo pagina e salva l'intero libro in un unico PDF
+• Le scansioni dei libri finiscono nella cartella intelligente «Libri»
+
+TESTO IN WORD E PDF RICERCABILE
+• OCR in testo modificabile per scritture latina, cirillica e araba
+• L'OCR arabo può mantenere i segni diacritici (harakat) quando sono stampati chiaramente; il risultato dipende dalla qualità di stampa
+• Esporta in Word (DOCX) mantenendo il testo da destra a sinistra, in TXT o in PDF ricercabile con livello di testo invisibile
+
+TRADUZIONE SUL DISPOSITIVO
+• Traduci il testo scansionato tra azero, inglese, turco, russo e arabo, più circa 20 altre lingue
+• Funziona offline dopo un solo download del pacchetto lingua; il testo non viene mai inviato a un server
+• Salva un PDF bilingue con originale e traduzione affiancati
+
+CARTELLE INTELLIGENTI E RICERCA
+• Ricevute, documenti d'identità, libri e documenti vengono ordinati automaticamente sul dispositivo
+• Ricerca full-text dentro ogni scansione, non solo nei nomi dei file
+• Cartelle private bloccate con PIN o impronta digitale
+
+ALTRI STRUMENTI
+Rilevamento automatico dei bordi, ritaglio e filtri; unisci, riordina, comprimi, filigrana e password per i PDF; firma dei documenti; lettore di QR e codici a barre; archivio ricevute con totali mensili; copia del documento d'identità (fronte e retro su un A4, numeri nascondibili).
+
+NIBRAS SCAN PRO (OPZIONALE)
+• Gratis: scansione, OCR con copia e TXT, unione, firma, QR, ricevute, cartelle, 3 traduzioni al giorno, libri fino a 10 pagine, fino a 30 pagine per documento.
+• Pro: modalità libro illimitata, esportazione in Word e PDF ricercabile, traduzione illimitata, cartelle intelligenti, batch grandi.
+• 1,99 EUR al mese o 9,99 EUR all'anno (il prezzo può variare per paese). L'abbonamento si rinnova automaticamente; annullalo quando vuoi nelle impostazioni dell'account dello store.
+
+PRIVACY
+• Tutto funziona sul tuo dispositivo. Internet serve solo per scaricare i pacchetti lingua di traduzione facoltativi e confermare un abbonamento Pro.
+• La fotocamera serve solo per scansionare. Elimina tutti i dati quando vuoi dalle Impostazioni.
+• Le copie dei documenti d'identità sono solo per uso personale e non sono documenti ufficiali.
+
+Nibras Code — nibrascode.com
+
+== What's new in 1.3.0 (219/500) ==
+• Modalità libro: doppie pagine divise, libro intero in un PDF
+• OCR in Word (DOCX) e PDF ricercabile
+• Traduzione sul dispositivo az/en/tr/ru ↔ ar
+• Cartelle intelligenti e ricerca full-text
+• Abbonamento Pro opzionale

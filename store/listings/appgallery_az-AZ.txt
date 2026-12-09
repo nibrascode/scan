@@ -1,0 +1,52 @@
+Language: az-AZ  (Huawei AppGallery)
+
+== App name ==
+Nibras Scan
+
+== Brief introduction (23/25) ==
+Kitab skan, OCR və Word
+
+== Introduction (2354/8000) ==
+Nibras Scan telefonunuz üçün məxfi sənəd ofisidir: bütöv kitabları skan edin, şəkilləri redaktə olunan Word faylına və axtarıla bilən PDF-ə çevirin, cihazda tərcümə edin və hər şeyi səliqəyə salın. Hesab yoxdur, reklam yoxdur. Skanlarınız telefondan çıxmır.
+
+KİTAB REJİMİ
+• Açıq kitabı çəkin: iki səhifəlik hər yayılma avtomatik iki düz səhifəyə bölünür
+• Səhifə-səhifə toplu skan edin, sonra bütün kitabı bir PDF kimi saxlayın
+• Kitab skanları “Kitablar” ağıllı qovluğuna düşür
+
+MƏTN → WORD VƏ AXTARILAN PDF
+• Latın, kiril və ərəb yazıları üçün redaktə olunan mətnə OCR
+• Ərəb OCR aydın çap olunmuş hərəkələri (harakat) saxlaya bilər; nəticə çapın keyfiyyətindən asılıdır
+• Word (DOCX) kimi ixrac (sağdan-sola mətn qorunur), TXT və ya görünməz mətn qatı olan axtarıla bilən PDF
+
+CİHAZDA TƏRCÜMƏ
+• Skan edilmiş mətni azərbaycan, ingilis, türk, rus və ərəb dilləri arasında, üstəlik təxminən 20 başqa dildə tərcümə edin
+• Dil paketi bir dəfə yükləndikdən sonra oflayn işləyir; mətniniz heç vaxt serverə göndərilmir
+• Orijinal və tərcüməni yan-yana göstərən ikidilli PDF saxlayın
+
+AĞILLI QOVLUQLAR VƏ AXTARIŞ
+• Qəbzlər, vəsiqələr, kitablar və sənədlər cihazda avtomatik çeşidlənir
+• Yalnız fayl adlarında yox, hər skanın içində tam mətn axtarışı
+• PIN və ya barmaq izi ilə kilidli məxfi qovluqlar
+
+DAHA ÇOX ALƏT
+Avtomatik künc tapma, kəsmə və filtrlər; PDF-ləri birləşdirmə, sıralama, sıxma, su nişanı və parol qoruması; imza; QR və ştrix-kod skaneri; aylıq cəmli qəbz arxivi; vəsiqə surəti (ön və arxa bir A4-də, nömrələri gizlətmək olar).
+
+NIBRAS SCAN PRO (İSTƏYƏ BAĞLI)
+• Pulsuz: skan, kopyalama və TXT ilə OCR, birləşdirmə, imza, QR, qəbzlər, qovluqlar, gündə 3 tərcümə, 10 səhifəyə qədər kitab skanı, sənəd başına 30 səhifəyə qədər.
+• Pro: limitsiz kitab rejimi, Word və axtarıla bilən PDF ixracı, limitsiz tərcümə, ağıllı qovluqlar, böyük toplular.
+• Aylıq 1,99 EUR və ya illik 9,99 EUR (qiymət ölkəyə görə dəyişə bilər). Abunəlik avtomatik yenilənir; istənilən vaxt mağaza hesabı ayarlarında ləğv edin.
+
+MƏXFİLİK
+• Hər şey cihazınızda işləyir. İnternet yalnız könüllü tərcümə dil paketlərini yükləmək və Pro abunəliyi təsdiqləmək üçün istifadə olunur.
+• Kameradan yalnız skan üçün istifadə olunur. Bütün məlumatları istənilən vaxt Ayarlardan silin.
+• Vəsiqə surətləri yalnız şəxsi istifadə üçündür və rəsmi sənəd deyil.
+
+Nibras Code — nibrascode.com
+
+== New features (1.3.0) (214/500) ==
+• Kitab rejimi: yayılmalar səhifələrə bölünür, bütün kitab bir PDF-də
+• Word (DOCX) və axtarıla bilən PDF-ə OCR
+• Cihazda tərcümə az/en/tr/ru ↔ ar
+• Ağıllı qovluqlar və tam mətn axtarışı
+• İstəyə bağlı Pro abunəlik

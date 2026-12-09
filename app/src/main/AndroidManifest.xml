@@ -59,6 +59,8 @@
 
         <activity android:name=".SettingsActivity" android:exported="false" />
 
+        <activity android:name=".billing.PaywallActivity" android:exported="false" />
+
         <activity android:name=".PrivacyPolicyActivity" android:exported="false" />
         <activity android:name=".tools.QrScanActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".tools.QrHistoryActivity" android:exported="false" />

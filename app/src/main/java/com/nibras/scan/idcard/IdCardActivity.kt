@@ -51,6 +51,10 @@ class IdCardActivity : AppCompatActivity() {
         col.addView(TextView(this).apply {
             setText(R.string.idcard_intro); textSize = 13.5f; setTextColor(ContextCompat.getColor(context, R.color.gray_dark))
         })
+        col.addView(TextView(this).apply {
+            setText(R.string.idcard_disclaimer); textSize = 12.5f; setTypeface(typeface, Typeface.ITALIC)
+            setTextColor(ContextCompat.getColor(context, R.color.gray_dark))
+        }, Ui.lp(-1, -2).apply { topMargin = dp(8) })
         for (i in 0..1) {
             val card = Ui.card(this)
             card.addView(TextView(this).apply {

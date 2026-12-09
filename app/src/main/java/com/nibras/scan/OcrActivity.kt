@@ -67,6 +67,7 @@ class OcrActivity : AppCompatActivity() {
         binding.btnShareText.setOnClickListener { shareResult() }
         binding.btnCopyText.setOnClickListener { copyResultToClipboard() }
         binding.btnTranslate.setOnClickListener { translate() }
+        binding.btnDocx.setOnClickListener { exportDocx() }
         binding.btnAddReceipt.setOnClickListener { addToReceipts() }
         binding.chipLangLatin.setOnClickListener { run(OcrLanguage.LATIN, true) }
         binding.chipLangArabic.setOnClickListener { run(OcrLanguage.ARABIC, true) }
@@ -177,6 +178,29 @@ class OcrActivity : AppCompatActivity() {
             .putExtra(TranslateActivity.EXTRA_SOURCE_HINT, when (lang) {
                 OcrLanguage.ARABIC -> "ar"; OcrLanguage.CYRILLIC -> "ru"; else -> null
             }))
+    }
+
+    /** Editable Word file (RTL for Arabic, harakat kept as shown). Pro. */
+    private fun exportDocx() {
+        val text = displayText()
+        if (text.isBlank()) { Toast.makeText(this, R.string.no_text_found, Toast.LENGTH_SHORT).show(); return }
+        com.nibras.scan.billing.ProGate.require(this, com.nibras.scan.billing.ProFeature.DOCX) {
+            lifecycleScope.launch {
+                val f = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val dir = File(cacheDir, "export_docx").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+                        File(dir, "Nibras_Scan_" + FileUtils.defaultDocumentName().substringAfter('_') + ".docx")
+                            .also { com.nibras.scan.ocr.DocxWriter.write(it, null, text) }
+                    }.getOrNull()
+                }
+                if (f == null) { Toast.makeText(this@OcrActivity, R.string.pdf_failed, Toast.LENGTH_LONG).show(); return@launch }
+                val uri = FileUtils.shareUriFor(this@OcrActivity, f)
+                startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                    type = com.nibras.scan.ocr.DocxWriter.MIME; putExtra(Intent.EXTRA_STREAM, uri)
+                    clipData = ClipData.newRawUri("docx", uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }, getString(R.string.export_docx)))
+            }
+        }
     }
 
     private fun addToReceipts() {

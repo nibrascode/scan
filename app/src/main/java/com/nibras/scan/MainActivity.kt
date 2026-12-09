@@ -60,6 +60,9 @@ class MainActivity : AppCompatActivity() {
     private var currentFolder: File? = null
     private var sort = Library.Sort.DATE_DESC
     private var pendingPdfAction: ((File) -> Unit)? = null
+    /** Smart folder filter (Pro); null = no category filter. */
+    private var currentCategory: com.nibras.scan.util.DocCategory? = null
+    private val capture = com.nibras.scan.capture.CaptureFlow(this)
 
     private val pickOcrImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) return@registerForActivityResult
@@ -118,6 +121,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnSort.setOnClickListener { chooseSort() }
         buildTools()
         buildSmartModes()
+        // Store housekeeping: AppGallery update check (huawei flavor only) and Pro entitlement refresh.
+        com.nibras.scan.billing.HuaweiAppUpdate.checkOnLaunch(this)
+        refreshPro()
 
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -132,6 +138,16 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         refreshDocuments()
         updateResumeBanner()
+    }
+
+    /** Re-reads the subscription from the store in the background; the chips/cards update when it changes. */
+    private fun refreshPro() {
+        val before = com.nibras.scan.billing.ProManager.isPro(this)
+        val billing = com.nibras.scan.billing.StoreBillingFactory.create(this)
+        com.nibras.scan.billing.ProManager.refresh(this, billing) { pro ->
+            billing.close()
+            if (pro != before && !isFinishing) { buildSmartModes(); refreshDocuments() }
+        }
     }
 
     private fun startScan() {
@@ -153,6 +169,11 @@ class MainActivity : AppCompatActivity() {
     private fun buildSmartModes() {
         val modes = listOf(
             Mode("📖", R.string.mode_book, R.string.mode_book_desc, R.color.mode_book) { startBookMode() },
+            Mode("W", R.string.mode_docx, R.string.mode_docx_desc, R.color.mode_ocr) {
+                capture.start(R.string.mode_docx) { f ->
+                    startActivity(Intent(this, OcrActivity::class.java).putExtra(OcrActivity.EXTRA_IMAGE_PATH, f.absolutePath))
+                }
+            },
             Mode("⇄", R.string.mode_translate, R.string.mode_translate_desc, R.color.mode_translate) {
                 startActivity(Intent(this, TranslateActivity::class.java).putExtra(TranslateActivity.EXTRA_CAPTURE, true))
             },
@@ -166,7 +187,9 @@ class MainActivity : AppCompatActivity() {
             Mode("🪪", R.string.mode_idcard, R.string.mode_idcard_desc, R.color.mode_id) {
                 startActivity(Intent(this, IdCardActivity::class.java))
             },
-            Mode("🔒", R.string.mode_private, R.string.mode_private_desc, R.color.mode_private) { createPrivateFolder() }
+            Mode("🔒", R.string.mode_private, R.string.mode_private_desc, R.color.mode_private) { createPrivateFolder() },
+            Mode("★", R.string.paywall_title, if (com.nibras.scan.billing.ProManager.isPro(this)) R.string.paywall_active_short else R.string.paywall_card_desc,
+                R.color.mode_book) { com.nibras.scan.billing.ProGate.openPaywall(this) }
         )
         val row = binding.smartModes
         row.removeAllViews()
@@ -404,11 +427,26 @@ class MainActivity : AppCompatActivity() {
             }
             chips.addView(tv, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Ui.dp(this@MainActivity, 6) })
         }
-        chip(getString(R.string.folder_all), currentFolder == null, { currentFolder = null; refreshDocuments() })
+        chip(getString(R.string.folder_all), currentFolder == null && currentCategory == null, { currentFolder = null; currentCategory = null; refreshDocuments() })
+        // Smart folders: sorted automatically on the device (Pro).
+        val pro = com.nibras.scan.billing.ProManager.isPro(this)
+        val tag = if (pro) "" else "  " + getString(R.string.pro_badge)
+        listOf(
+            com.nibras.scan.util.DocCategory.RECEIPT to ("🧾 " + getString(R.string.cat_receipts)),
+            com.nibras.scan.util.DocCategory.ID to ("🪪 " + getString(R.string.cat_ids)),
+            com.nibras.scan.util.DocCategory.BOOK to ("📖 " + getString(R.string.cat_books)),
+            com.nibras.scan.util.DocCategory.DOCUMENT to ("📄 " + getString(R.string.cat_documents))
+        ).forEach { (cat, label) ->
+            chip(label + tag, currentCategory == cat, {
+                com.nibras.scan.billing.ProGate.require(this, com.nibras.scan.billing.ProFeature.SMART_FOLDERS) {
+                    currentFolder = null; currentCategory = cat; refreshDocuments()
+                }
+            })
+        }
         Library.folders(root).forEach { f ->
             val icon = if (LockManager.isLocked(f)) (if (LockManager.isUnlocked(f)) "🔓 " else "🔒 ") else "📁 "
             chip(icon + f.name, currentFolder?.absolutePath == f.absolutePath,
-                { withUnlocked(f) { currentFolder = f; refreshDocuments() } }, { withUnlocked(f) { folderMenu(f) } })
+                { withUnlocked(f) { currentFolder = f; currentCategory = null; refreshDocuments() } }, { withUnlocked(f) { folderMenu(f) } })
         }
         chip("+ " + getString(R.string.new_folder), false, { askName(R.string.new_folder, "") { name ->
             if (Library.createFolder(root, name) == null) toast(R.string.name_invalid) else refreshDocuments()
@@ -487,7 +525,8 @@ class MainActivity : AppCompatActivity() {
                         createdAt = file.lastModified(),
                         thumb = thumb,
                         folder = file.parentFile?.takeIf { it.absolutePath != root.absolutePath }?.name,
-                        text = Library.ocrText(file)
+                        text = Library.ocrText(file),
+                        category = Library.categoryOf(file, Library.ocrText(file))
                     )
                 }
             }
@@ -507,11 +546,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyFilter(query: String) {
         val q = query.trim()
-        val filtered = if (q.isEmpty()) allDocuments
-        else allDocuments.filter { Library.matches(it.name, it.text, q) }
+        val inCategory = currentCategory?.let { c -> allDocuments.filter { it.category == c } } ?: allDocuments
+        val filtered = if (q.isEmpty()) inCategory
+        else inCategory.filter { Library.matches(it.name, it.text, q) }
         val shown = Library.sort(filtered, sort, { it.name }, { it.createdAt }, { it.file.length() })
         adapter.submitList(shown)
-        binding.tvListTitle.text = currentFolder?.name ?: getString(R.string.recent_documents)
+        binding.tvListTitle.text = currentFolder?.name ?: currentCategory?.let { categoryLabel(it) } ?: getString(R.string.recent_documents)
         val empty = shown.isEmpty()
         binding.tvEmpty.visibility = if (empty) View.VISIBLE else View.GONE
         binding.rvDocuments.visibility = if (empty) View.GONE else View.VISIBLE
@@ -521,6 +561,13 @@ class MainActivity : AppCompatActivity() {
             binding.tvEmpty.text = getString(R.string.no_documents)
         }
     }
+
+    private fun categoryLabel(c: com.nibras.scan.util.DocCategory) = getString(when (c) {
+        com.nibras.scan.util.DocCategory.RECEIPT -> R.string.cat_receipts
+        com.nibras.scan.util.DocCategory.ID -> R.string.cat_ids
+        com.nibras.scan.util.DocCategory.BOOK -> R.string.cat_books
+        com.nibras.scan.util.DocCategory.DOCUMENT -> R.string.cat_documents
+    })
 
     private fun openDocument(doc: Document) {
         try {
@@ -551,7 +598,7 @@ class MainActivity : AppCompatActivity() {
             R.string.extract_text to {
                 startActivity(Intent(this, OcrActivity::class.java).putExtra(OcrActivity.EXTRA_PDF_PATH, file.absolutePath))
             },
-            R.string.searchable_pdf to { makeSearchable(file) },
+            R.string.searchable_pdf to { com.nibras.scan.billing.ProGate.require(this, com.nibras.scan.billing.ProFeature.SEARCHABLE_PDF) { makeSearchable(file) } },
             R.string.translate to { translateDoc(file) },
             R.string.tool_sign to { signPdf(file) },
             R.string.add_watermark to { askName(R.string.add_watermark, getString(R.string.watermark_default)) { t -> watermark(file, t) } },
@@ -559,6 +606,7 @@ class MainActivity : AppCompatActivity() {
             R.string.compress_pdf to { compress(file) },
             R.string.export_jpg to { exportJpg(file) },
             R.string.export_txt to { exportTxt(file) },
+            R.string.export_docx to { com.nibras.scan.billing.ProGate.require(this, com.nibras.scan.billing.ProFeature.DOCX) { exportDocx(file) } },
             R.string.share to { startActivity(Intent.createChooser(FileUtils.buildShareIntent(this, file), getString(R.string.share))) }
         )
         AlertDialog.Builder(this).setTitle(file.nameWithoutExtension)
@@ -662,6 +710,27 @@ class MainActivity : AppCompatActivity() {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             startActivity(Intent.createChooser(intent, getString(R.string.export_jpg)))
+        }
+    }
+
+    /** Editable Word copy of the document's OCR text (on-device). */
+    private fun exportDocx(file: File) {
+        toast(R.string.processing)
+        lifecycleScope.launch {
+            val docx = withContext(Dispatchers.IO) {
+                runCatching {
+                    val text = Library.ocrText(file).ifBlank { OcrIndexer.index(this@MainActivity, file) }
+                    if (text.isBlank()) return@runCatching null
+                    val dir = File(cacheDir, "export_docx").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+                    File(dir, file.nameWithoutExtension + ".docx").also { com.nibras.scan.ocr.DocxWriter.write(it, file.nameWithoutExtension, text) }
+                }.getOrNull()
+            }
+            if (docx == null) { toast(R.string.no_text_found); return@launch }
+            val uri = FileUtils.shareUriFor(this@MainActivity, docx)
+            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                type = com.nibras.scan.ocr.DocxWriter.MIME; putExtra(Intent.EXTRA_STREAM, uri)
+                clipData = android.content.ClipData.newRawUri("docx", uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }, getString(R.string.export_docx)))
         }
     }
 

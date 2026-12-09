@@ -85,9 +85,10 @@ class SmartAndroidTest {
         Robolectric.buildActivity(com.nibras.scan.translate.TranslateActivity::class.java,
             android.content.Intent(ctx, com.nibras.scan.translate.TranslateActivity::class.java)
                 .putExtra(com.nibras.scan.translate.TranslateActivity.EXTRA_TEXT, "مرحبا")).setup().get().let { assertFalse(it.isFinishing) }
+        Robolectric.buildActivity(com.nibras.scan.billing.PaywallActivity::class.java).setup().get().let { assertFalse(it.isFinishing) }
         Robolectric.buildActivity(MainActivity::class.java).setup().get().let { a ->
             val modes = a.findViewById<android.widget.LinearLayout>(R.id.smartModes)
-            assertEquals(6, modes.childCount)
+            assertEquals(8, modes.childCount)   // book, Word, translate, Arabic OCR, receipts, ID, private, Pro
         }
     }
 }

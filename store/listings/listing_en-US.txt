@@ -1,0 +1,52 @@
+Language: en-US  (Google Play)
+
+== App name (27/30) ==
+Nibras Scan: Book PDF & OCR
+
+== Short description (76/80) ==
+Book scanner, OCR to Word, searchable PDF, offline translate & smart folders
+
+== Full description (2314/4000) ==
+Nibras Scan is a private document office for your phone: scan whole books, turn photos into editable Word files and searchable PDFs, translate on the device and keep everything sorted. No account, no ads. Your scans never leave your phone.
+
+BOOK MODE
+• Photograph an open book: every two-page spread is split into two flat pages automatically
+• Batch scan page after page, then save the whole book as one PDF
+• Book scans are filed in the Books smart folder
+
+TEXT TO WORD & SEARCHABLE PDF
+• OCR to editable text for Latin, Cyrillic and Arabic scripts
+• Arabic OCR can keep diacritics (harakat) when they are clearly printed; results depend on print quality
+• Export as Word (DOCX) with right-to-left text preserved, as TXT, or as a searchable PDF with an invisible text layer
+
+TRANSLATE ON THE DEVICE
+• Translate scanned text between Azerbaijani, English, Turkish, Russian and Arabic, plus about 20 more languages
+• Works offline after a one-time language pack download; your text is never sent to a server
+• Save a bilingual PDF with original and translation side by side
+
+SMART FOLDERS & SEARCH
+• Receipts, IDs, books and documents are sorted automatically on the device
+• Full-text search inside every scan, not only in file names
+• Private folders locked with a PIN or fingerprint
+
+MORE TOOLS
+Auto edge detection, crop and filters; merge, reorder, compress, watermark and password-protect PDFs; sign documents; QR and barcode scanner; receipt archive with monthly totals; ID card copy (front and back on one A4, numbers can be hidden).
+
+NIBRAS SCAN PRO (OPTIONAL)
+• Free: scanning, OCR with copy and TXT, merge, sign, QR, receipts, folders, 3 translations a day, book scans up to 10 pages, up to 30 pages per document.
+• Pro: unlimited book mode, Word and searchable PDF export, unlimited translation, smart folders, large batches.
+• Monthly EUR 1.99 or yearly EUR 9.99 (price may vary by country). The subscription renews automatically; cancel any time in your store account settings.
+
+PRIVACY
+• Everything runs on your device. The internet is used only to download optional translation language packs and to confirm a Pro subscription.
+• The camera is used only to scan. Delete all data any time in Settings.
+• ID copies are for personal use only and are not official documents.
+
+Nibras Code — nibrascode.com
+
+== What's new in 1.3.0 (206/500) ==
+• Book mode: spreads split into pages, whole book in one PDF
+• OCR to Word (DOCX) and searchable PDF
+• On-device translation az/en/tr/ru ↔ ar
+• Smart folders and full-text search
+• Optional Pro subscription

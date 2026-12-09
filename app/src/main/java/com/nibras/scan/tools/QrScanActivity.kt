@@ -74,7 +74,9 @@ class QrScanActivity : AppCompatActivity() {
         InsetsUtil.apply(root, header)
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) startCamera()
-        else permission.launch(Manifest.permission.CAMERA)
+        else com.nibras.scan.util.CameraRationale.show(this,
+            onContinue = { permission.launch(Manifest.permission.CAMERA) },
+            onCancel = { Toast.makeText(this, R.string.camera_permission_required, Toast.LENGTH_LONG).show(); finish() })
     }
 
     @OptIn(ExperimentalGetImage::class)

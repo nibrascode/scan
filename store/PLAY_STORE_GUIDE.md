@@ -31,39 +31,42 @@ Workflow işləyəndə Artifacts-da `NibrasScan-release-aab` çıxacaq → Play 
 - 16 KB page size: Tesseract4Android 4.9.0 istifadə olunur. Play Console pre-launch report və ya Android Studio → APK Analyzer ilə yoxla; ML Kit xəbərdarlıq versə, `text-recognition` versiyasını yenilə.
 - Yeni fərdi developer hesabları üçün Play qapalı test tələbi (testerlər + müddət) ola bilər — Console-da "Testing requirements"ə bax.
 
-## 4. Store listing
-**Ad (≤30):** Nibras Scan – PDF Scanner
-**Qısa təsvir (≤80) EN:** Scan documents to PDF, straighten edges, apply filters, extract text (OCR).
-**Qısa təsvir AZ:** Sənədləri PDF-ə skan et, filtr tətbiq et, mətni çıxar (OCR).
-**Kateqoriya:** Productivity (Məhsuldarlıq)
-**Qrafika:** `store/icon-512.png` (ikon), `store/feature-graphic-1024x500.png` (feature graphic).
-**Screenshot:** özün çək (ən azı 2, telefon; ana səhifə, kamera/künc düzəltmə, redaktə, OCR).
+## 4. Store listing (1.3.0)
+Hazır mətnlər **22 dildə**: `python3 tools/store_texts.py` → `store/listings/listing_<dil>.txt` (Google Play) və `appgallery_<dil>.txt` (Huawei; **zh-CN məcburidir**). Dillər: en, az, tr, ru, ar, zh-CN, zh-TW, de, fr, es, pt-BR, it, id, ms, hi, ur, fa, uk, kk, uz, ko, ja. Limitlər skriptdə yoxlanılır (ad ≤30, qısa ≤80, tam ≤4000, yeniliklər ≤500).
+**Kateqoriya:** Productivity. **Qrafika:** `store/icon-512.png`, `store/feature-graphic-1024x500.png`.
 
-### Tam təsvir (EN)
-Nibras Scan turns your phone into a simple, private document scanner.
+### Nə üçün fərqlənir (Play "minimum functionality / spam" rədd səbəbinə cavab)
+Mağaza səhifəsində və ilk screenshot-larda bunları göstərin (hamısı cihazda işləyir):
+1. **Kitab rejimi** – açıq kitab, yayılma avtomatik 2 səhifəyə bölünür, bütöv kitab bir PDF.
+2. **Mətn → Word (DOCX) + axtarıla bilən PDF**, ərəb OCR (hərəkələr aydın çap olunubsa).
+3. **Cihazda tərcümə** az/en/tr/ru ↔ ar.
+4. **Ağıllı qovluqlar** (qəbz, vəsiqə, kitab, sənəd) + tam mətn axtarışı.
+Qadağa: Qurani-Kərimlə bağlı heç bir mətn/iddia yoxdur (OCR dəqiq çıxarmır).
 
-• Scan with the camera and straighten the page by dragging its four corners
-• Filters: Original, Auto, Black & White, Grayscale
-• Multi-page PDF: add, delete, rotate and reorder pages
-• Text recognition (OCR): Latin scripts and Arabic, copy the text with one tap
-• Share or open your PDFs in any app
-• Private by design: everything stays on your device — no account, no ads, no tracking
+### Screenshot planı (telefon, 1080×1920, ən azı 5)
+1. Ana səhifə: "Skan et → Word", "Kitab rejimi", "Tərcümə" kartları (başlıq: *Book scanner, OCR, Word*)
+2. Kitab rejimi: açıq kitab çəkilişi və bölünmüş iki səhifə
+3. OCR nəticəsi: mətn + **Word (DOCX)** düyməsi (ərəb nümunəsi sağdan-sola)
+4. Tərcümə ekranı (az → ar) və ikidilli PDF
+5. Ağıllı qovluqlar çipləri (Qəbzlər / Vəsiqələr / Kitablar / Sənədlər) və axtarış
+6. Paywall (Pro: qiymət, yenilənmə şərtləri, bərpa) – yalnız bir screenshot, Pro olduğunu gizlətməyin
+Screenshot-larda real şəxsi sənəd göstərməyin (nümunə mətn istifadə edin).
 
-### Tam təsvir (AZ)
-Nibras Scan telefonunuzu sadə və məxfi sənəd skanerinə çevirir.
+## 5. Data safety (Play Console → App content → Data safety) — 1.3.0 üçün cavablar
+- **Data collected: Yes** (yalnız Pro abunəlik təsdiqi üçün):
+  - *Purchase history* (alış tokeni, məhsul, sifariş nömrəsi, bitmə tarixi) — App functionality, **collected, not shared**, not optional only if subscribing.
+  - *Device or other IDs* → təsadüfi **anonim quraşdırma identifikatoru** (reklam ID deyil) — App functionality.
+- **Data shared: No.** Skanlar, şəkillər, mətn, tərcümələr, qəbzlər, vəsiqə surətləri, imza, PIN cihazdan çıxmır.
+- Encrypted in transit: **Yes** (HTTPS). Deletion: tətbiqdə "Bütün məlumatları sil" (cihaz) + abunəlik qeydi üçün e-poçtla sorğu.
+- İnternet icazəsi: yalnız könüllü ML Kit tərcümə dil paketləri və Pro təsdiqi üçün.
+- ML Kit: https://developers.google.com/ml-kit/android-data-disclosure — cavabı uyğunlaşdırın.
 
-• Kamera ilə skan edin, 4 küncü sürüşdürərək səhifəni düzəldin
-• Filtrlər: Original, Auto, Ağ-qara, Boz
-• Çoxsəhifəli PDF: səhifə əlavə edin, silin, çevirin, sıranı dəyişin
-• Mətn tanıma (OCR): Latın əlifbası və Ərəb dili, bir toxunuşla kopyalayın
-• PDF-ləri istənilən tətbiqlə paylaşın və ya açın
-• Məxfilik: hər şey cihazınızda qalır — hesab, reklam və izləmə yoxdur
-
-## 5. Data safety (Play Console → App content → Data safety) — təklif olunan cavablar
-- Does your app collect or share any of the required user data types? → **No** (developer heç bir məlumat toplamır/paylaşmır; emal cihazdadır)
-- Is all of the user data encrypted in transit? → N/A (məlumat göndərilmir)
-- Do you provide a way for users to request data deletion? → Tətbiqdə "Bütün məlumatları sil" + uninstall.
-- Yoxla: https://developers.google.com/ml-kit/android-data-disclosure — ML Kit üçün Google-un tövsiyəsinə bax və cavabı ona uyğunlaşdır.
+## 5a. Pro abunəlik (Play Console → Monetize → Subscriptions)
+- `nibras_scan_pro_monthly` — aylıq, **1,99 EUR**; `nibras_scan_pro_yearly` — illik, **9,99 EUR** (təfsilat: `store/PRO_PLAN.md`).
+- Grace period + account hold aktiv; RTDN üçün Pub/Sub topic → push endpoint `scan-google-notify` (`supabase/README.md`).
+- Supabase `SCAN_GOOGLE_SERVICE_ACCOUNT_JSON` secret-i qoyulana qədər tətbiq cihazdakı Play Billing vəziyyətinə güvənir.
+- Pulsuz/Pro bölgüsü: `store/PRO_PLAN.md`. Paywall-da qiymət, yenilənmə, ləğv, bərpa, şərtlər/məxfilik keçidləri var.
+- Huawei: `docs/huawei.md`.
 
 ## 6. Digər App content bəyanları
 - Ads: **No**
@@ -74,6 +77,7 @@ Nibras Scan telefonunuzu sadə və məxfi sənəd skanerinə çevirir.
 - Government app / News / Health / Financial: **No**
 
 ## 7. Yayımdan əvvəl test
-- Real cihazda: kamera icazəsi → skan → künc düzəlt → PDF → paylaş → OCR (Latın + Ərəb) → Ayarlar → məlumatları sil.
+- Real cihazda: kamera icazəsi (izahat dialoqu) → skan → künc düzəlt → PDF → paylaş → OCR (Latın + Ərəb) → Word (DOCX) → kitab rejimi → tərcümə → ağıllı qovluqlar → Ayarlar → məlumatları sil.
+- Play: license tester ilə abunə ol / bərpa et / ləğv et; Huawei: sandbox hesabla eyni.
 - Android 15/16 cihaz və ya emulyatorda edge-to-edge (status/naviqasiya paneli) düzgün görünürmü yoxla.
 - Play Console → Internal testing-də yüklə, pre-launch report-a bax.

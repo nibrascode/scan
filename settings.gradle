@@ -12,6 +12,8 @@ dependencyResolutionManagement {
         mavenCentral()
         // Tesseract4Android (OCR) is distributed via JitPack, not Maven Central.
         maven { url = uri("https://jitpack.io") }
+        // HMS Core SDKs (huawei flavor: com.huawei.hms:iap, :appservice)
+        maven { url = uri("https://developer.huawei.com/repo/") }
     }
 }
 rootProject.name = "NibrasScan"
